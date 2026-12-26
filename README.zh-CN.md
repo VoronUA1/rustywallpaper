@@ -46,8 +46,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-FF6A1F?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-FF6A1F?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
 </p>
 
 <p align="center">
@@ -68,11 +68,11 @@
 
 > **需要：** Windows 10（2004 版或更高版本）或 Windows 11、x64 和 Direct3D 11 GPU。网页壁纸使用WebView2。
 
-从 [v0.5.3 版本](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.5.3) 下载：
+从 [v0.6.0 版本](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.6.0) 下载：
 
-| [安装程序](https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-setup-x64.exe) | [压缩包](https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-x64.zip) |
+| [安装程序](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe) | [压缩包](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip) |
 |---|---|
-| `rustywallpaper-0.5.3-setup-x64.exe` | `rustywallpaper-0.5.3-x64.zip` |
+| `rustywallpaper-0.6.0-setup-x64.exe` | `rustywallpaper-0.6.0-x64.zip` |
 | 每用户安装到 `%LOCALAPPDATA%\Programs\RustyWallpaper`、开始菜单快捷方式、可选桌面图标和卸载条目。没有管理员权限。 | 解压到任意位置并运行 `rustywallpaper.exe`。将 `rustywallpaper.exe` 和`rustywallpaper-engine.exe`放在一起；工作室自行启动引擎。 |
 
 > `%LOCALAPPDATA%\RustyWallpaper` 中的库和设置在卸载后仍然有效。二进制文件没有代码签名，因此 SmartScreen 可能会询问一次。
@@ -139,6 +139,16 @@
 **诊断。** `studio.log`、`crash.log` 和 `glass.log` 位于 `%LOCALAPPDATA%\RustyWallpaper` 中；首选项有**打开日志文件夹**，存储库包含错误和功能问题表单。
 
 </details>
+
+### 0.6.0 中的新增功能
+
+- 内置商店可以浏览并安装壁纸。
+- 场景选项覆盖 HDR 泛光、高度雾、风、重力、相机以及 Wallpaper Engine 的其余场景设置。
+- 场景面板可编辑项目的每个属性，并把更改发送到正在运行的壁纸。
+- 库中的创意工坊项目显示创作者、标签、最后更新和已移除状态。
+- HUD 设置位于实时统计上方，开关整行都可响应。
+- 从托盘退出时也会停止引擎。
+- 应用轮盘已移除，偏好设置中可以安装 ffmpeg。
 
 ### 0.5.3 中的新增功能
 
@@ -282,7 +292,7 @@ studio是一个通过gpui-kit用GPUI绘制的Rust程序。该引擎是一个独�
 
 ## 状态
 
-0.5.3 是当前版本。在 Windows 11 x64 上构建并测试；在 Windows 10 上，工作室退回到实心窗口，并且尚未在 Windows 10 硬件上运行。欢迎错误报告和拉取请求。
+0.6.0 是当前版本。在 Windows 11 x64 上构建并测试；在 Windows 10 上，工作室退回到实心窗口，并且尚未在 Windows 10 硬件上运行。欢迎错误报告和拉取请求。
 
 <a id="build"></a>
 ## 构建
@@ -291,7 +301,7 @@ studio是一个通过gpui-kit用GPUI绘制的Rust程序。该引擎是一个独�
 cargo build --release
 ```
 
-产出 `rustywallpaper.exe`（工作室，根包）和 `rustywallpaper-engine.exe`（`litewall-runtime`）。`python tools/make_installer.py --version 0.5.3` 用这两个文件生成安装程序（需要 Inno Setup 6）；`python tools/package_addon.py` 生成压缩包。`--selector`、`--resident`、`--export-setup` 和 `--import-setup` 是工作室的参数；`rustywallpaper-engine.exe --status` 打印版本和状态，`--help` 列出引擎的命令。
+产出 `rustywallpaper.exe`（工作室，根包）和 `rustywallpaper-engine.exe`（`litewall-runtime`）。`python tools/make_installer.py --version 0.6.0` 用这两个文件生成安装程序（需要 Inno Setup 6）；`python tools/package_addon.py` 生成压缩包。`--selector`、`--resident`、`--export-setup` 和 `--import-setup` 是工作室的参数；`rustywallpaper-engine.exe --status` 打印版本和状态，`--help` 列出引擎的命令。
 
 ## 社区
 

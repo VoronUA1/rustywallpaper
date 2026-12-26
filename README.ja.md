@@ -46,8 +46,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-FF6A1F?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-FF6A1F?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
 </p>
 
 <p align="center">
@@ -68,11 +68,11 @@
 
 > **必要なもの:** Windows 10 (バージョン 2004 以降) または Windows 11、x64、および Direct3D 11 GPU。 Web壁紙はWebView2を使用しています。
 
-[v0.5.3 リリース](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.5.3) からダウンロードします。
+[v0.6.0 リリース](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.6.0) からダウンロードします。
 
-| [インストーラー](https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-setup-x64.exe) | [ZIP](https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-x64.zip) |
+| [インストーラー](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe) | [ZIP](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip) |
 |---|---|
-| `rustywallpaper-0.5.3-setup-x64.exe` | `rustywallpaper-0.5.3-x64.zip` |
+| `rustywallpaper-0.6.0-setup-x64.exe` | `rustywallpaper-0.6.0-x64.zip` |
 | `%LOCALAPPDATA%\Programs\RustyWallpaper` へのユーザーごとのインストール、[スタート] メニューのショートカット、オプションのデスクトップ アイコン、およびアンインストール エントリ。管理者権限がありません。 | 任意の場所に解凍して、`rustywallpaper.exe` を実行します。 `rustywallpaper.exe` と `rustywallpaper-engine.exe` は一緒に保管してください。スタジオ自体がエンジンを始動します。 |
 
 > `%LOCALAPPDATA%\RustyWallpaper` のライブラリと設定はアンインストール後も残ります。バイナリはコード署名されていないため、SmartScreen は一度尋ねる可能性があります。
@@ -139,6 +139,16 @@
 **診断。** `studio.log`、`crash.log`、および `glass.log` は `%LOCALAPPDATA%\RustyWallpaper` 内にあります。環境設定には **ログ フォルダーを開く** があり、リポジトリにはバグと機能に関する問題フォームが含まれています。
 
 </details>
+
+### 0.6.0の新機能
+
+- 内蔵ストアで壁紙を閲覧してインストールできます。
+- シーンオプションが HDR ブルーム、高さフォグ、風、重力、カメラ、その他の Wallpaper Engine のシーン設定に対応しました。
+- シーンパネルでプロジェクトの全プロパティを編集し、実行中の壁紙に変更を送ります。
+- ライブラリのワークショップ項目に作成者、タグ、最終更新、削除状態が表示されます。
+- HUD 設定がライブ統計の上に移動し、スイッチは行全体で反応します。
+- トレイから終了するとエンジンも停止します。
+- アプリホイールを削除し、設定から ffmpeg をインストールできるようにしました。
 
 ### 0.5.3の新機能
 
@@ -282,7 +292,7 @@
 
 ## 状態
 
-0.5.3 が現在のリリースです。 Windows 11 x64 で構築およびテスト済み。 Windows 10 では、スタジオはソリッド ウィンドウに戻りますが、Windows 10 ハードウェアではまだ実行されていません。バグレポートやプルリクエストは大歓迎です。
+0.6.0 が現在のリリースです。 Windows 11 x64 で構築およびテスト済み。 Windows 10 では、スタジオはソリッド ウィンドウに戻りますが、Windows 10 ハードウェアではまだ実行されていません。バグレポートやプルリクエストは大歓迎です。
 
 <a id="build"></a>
 ## ビルド
@@ -291,7 +301,7 @@
 cargo build --release
 ```
 
-`rustywallpaper.exe`（スタジオ、ルートパッケージ）と `rustywallpaper-engine.exe`（`litewall-runtime`）ができます。`python tools/make_installer.py --version 0.5.3` でこの 2 つからセットアップ exe を作り（Inno Setup 6 が必要）、`python tools/package_addon.py` で zip を作ります。`--selector`、`--resident`、`--export-setup`、`--import-setup` はスタジオのフラグです。`rustywallpaper-engine.exe --status` はビルドと状態を出力し、`--help` はエンジンのコマンドを一覧します。
+`rustywallpaper.exe`（スタジオ、ルートパッケージ）と `rustywallpaper-engine.exe`（`litewall-runtime`）ができます。`python tools/make_installer.py --version 0.6.0` でこの 2 つからセットアップ exe を作り（Inno Setup 6 が必要）、`python tools/package_addon.py` で zip を作ります。`--selector`、`--resident`、`--export-setup`、`--import-setup` はスタジオのフラグです。`rustywallpaper-engine.exe --status` はビルドと状態を出力し、`--help` はエンジンのコマンドを一覧します。
 
 ## コミュニティ
 

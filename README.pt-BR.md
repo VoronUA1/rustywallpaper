@@ -46,8 +46,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-FF6A1F?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-FF6A1F?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
 </p>
 
 <p align="center">
@@ -68,11 +68,11 @@
 
 > **Necessidades:** Windows 10 (versão 2004 ou mais recente) ou Windows 11, x64 e uma GPU Direct3D 11. Os papéis de parede da Web usam WebView2.
 
-Faça download da [versão v0.5.3](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.5.3):
+Faça download da [versão v0.6.0](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.6.0):
 
-| [Instalador](https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-setup-x64.exe) | [Zip](https://github.com/pham-noah/rustywallpaper/releases/download/v0.5.3/rustywallpaper-0.5.3-x64.zip) |
+| [Instalador](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe) | [Zip](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip) |
 |---|---|
-| `rustywallpaper-0.5.3-setup-x64.exe` | `rustywallpaper-0.5.3-x64.zip` |
+| `rustywallpaper-0.6.0-setup-x64.exe` | `rustywallpaper-0.6.0-x64.zip` |
 | Instalação por usuário no `%LOCALAPPDATA%\Programs\RustyWallpaper`, atalho no menu Iniciar, ícone opcional na área de trabalho e uma entrada de desinstalação. Sem direitos de administrador. | Descompacte em qualquer lugar e execute o `rustywallpaper.exe`. Mantenha `rustywallpaper.exe` e `rustywallpaper-engine.exe` juntos; o estúdio liga o motor sozinho. |
 
 > Sua biblioteca e configurações em `%LOCALAPPDATA%\RustyWallpaper` sobrevivem à desinstalação. Os binários não são assinados por código, portanto SmartScreen pode perguntar uma vez.
@@ -139,6 +139,16 @@ Faça download da [versão v0.5.3](https://github.com/pham-noah/rustywallpaper/r
 **Diagnóstico.** `studio.log`, `crash.log` e `glass.log` ficam em `%LOCALAPPDATA%\RustyWallpaper`; Preferências tem **pasta de log aberta**, e o repositório carrega formulários de problemas de bugs e recursos.
 
 </details>
+
+### Novo em 0.6.0
+
+- A Loja integrada navega e instala papéis de parede.
+- As opções de cena cobrem bloom HDR, névoa por altura, vento, gravidade, câmera e o resto das configurações de cena do Wallpaper Engine.
+- Os painéis de cena editam todas as propriedades do projeto e enviam as mudanças para o papel de parede em execução.
+- Itens do Workshop na biblioteca mostram criador, tags, última atualização e estado de removido.
+- As configurações do HUD ficam acima das estatísticas ao vivo e os interruptores respondem na linha inteira.
+- Sair da bandeja também para o motor.
+- A Roda de aplicativos saiu e as Preferências podem instalar o ffmpeg.
 
 ### Novo em 0.5.3
 
@@ -282,7 +292,7 @@ Os benchmarks são execuções medidas na máquina mencionada acima. As linhas f
 
 ## Status
 
-0.5.3 é a versão atual. Construído e testado em Windows 11 x64; no Windows 10 o estúdio volta para uma janela sólida e ainda não foi executado no hardware Windows 10. Relatórios de bugs e solicitações pull são bem-vindos.
+0.6.0 é a versão atual. Construído e testado em Windows 11 x64; no Windows 10 o estúdio volta para uma janela sólida e ainda não foi executado no hardware Windows 10. Relatórios de bugs e solicitações pull são bem-vindos.
 
 <a id="build"></a>
 ## Compilação
@@ -291,7 +301,7 @@ Os benchmarks são execuções medidas na máquina mencionada acima. As linhas f
 cargo build --release
 ```
 
-Produz `rustywallpaper.exe` (o estúdio, o pacote raiz) e `rustywallpaper-engine.exe` (`litewall-runtime`). `python tools/make_installer.py --version 0.5.3` monta o exe de instalação a partir desses dois binários (precisa do Inno Setup 6); `python tools/package_addon.py` monta o zip. `--selector`, `--resident`, `--export-setup` e `--import-setup` são as opções do estúdio; `rustywallpaper-engine.exe --status` imprime a compilação e o estado e `--help` lista os comandos do motor.
+Produz `rustywallpaper.exe` (o estúdio, o pacote raiz) e `rustywallpaper-engine.exe` (`litewall-runtime`). `python tools/make_installer.py --version 0.6.0` monta o exe de instalação a partir desses dois binários (precisa do Inno Setup 6); `python tools/package_addon.py` monta o zip. `--selector`, `--resident`, `--export-setup` e `--import-setup` são as opções do estúdio; `rustywallpaper-engine.exe --status` imprime a compilação e o estado e `--help` lista os comandos do motor.
 
 ## Comunidade
 
