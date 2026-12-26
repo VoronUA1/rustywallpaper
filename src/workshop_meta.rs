@@ -263,17 +263,17 @@ fn value_u64(value: Option<&serde_json::Value>) -> Option<u64> {
     }
 }
 
-/// Creator display name from Steam's public profile XML. Private or hidden
-/// profiles return `None` (the UI falls back to "Unknown creator"); failure
-/// to reach Steam also returns `None`, so a creator lookup can never fail
-/// the whole metadata refresh.
-pub fn fetch_creator_name(steam_id: &str) -> Option<String> {
+/// Creator display name from Steam's public profile XML. A private or hidden
+/// profile returns `Ok(None)` (the UI falls back to "Unknown creator" and the
+/// empty answer is cached); a network error returns `Err` so the next refresh
+/// tries again instead of pinning the fallback forever.
+pub fn fetch_creator_name(steam_id: &str) -> Result<Option<String>, String> {
     if !steam_id.bytes().all(|b| b.is_ascii_digit()) || steam_id.is_empty() {
-        return None;
+        return Ok(None);
     }
     let url = format!("https://steamcommunity.com/profiles/{steam_id}/?xml=1");
-    let xml = curl(&["--max-time", "10", &url]).ok()?;
-    parse_creator_xml(&xml)
+    let xml = curl(&["--max-time", "10", &url])?;
+    Ok(parse_creator_xml(&xml))
 }
 
 fn parse_creator_xml(xml: &str) -> Option<String> {
@@ -327,14 +327,15 @@ pub fn refresh(
         }
     }
     for creator_id in missing_creators {
-        let name = fetch_creator_name(&creator_id);
-        next.creators.insert(
-            creator_id,
-            Creator {
-                name: name.unwrap_or_default(),
-                checked_at: Some(now_secs()),
-            },
-        );
+        if let Ok(name) = fetch_creator_name(&creator_id) {
+            next.creators.insert(
+                creator_id,
+                Creator {
+                    name: name.unwrap_or_default(),
+                    checked_at: Some(now_secs()),
+                },
+            );
+        }
     }
     Ok(next)
 }
