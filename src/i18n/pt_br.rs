@@ -1,899 +1,943 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 895] = [
-    " (principal)",
-    " · Principal",
-    " · ativo",
-    " · bloqueado",
-    " · inativo",
-    " · {name}",
-    "+ Adicionar",
-    "+ Novo para {name}",
-    "1 · Baixo",
-    "Cor de 10 bits: gradientes mais suaves e menos banding. Requer decodificação de 10 bits no hardware.",
-    "15 FPS · 75% render · menos RAM",
-    "30 FPS · render completo · 2 quadros em espera",
-    "30 FPS · imagem nativa · 4 quadros em espera",
-    "4 · Suave",
-    "Uma janela já esconde o papel de parede, então pare de decodificá-lo.",
-    "ATIVO NA ÁREA DE TRABALHO · {n}",
-    "Sobre",
-    "Destaque",
-    "Cor de destaque",
-    "Cor de destaque, fonte da interface e tamanho do texto.",
-    "Acrílico",
-    "Domínios do adaptador",
-    "Limite de FPS adaptativo",
-    "Regulador adaptativo",
-    "Adicionar",
-    "Adicione um papel de parede em Instalado primeiro; ele aparece aqui para arrastar até uma tela.",
-    "Adicione qualquer pasta com papéis de parede do Wallpaper Engine que você obteve fora do Steam. Uma pasta por papel de parede, com um project.json dentro. Ela é verificada como sua biblioteca do WE e nada é copiado.",
-    "Adicionar pasta…",
-    "Adicionar selecionado",
-    "Adicionar pacote inicial",
-    "Adicionar aos Favoritos",
-    "Adicionar papel de parede",
-    "Adicionado aos Favoritos",
-    "Ajustar",
-    "Configurações avançadas",
-    "Todos",
-    "Todos os monitores",
-    "Todos os widgets limpos",
-    "Já está na sua biblioteca",
-    "Cor ambiente",
-    "Quantidade",
-    "Amplitude",
-    "Ajuste de animação: linhas e gradientes mais limpos em desenhos e cenas de cor plana.",
-    "Animações",
-    "Animações e transições entre papéis de parede.",
-    "Animações: Desligadas",
-    "Animações: Ligadas",
-    "Animações: Sistema",
-    "Animações: {name}",
-    "Banner Kanji Vertical de Anime",
-    "Aparência",
-    "Aplica imediatamente.",
-    "Aplicar",
-    "Aplicar papel de parede selecionado",
-    "Aplicar papel de parede",
-    "Aplicando...",
-    "Aplicativos (Nome=Caminho|...)",
-    "Apps que mantêm o papel de parede pausado enquanto estão na frente. Digite o nome do processo e pressione Enter ou Adicionar.",
-    "Aplicativos que pausam o papel de parede enquanto estão em primeiro plano.",
-    "Aplicativos que pausam o papel de parede e quando o mecanismo pausa por conta própria.",
-    "Argumentos (opcional)",
-    "Perguntar antes de criar uma cópia",
-    "Perguntando ao mecanismo…",
-    "Visão geral",
-    "Atenção necessária",
-    "Reativo ao áudio",
-    "Áudio · Remover tira a trilha sonora da cópia",
-    "Aurora",
-    "Automático",
-    "Automático (este PC)",
-    "Cor do texto automática",
-    "Automático segue o clima deste PC. Ou escolha uma cidade.",
-    "Automático reduz tamanho e taxa de quadros apenas quando a GPU está carregada. Qualidade mantém o tamanho total. Eco favorece a bateria.",
-    "Automático combina com o papel de parede. Vidro, Nada, Claro e Obsidiana definem a base.",
-    "Automático escolhe tinta legível na superfície.",
-    "Automação",
-    "Evitar widgets",
-    "COMPORTAMENTO",
-    "Cor de fundo",
-    "Backup",
-    "Nota de crachá",
-    "Equilibrado",
-    "Etiqueta da cidade do banner",
-    "Etiqueta da barra",
-    "Modo Barra",
-    "Economia de bateria",
-    "Anel de carga da bateria e níveis Bluetooth",
-    "Comportamento",
-    "Brilho",
-    "Desfoque",
-    "Centro Inferior",
-    "Inferior Esquerdo",
-    "Canto inferior direito",
-    "Marca, seleção e Aplicar seguem na hora.",
-    "Brilho",
-    "CATÁLOGO · CLIQUE PARA ADICIONAR",
-    "RAIO DO CANTO",
-    "Carga da CPU",
-    "Unidade de CPU",
-    "Medidores de moldura circular CPU, RAM e GPU",
-    "Paralaxe da câmera",
-    "Tremor da câmera",
-    "Zoom da câmera",
-    "Cancelar",
-    "Centralizar",
-    "Champanhe",
-    "Procurar uma versão mais recente.",
-    "Verificar agora",
-    "Verificando…",
-    "Escolher uma playlist",
-    "Círculo",
-    "Cidade {n}",
-    "Limpar",
-    "Limpar tudo",
-    "Relógio de pílula ClearGlass + data",
-    "Clique de novo para limpar tudo",
-    "Clique de novo para excluir {name}",
-    "Relógios, clima e estatísticas na área de trabalho.",
-    "Clonar",
-    "Título do grupo",
-    "Codec · {codec_desc}",
-    "Coletando amostras. A tendência aparece em alguns segundos.",
-    "Cor",
-    "Servidor da comunidade",
-    "Compacto",
-    "Conectados: {count} papéis de parede da sua biblioteca do Wallpaper Engine e das suas pastas aparecem na biblioteca e ficam onde estão.",
-    "Conectada: {count} papéis de parede da sua biblioteca do Wallpaper Engine aparecem na biblioteca e ficam onde o Steam os guarda.",
-    "Contraste",
-    "Caminho copiado",
-    "Copia os arquivos para a biblioteca e cria pôsteres.",
-    "Copiar ID",
-    "Copiar caminho",
-    "Não foi possível verificar atualizações: {error}",
-    "Não foi possível instalar o ffmpeg: {e}",
-    "Não foi possível instalar {name}: {error}",
-    "Não foi possível carregar a loja: {error}",
-    "Não foi possível ler {path}: {error}",
-    "Não foi possível gravar {path}: {error}",
-    "Não foi possível instalar a nova cópia leve ({}). O papel de parede ainda está reproduzindo-a?",
-    "Não foi possível ler esse atalho. Ainda usando {key}.",
-    "Não foi possível registrar {names}. Outro app está usando.",
-    "Contadores, handles e detalhes do regulador.",
-    "Crie uma playlist abaixo e adicione papéis de parede",
-    "Crie ou escolha uma playlist primeiro",
-    "Cor atual #{hex}. Escolha uma predefinição ou digite um código hex.",
-    "Personalizado",
-    "Dock inicializador de aplicativos de vidro flutuante personalizado",
-    "Personalizável",
-    "Escuro",
-    "Texto Escuro",
-    "Dia",
-    "Troca automática dia / noite",
-    "Papel de parede diurno",
-    "Caminho do papel de parede diurno",
-    "Dia {hour}",
-    "Pedidos de decodificação",
-    "Quadros decodificados prontos para exibir. Mais é mais suave e custa mais RAM; 1 pode engasgar.",
-    "Amostras decodificadas",
-    "Decodificadores",
-    "Padrão",
-    "O padrão é Segoe UI Variable Text. Inal Sans só carrega quando escolhida.",
-    "Excluir",
-    "Excluir {del_name}",
-    "Remoção de ruído: suaviza o grão antes de codificar. Arquivos menores em ação agitada, mas pode suavizar detalhes finos.",
-    "Área de Trabalho",
-    "Ícones e arquivos da área de trabalho",
-    "Ferramentas da área de trabalho",
-    "Widgets da área de trabalho",
-    "Etiqueta do dispositivo",
-    "Diagnóstico",
-    "Discar legenda",
-    "Diferença entre áreas escuras e claras.",
-    "Desativado",
-    "Exibir emblema FPS de Hz e papel de parede",
-    "Tela {n}",
-    "Telas",
-    "Névoa por distância",
-    "Relógio digital de matriz de pontos Nothing OS",
-    "Papéis de parede baixados",
-    "Arraste um papel de parede de cima para uma tela ou defina no cartão abaixo.",
-    "Arraste-o na área de trabalho ou digite X e Y e pressione Enter.",
-    "Arraste um para uma tela abaixo ou clique para escolher.",
-    "Unidade",
-    "Letras de unidade (por exemplo, C, D)",
-    "Letras de unidade, separadas por vírgula, como C,D. Vazio mostra todas as unidades.",
-    "Unidade de disco",
-    "Solte um vídeo, GIF, imagem, página da web ou pasta de cena nesta janela. É copiado para a biblioteca e aparece aqui.",
-    "Solte arquivos ou pastas para importar",
-    "Obsoletos descartados",
-    "Reduz a taxa de quadros quando o notebook está na bateria ou economizando energia.",
-    "Cartão de fuso horário duplo/mundial",
-    "Visão geral dos dois fusos horários das cidades mundiais",
-    "Duplicar",
-    "CONTROLE DO MECANISMO",
-    "Terra",
-    "Eco",
-    "Edite o layout compartilhado de todos os papéis de parede ou dê um próprio a este.",
-    "Editando {label} · pressione Enter para salvar",
-    "Vazio. Selecione um papel de parede em Instalado e pressione Adicionar selecionado.",
-    "Esforço de codificação · Mais rápido é mais rápido, Menor gasta mais tempo por um arquivo menor",
-    "Fim",
-    "Densidade final",
-    "Mecanismo",
-    "Erro do mecanismo",
-    "Memória do mecanismo",
-    "Memória do mecanismo (privada)",
-    "Mecanismo parado. As telas aparecem aqui quando ele inicia.",
-    "Estado do mecanismo",
-    "Estado do mecanismo, decodificadores e apresentações agora.",
-    "Mecanismo ativo, sem apresentar",
-    "Tempo de atividade do mecanismo",
-    "Entradas como Nome=Caminho ou Nome=URL, separadas por |. Salvo com Enter ou clicando fora.",
-    "Cópia estimada: {size_txt}",
-    "Estimando tamanho da cópia…",
-    "A cada 15 min",
-    "A cada 30s",
-    "A cada 5 min",
-    "A cada minuto",
-    "Todas as preferências para o padrão de fábrica.",
-    "A cada {n} min",
-    "Exportar ou importar uma configuração",
-    "Exportar configuração",
-    "Exportar grava configurações, layouts de widgets, playlists e favoritos em {path}. Importar lê o mesmo arquivo de volta. Os arquivos de mídia da biblioteca ficam onde estão.",
-    "Fade",
-    "Fade ou revelação em círculo entre papéis de parede. A duração está abaixo.",
-    "Z distante",
-    "Mais rápido",
-    "Favorito",
-    "Favoritos",
-    "Campo de visão",
-    "Arquivos",
-    "Preencher",
-    "Filtrar resultados",
-    "Primeiro dia (seg/dom)",
-    "Ajuste",
-    "Ajuste: Centralizar",
-    "Ajuste: Preencher",
-    "Ajuste: Ajustar",
-    "Ajuste: Esticar",
-    "Ajuste: {fit_title}",
-    "Ajuste: {name}",
-    "Ajustado a este painel. Arraste aqui para mover ou na área de trabalho para posicionar.",
-    "Barra flutuante",
-    "Meta de foco (minutos)",
-    "Cor da névoa",
-    "Pasta adicionada à biblioteca",
-    "Seguir reprodução",
-    "Seguir papel de parede compartilhado",
-    "Taxa de quadros",
-    "Taxa de quadros na bateria",
-    "Taxa de quadros · Fonte mantém a do arquivo",
-    "Taxa de quadros, tamanho e memória",
-    "Moldura de foto e apresentação de slides sem moldura",
-    "Relógio de pílulas de vidro líquido fosco",
-    "Objetos GDI",
-    "GIF",
-    "Memória da GPU",
-    "Unidade de GPU",
-    "Geral",
-    "Obter papéis de parede · {name}",
-    "Serif editorial gigante, dia da semana e relógio",
-    "GitHub, Discord e sites para baixar papéis de parede.",
-    "Vidro",
-    "Cofres de armazenamento de unidades de vidro",
-    "Ir para Telas",
-    "Ir para Instalado",
-    "Ir para Desempenho",
-    "Ir para Playlists",
-    "Ir para Preferências",
-    "Ir para Widgets",
-    "Nível do regulador",
-    "H.264 · roda em qualquer PC, ainda menor que o original.",
-    "HEVC · cerca de metade do tamanho do H.264. Requer uma GPU que decodifique HEVC.",
-    "HEVC, qualidade inferior e 30 fps · menor predefinição, codificação mais lenta.",
-    "ATALHO",
-    "HUD",
-    "Configurações de HUD indisponíveis",
-    "Handles",
-    "Devolve memória assim que o papel de parede pausa. Desligado retoma mais rápido.",
-    "Folha de especificações de hardware CPU, GPU e RAM",
-    "Cartão de especificações de hardware e tempo de atividade",
-    "Hibernado",
-    "Ocultar tudo",
-    "Ocultar todos os apps",
-    "Ocultar borda",
-    "Ocultar rodapé",
-    "Ocultar recomendados",
-    "Ocultar busca",
-    "Ocultar detalhes técnicos",
-    "Mais alto parece mais nítido, mais baixo mais suave.",
-    "Atalhos",
-    "Atalhos: {hotkeys} · Dia: {day} · Noite: {night}",
-    "Quão clara é a imagem.",
-    "Quão rápido o papel de parede reproduz. 1× é a velocidade normal.",
-    "Como o papel de parede preenche cada tela.",
-    "Quão vivas são as cores.",
-    "Matiz",
-    "Endereço IPv4 que o cartão faz ping, por exemplo 1.1.1.1. Salvo com Enter ou clicando fora.",
-    "ITENS",
-    "Etiqueta central ociosa",
-    "Texto de mídia ocioso",
-    "Word clock em inglês iluminado 11x10",
-    "Imagem",
-    "Arquivo ou pasta de imagem",
-    "Caminho de arquivo ou pasta de imagem para a apresentação. Digite e pressione Enter ou clique fora para salvar.",
-    "Importar configuração",
-    "{copied} papel{plural} importado",
-    "Instalar",
-    "Instalar o ffmpeg",
-    "Fica só para o RustyWallpaper. Cerca de 120 MB.",
-    "Instalado",
-    "Instalando o ffmpeg…",
-    "Instalando…",
-    "Calendário mensal interativo com setas",
-    "Ela codifica em segundo plano com prioridade abaixo do normal em {threads} threads, e pode levar um minuto. Você pode continuar trabalhando.",
-    "Relógio dividido JaxCore Valli",
-    "Pule para um canto ou borda do monitor.",
-    "Manter",
-    "Manter posição",
-    "Continuar reproduzindo",
-    "Continuar rodando",
-    "Teclas que controlam a reprodução de qualquer lugar.",
-    "LAYOUT E SEÇÕES",
-    "Rótulo",
-    "Quadros atrasados",
-    "Modo de layout",
-    "Layout: Geral",
-    "Layout: {name}",
-    "Esquerda",
-    "Biblioteca",
-    "Contadores vitalícios",
-    "Claro",
-    "Texto claro",
-    "Aliviar",
-    "Cópias leves",
-    "Cópias leves são só para arquivos de vídeo",
-    "Cópias leves precisam do ffmpeg",
-    "Cópias leves desligadas. Reproduzindo o original.",
-    "Cópias leves ligadas. Reproduzindo a cópia leve.",
-    "Falha na cópia leve",
-    "Falha na cópia leve: {e}",
-    "Cópia leve pronta",
-    "Cópia leve salva ({pct}% do tamanho original)",
-    "Limita a taxa de quadros. Sem limite segue o vídeo.",
-    "Links",
-    "Cartão de encaixe para aplicativos de vidro líquido",
-    "Bateria de vidro líquido e anel BT",
-    "Espectro de áudio de desktop ao vivo de 32 bandas",
-    "Estatísticas ao vivo",
-    "Estatísticas ao vivo (HUD da barra de tarefas)",
-    "Potência da bateria ativa e pílula de estado de energia",
-    "Custo ao vivo",
-    "Criptografia ao vivo e ticker de preço de ações",
-    "Temperatura e previsão de matriz de pontos ao vivo",
-    "Velocidade de download/upload ao vivo e ping de latência",
-    "Gráfico de histórico CPU/RAM/GPU rolante ao vivo",
-    "Estatísticas ao vivo",
-    "Estatísticas ao vivo na barra de tarefas.",
-    "Papéis de parede ao vivo: vídeos, imagens, GIFs, páginas da web e cenas do Wallpaper Engine. Transições de fade e revelação em círculo, um decodificador compartilhado entre monitores.",
-    "Bloquear todos os widgets",
-    "Arquivos de log",
-    "Arquivos de log, relatório de erro e redefinição de fábrica.",
-    "Repetir",
-    "Loops",
-    "JANELAS MAXIMIZADAS",
-    "MÉTRICAS",
-    "Criar e usar cópia leve",
-    "Criar uma cópia leve?",
-    "Criar cópia",
-    "Criar cópia leve…",
-    "Criando uma cópia leve",
-    "Criando uma cópia leve. Isso pode levar um minuto…",
-    "Manual",
-    "Qualidade máxima",
-    "Integração de mídia",
-    "Memória",
-    "Memória e handles",
-    "Métrica (cpu/gpu/ram/net)",
-    "Mini pílula de mídia flutuante",
-    "Cartão Flip-Clock Mínimo",
-    "Gráfico histórico mínimo de Sparkline",
-    "Bolha mínima de ondas sonoras flutuantes",
-    "Relógio analógico ferroviário suíço minimalista",
-    "Modo",
-    "Relógio diurno com serifa gigante Mond",
-    "Segunda",
-    "Monitor",
-    "Monitore resolução, taxa de atualização e FPS",
-    "Monitor {n} {w}x{h}{primary}",
-    "Monitores e widgets",
-    "Equalizador Monstercat/Horizon",
-    "Mais ações",
-    "Movimento",
-    "Montanhas",
-    "Influência do mouse",
-    "Silenciar / reativar sons",
-    "Alternar mudo",
-    "Silenciar papel de parede",
-    "Silencia o som próprio do papel de parede, o abaixa sob outros áudios ou o silencia em tela cheia. O volume segue o controle.",
-    "Nome",
-    "Z próximo",
-    "Rede",
-    "Rede",
-    "Velocímetro de rede e ping",
-    "Unidade de rede",
-    "Novo",
-    "Próximo",
-    "Próximo na biblioteca",
-    "Próximo papel de parede",
-    "Noite",
-    "Papel de parede noturno",
-    "Caminho do papel de parede noturno",
-    "Noite {hour}",
-    "Nenhuma biblioteca do Wallpaper Engine foi encontrada neste PC. O Steam guarda os papéis de parede do Workshop em steamapps\\workshop\\content\\431960.",
-    "Ainda sem apps, então o papel de parede nunca pausa por um.",
-    "Nenhuma cidade corresponde",
-    "Ainda sem cópia leve para {selected_name}. Crie uma abaixo ou clique com o botão direito em qualquer papel de parede.",
-    "Nenhum comando ou papel de parede corresponde",
-    "Ainda sem monitores. Aplique um papel de parede e reabra Telas.",
-    "Ainda sem playlists. Crie uma abaixo.",
-    "Sem pôster",
-    "Nenhum papel de parede selecionado",
-    "Nenhum papel de parede encontrado nas suas pastas ainda. Cada papel de parede precisa de uma pasta própria com um project.json dentro.",
-    "Ainda sem widgets. Adicione um do catálogo abaixo.",
-    "Normal",
-    "Não é um arquivo de configuração: {e}",
-    "Agora não",
-    "Não registrado.",
-    "Nothing",
-    "Relógio de matriz de pontos Nothing",
-    "Clima de matriz de pontos Nothing",
-    "Nothing Estoque ao vivo / Crypto Ticker",
-    "Barra de alternância rápida Nothing",
-    "Mostradores analógicos duplos Nothing",
-    "Tempo de atividade e mostrador de foco Nothing",
-    "Nada aqui ainda",
-    "Nada corresponde",
-    "Nada posicionado. Adicione um widget do catálogo à esquerda ou pressione Adicionar pacote inicial.",
-    "Nada tocando",
-    "Notificações enviadas",
-    "Arte da faixa e controles de mídia em reprodução",
-    "Números, gráficos e o que o mecanismo custa agora.",
-    "Obsidiana",
-    "Oceano",
-    "Desligado",
-    "Desligado oculta todos os ícones e arquivos da área de trabalho.",
-    "Ligado",
-    "Na bateria / economia de energia",
-    "Ligado: você confirma antes de um vídeo sem cópia leve ganhar uma ao escolhê-lo. Desligado: começa sozinho depois que você para no papel de parede.",
-    "Um decodificador para todos os monitores",
-    "Uma linha por saída do mecanismo.",
-    "Wi-Fi com um clique, mudo, microfone e barra de suspensão",
-    "Só a tela principal anima",
-    "Opacidade",
-    "Opaco",
-    "Abrir",
-    "Abrir Telas",
-    "Abrir Desempenho",
-    "Abrir Widgets",
-    "Abrir no Explorador de Arquivos",
-    "Abrir pasta da biblioteca",
-    "Abrir pasta de logs",
-    "Abrir página da versão",
-    "Formulário de bug do GitHub aberto no navegador",
-    "Formulário de recurso do GitHub aberto no navegador",
-    "Abre o formulário de issue do GitHub com sua versão do RustyWallpaper e detalhes do Windows. Você vê e pode mudar cada campo antes de postar; logs não são anexados por você.",
-    "Opção",
-    "Cluster de telemetria de anel orbital",
-    "Outras telas não recebem vídeo algum, o que economiza a memória delas. O decodificador é compartilhado de qualquer forma; isso pula as cópias extras.",
-    "Saídas",
-    "Camadas desenhadas na área de trabalho.",
-    "SELEÇÃO DE PLAYLIST",
-    "Pausar",
-    "Pausar / retomar",
-    "Pausar papel de parede",
-    "Pausar com um app em tela cheia aberto",
-    "Pausar quando coberto por janelas",
-    "Pausar quando este monitor perde o foco",
-    "Pausar enquanto executa",
-    "Pausado",
-    "Pausado · {name}",
-    "Pausado · {reason_text}",
-    "Pausa o papel de parede nos monitores que você não usa.",
-    "Por tela",
-    "Por tela dá a cada monitor seu próprio papel de parede. Clonar põe o mesmo em todas. Abranger espalha um por todas as telas.",
-    "Papéis de parede aplicados por monitor",
-    "Desempenho",
-    "Escolha uma playlist primeiro",
-    "Escolha um vídeo da biblioteca primeiro",
-    "Escolha um papel de parede da biblioteca primeiro",
-    "Escolha um widget à esquerda para editá-lo aqui. A prévia aparece no meio.",
-    "Escolha o layout e defina abaixo o papel de parede de cada tela.",
-    "Escolha até 3 cidades. LOCAL sempre vem primeiro.",
-    "Ping host IPv4",
-    "Platina",
-    "Reproduzir playlist",
-    "Reprodução",
-    "Velocidade de reprodução",
-    "Reproduzindo",
-    "Reproduzindo suave",
-    "Playlist limpa",
-    "Playlist excluída",
-    "A playlist está vazia",
-    "Playlist {n}",
-    "Playlists",
-    "Toca em qualquer PC",
-    "Toca em qualquer PC. O padrão seguro.",
-    "Moldura de vidro Polaroid",
-    "Consultando o mecanismo…",
-    "Posição",
-    "Etiqueta de energia",
-    "Preferências",
-    "Preferências redefinidas",
-    "Etiqueta de prefixo",
-    "Pré-carregar o próximo papel de parede",
-    "Prepara o próximo em ociosidade para a troca ser instantânea. Desligado economiza RAM.",
-    "Apresentações",
-    "Predefinição · quão pequena a cópia deve ser",
-    "Pressione para pesquisar aplicativos e calcular matemática",
-    "Anterior",
-    "Anterior na biblioteca",
-    "Papel de parede anterior",
-    "Principal",
-    "Contadores privados de commits, GPU e objetos.",
-    "Produtores",
-    "Perfis e fontes",
-    "Propriedades",
-    "Propriedades redefinidas",
-    "Valor da propriedade",
-    "Transições de QoS",
-    "Qualidade",
-    "Regulador de qualidade",
-    "Nível e limites do regulador de qualidade.",
-    "Predefinição de qualidade",
-    "Predefinição de qualidade: {name}",
-    "Predefinições de qualidade, taxa de quadros, tamanho de renderização, quadros de espera e regras de pausa ficam em Desempenho, ao lado dos números ao vivo.",
-    "Qualidade · CRF {crf_cur} (mais baixo fica melhor e gera arquivo maior)",
-    "Controles deslizantes rápidos de volume, brilho e energia",
-    "Unidade de RAM",
-    "ATUALIZAÇÃO E LAYOUT",
-    "Refazer cópia leve…",
-    "Recentes",
-    "Recomendado para este PC",
-    "Recomendado para este PC · {tier}",
-    "Reduzir",
-    "Atualizar biblioteca",
-    "Registrado. O stub da bandeja e o mecanismo iniciam com o Windows.",
-    "Liberar papel de parede",
-    "Remover",
-    "Remover dos Favoritos",
-    "Remover {name} da biblioteca",
-    "Removido dos Favoritos",
-    "Removido da biblioteca",
-    "Removido da playlist",
-    "Escala de renderização",
-    "Tamanho de renderização",
-    "Renderizando prévia…",
-    "Renderiza menor que a tela para economizar GPU e RAM. 100% é o tamanho total.",
-    "Relatar um bug",
-    "Relatar um problema",
-    "Redefinir preferências padrão",
-    "Redefinir propriedades",
-    "Redefinir ajuste",
-    "Redefinir padrões",
-    "Redefinir filtros",
-    "Redefinir para padrões",
-    "Redefinir…",
-    "Restaurar (estatísticas desligadas)",
-    "Restaurar (parar papel de parede)",
-    "Restaurar Menu Iniciar do Windows",
-    "Restaurar barra de tarefas do Windows",
-    "Restaurar área de trabalho",
-    "Retomar papel de parede",
-    "Quadros retidos",
-    "Relógio retrô animado com aba dividida",
-    "Devolver memória ao pausar",
-    "Direita",
-    "Discagem direita (cpu / gpu / ram)",
-    "Rotação",
-    "Cerca de metade do tamanho do H.264. Requer GPU que decodifique HEVC (GTX série 10 e mais novas, Intel e AMD recentes).",
-    "Rugosidade",
-    "Rodando",
-    "RustyWallpaper {app} · mecanismo {engine}",
-    "Apenas o mecanismo do RustyWallpaper: {core_pct}% de um núcleo de {cores} núcleos ({pc_cpu}% da CPU deste PC), e {priv_mb} MB de memória privada, {ram_pct}% dos {ram_gb} GB de RAM deste PC. O estúdio e outros apps não contam.",
-    "Apenas o mecanismo do RustyWallpaper: {core_pct}% de um núcleo de {cores} núcleos ({pc_cpu}% da CPU deste PC), e {priv_mb} MB de memória privada. O estúdio e outros apps não contam.",
-    "ESTILO",
-    "Sálvia",
-    "Igual",
-    "Coletando amostras. O gráfico se preenche no primeiro minuto.",
-    "Saturação",
-    "Salvar",
-    "Salvar ou carregar um arquivo de configuração.",
-    "Salvo no layout deste papel de parede. Fica ativo quando ele reproduz.",
-    "Escala",
-    "Escala cada rótulo do estúdio.",
-    "Cena",
-    "Opção de cena salva",
-    "Opções da cena",
-    "Falha ao salvar as opções da cena",
-    "Falha nas propriedades da cena",
-    "Propriedade da cena salva",
-    "Programação",
-    "Tela",
-    "Telas",
-    "Buscar",
-    "Espaço reservado para pesquisa",
-    "Buscar cidade…",
-    "Buscar fonte…",
-    "Buscar papéis de parede · {key}",
-    "Buscando…",
-    "Buscar…",
-    "Atalho do seletor definido como {eff}",
-    "Calendário do Mês Limpo da Sequoia",
-    "Definir",
-    "Definir em {label}",
-    "Define taxa de quadros, tamanho de renderização, quadros em espera e imagem em um clique.",
-    "Configurações aplicadas",
-    "Configuração exportada para {path}",
-    "Configuração importada",
-    "Configuração importada. {missing} {noun} no backup {verb} não estão neste PC.",
-    "Shader",
-    "Compartilhado",
-    "Nitidez",
-    "Desloca todas as cores pela roda.",
-    "Mostrar tudo",
-    "Mostrar na área de trabalho",
-    "Mostrar apenas:",
-    "Mostrar detalhes técnicos",
-    "Mostrado na lista de widgets. Digite e pressione Enter ou clique fora para salvar.",
-    "Mostra os papéis de parede da sua biblioteca do Wallpaper Engine (Steam Workshop e seus projetos do WE) na biblioteca, sem movê-los.",
-    "Aleatório",
-    "Prata",
-    "Desde que o mecanismo iniciou.",
-    "Tamanho",
-    "Tamanhos variam com o vídeo. Desligue quando quiser; os originais voltam a tocar.",
-    "Cor do reflexo do céu",
-    "Pequeno",
-    "Menor",
-    "Cópias menores dos vídeos para uma reprodução mais suave.",
-    "Mínimo",
-    "O menor dos três. Requer GPU que decodifique AV1 (RTX série 30, Arc, RX 7000 e mais novas); decodificação por software perde quadros.",
-    "Saudação diária inteligente, relógio e linha de status",
-    "Suave",
-    "Posição de encaixe",
-    "Fonte",
-    "Espaço",
-    "Abranger tudo",
-    "Velocidade",
-    "Hora e data verticais em tela dividida",
-    "Início",
-    "Menu Iniciar",
-    "Estilo do Menu Iniciar",
-    "Iniciar RustyWallpaper ao fazer login",
-    "Densidade inicial",
-    "Menu Iniciar",
-    "Configurações do Menu Iniciar indisponíveis",
-    "Iniciar estilo",
-    "Iniciar o papel de parede com o Windows.",
-    "Iniciar com o Windows",
-    "Inicialização",
-    "Aço",
-    "Parado",
-    "Impede arrastar widgets na área de trabalho.",
-    "Capacidade da unidade de armazenamento e barras de espaço livre",
-    "Loja",
-    "Intensidade",
-    "Esticar",
-    "Estúdio já aberto",
-    "Sugerir um recurso",
-    "Cidade resumida (ou automática)",
-    "Domingo",
-    "Superfície",
-    "Swapchain est.",
-    "Troca o papel de parede nos seus horários de dia e noite ou segue o tema do Windows. Escolha um vídeo da biblioteca para cada faixa ou deixe no papel compartilhado.",
-    "Mostrador analógico da ferrovia suíça",
-    "Horas de troca (toque para avançar)",
-    "Sistema",
-    "O sistema segue os efeitos de animação do Windows.",
-    "Tempo de atividade do sistema e temporizador de foco clique para iniciar",
-    "OPACIDADE DA TINTURA",
-    "Alvo",
-    "Barra de tarefas",
-    "Estatísticas HUD da barra de tarefas",
-    "Configurações da barra de tarefas indisponíveis",
-    "Estatísticas da barra de tarefas",
-    "Estilo da barra de tarefas",
-    "Detalhes técnicos",
-    "Tinta do texto",
-    "Tamanho do texto",
-    "Esse arquivo não é uma configuração do RustyWallpaper",
-    "A tela em que este widget está.",
-    "O visual do Menu Iniciar do mecanismo.",
-    "O visual da barra de tarefas do mecanismo sobre a barra do Windows.",
-    "O layout usado por todos os papéis de parede. Escolha um para dar um próprio a ele.",
-    "O mesmo papel de parede em todas as telas compartilha um decodificador. Papéis diferentes por tela são definidos em Telas.",
-    "A versão curta. Os números completos estão abaixo.",
-    "O papel de parede pausa enquanto um jogo ou player de vídeo está em tela cheia.",
-    "Tema",
-    "Pílula de potência térmica e energética",
-    "Estes monitores vêm do estúdio porque o mecanismo não hospeda vídeo agora. As atribuições valem quando um papel de parede estiver tocando.",
-    "Esta compilação é a versão {version}. Ainda sem canal de atualização configurado, então não há o que verificar.",
-    "Esta compilação é a versão {version}. Nada baixa ou instala sozinho.",
-    "Este shader não pode ser exibido: {problem}",
-    "Limite",
-    "Símbolos de ação (2, vírgula)",
-    "Nível",
-    "Cabeçalho do bloco",
-    "Formato de hora (24h/12h)",
-    "Tonalidade",
-    "Centro superior",
-    "Canto superior esquerdo",
-    "Canto superior direito",
-    "Transição",
-    "Pílula holofote translúcida",
-    "Transparente",
-    "Tendência",
-    "Tente outra busca ou limpe o filtro.",
-    "Ligar",
-    "Ligar cópias leves?",
-    "Liga ou desliga todos os widgets.",
-    "Relógio analógico duplo + mostrador CPU/GPU/RAM ao vivo",
-    "Dois símbolos de mercado, separados por vírgula, como BTC,NVDA. Salvo com Enter ou clicando fora.",
-    "Tipo",
-    "Digite X e Y e pressione Enter. Desbloqueie (cadeado na lista) para arrastá-lo na área de trabalho.",
-    "Digite um comando…",
-    "Digite e pressione Enter ou clique fora para salvar.",
-    "Digite e pressione Enter ou clique fora para salvar. Padrão: {param_default}",
-    "Relógio de palavras tipográfico",
-    "Fonte da interface",
-    "UNIDADES",
-    "Objetos USER",
-    "Não atribuído",
-    "Sem limite",
-    "Sem limite · cor e nitidez reforçadas",
-    "Desfazer",
-    "Desfeito",
-    "Reativar som do papel de parede",
-    "Atualizações",
-    "Tempo ativo",
-    "Usar pasta da biblioteca",
-    "Usar cópia leve",
-    "Usar original",
-    "Usar {preset} · {blurb}",
-    "A versão {current} é a mais recente no canal.",
-    "A versão {latest} saiu (esta compilação é {current}). {notes}",
-    "A versão {latest} saiu. Esta compilação é {current}.",
-    "Kanji japonês vertical e banner da cidade",
-    "Vídeo",
-    "Vídeo · {size}",
-    "Vídeos, imagens e GIFs da pasta da biblioteca ou soltos na janela.",
-    "Espectro radial VisBubble",
-    "Cabeçalho de resumo inteligente VisionOS",
-    "Quadros em espera (RAM)",
-    "Papel de parede",
-    "Este pertence ao Wallpaper Engine; remova-o por lá.",
-    "Biblioteca do Wallpaper Engine",
-    "Propriedades de usuário do Wallpaper Engine para este papel de parede web. Mudanças são enviadas ao papel de parede em execução.",
-    "Papel de parede aplicado",
-    "Áudio do papel de parede",
-    "Áudio do papel de parede ligado",
-    "Papel de parede silenciado",
-    "Papel de parede pausado",
-    "Papel de parede restaurado",
-    "Papel de parede retomado",
-    "Seletor de papel de parede (Win+T sempre funciona)",
-    "Papel de parede · {name}",
-    "Papéis de parede",
-    "Cidade do tempo (ou automático)",
-    "Web",
-    "Falha nas propriedades web",
-    "Propriedade web salva",
-    "O que o mecanismo faz na bateria ou economia de energia.",
-    "O que o mecanismo está fazendo agora e os controles por trás.",
-    "Quando parar",
-    "De onde vêm os papéis de parede.",
-    "Widget adicionado. Arraste-o na área de trabalho para posicionar.",
-    "Widget excluído",
-    "Widget duplicado",
-    "Editor de widgets",
-    "Nome do widget",
-    "Opção do widget",
-    "Opção do widget salva",
-    "Atualização do widget",
-    "Widget redefinido para padrões",
-    "Widgets",
-    "Widgets já desaceleram quando ociosos ou ocultos. O tempo por widget fica em Widgets.",
-    "Configurações de widgets indisponíveis",
-    "Largura · Tela corresponde à tela mais larga; Fonte mantém o tamanho original",
-    "Toque XAML do Windows 11",
-    "Etiqueta da estação de trabalho",
-    "Cidades do mundo (separadas por vírgula)",
-    "X px",
-    "Y px",
-    "Sua própria mistura usando as configurações abaixo.",
-    "Seus widgets",
-    "amanteigado",
-    "centro",
-    "travando, aumente o limite ou os quadros em espera",
-    "coberto nesta tela",
-    "tela desligada",
-    "ex. Ctrl+Alt+M",
-    "ex. Ctrl+Alt+W",
-    "ffmpeg falhou (código {status})",
-    "ffmpeg falhou (código {status}): {tail}",
-    "ffmpeg pronto",
-    "ffmpeg não encontrado ({e}). Instale-o ou adicione-o ao PATH.",
-    "preencher",
-    "ajustar",
-    "app em foco cobrindo esta tela",
-    "tela cheia nesta tela",
-    "saudável",
-    "pesado",
-    "pesado, tente Economia de bateria",
-    "oculto",
-    "host indisponível",
-    "arquivo da biblioteca",
-    "arquivos da biblioteca",
-    "leve",
-    "bloqueado",
-    "pouca memória",
-    "Bloco do Centro de Controle macOS",
-    "requer decodificação AV1 por hardware",
-    "requer decodificação HEVC por hardware",
-    "sem telas",
-    "nenhum",
-    "não está rodando",
-    "desligado",
-    "ligado",
-    "tamanho original",
-    "pausado",
-    "pausado por regra de app",
-    "toca em qualquer PC",
-    "Verificando…",
-    "sessão remota",
-    "protetor de tela",
-    "largura da tela",
-    "sessão bloqueada",
-    "mostrado",
-    "suave",
-    "parando",
-    "esticar",
-    "studio.log guarda avisos e erros e rotaciona em 1 MB, crash.log guarda travamentos com backtrace e glass.log guarda linhas de conexão e sondagem do HyperGlass. Eles ficam na pasta RustyWallpaper deste PC.",
-    "sistema",
-    "sistema suspenso",
-    "o papel de parede selecionado",
-    "este vídeo",
-    "digite um caminho, pressione Enter",
-    "desbloqueado · arraste na área de trabalho",
-    "sim ({c})",
-    "{label} · {uid} · nativo {w}x{h} px",
-    "{label}: {reason}",
-    "{name} ({n} itens)",
-    "{name} tem uma cópia leve. Ligue para reproduzi-la; o arquivo original nunca é alterado.",
-    "{name} tem layout próprio. Mudanças em Geral não o afetam.",
-    "{name} ainda não tem cópia leve. Uma cópia é menor e toca em seu lugar; o arquivo original nunca é alterado.",
-    "{name} reproduz sua cópia leve ({codec}, {width}).",
-    "{name} · arraste para uma tela ou clique para escolher",
-    "{name} · {subtitle}",
-    "{name} · {target}",
-    "{n} minutos",
-    "{n} de {total} · ↑↓←→/jk · Enter ⏎ · Esc",
-    "{n} tela{plural}",
-    "{n} {w}×{h} · {name}",
-    "{pc_cpu}% da CPU deste PC · {priv_mb} MB RAM",
-    "{pct}% do tamanho total",
-    "{pct}% do tamanho nativo.",
-    "{pct}% do original de {mb} MB",
-    "{pct}% opaco.",
-    "{query} · {n} mostrados",
-    "{state} · {lock} · @{x},{y}{label}",
-    "{state} · {scale}% · @{x},{y}",
-    "{summary} · Seletor: {selector}. Enter aplica. Uma combinação desconhecida mantém a antiga.",
-    "{verdict} · {fps} fps · {mem} MB ({mem_word}) · último minuto",
-    "{w}×{h} · {fps} fps · {time_txt} · {decode}",
-    "{} não está mais na biblioteca",
-    "~{m} min para codificar",
-    "~{s} s para codificar",
-    "↑↓ navegar · Enter executar · Esc fechar",
-    "Suavização",
-    "Névoa",
-    "Direção da gravidade",
-    "Intensidade da gravidade",
-    "Bloom HDR",
-    "Intensidade HDR",
-    "Limiar HDR",
-    "Fim da altura",
-    "Névoa por altura",
-    "Cor da névoa por altura",
-    "Início da altura",
-    "Iterações",
-    "Física",
-    "Dispersão",
-    "Vento",
-    "Direção do vento",
-    "Intensidade do vento",
+pub static TEXT: [&str; 939] = [
+" (principal)"
+" · Principal"
+" · ativo"
+" · bloqueado"
+" · inativo"
+" · {name}"
+"+ Adicionar"
+"+ Novo para {name}"
+"1 · Baixo"
+"Cor de 10 bits: gradientes mais suaves e menos banding. Requer decodificação de 10 bits no hardware."
+"15 FPS · 75% render · menos RAM"
+"30 FPS · render completo · 2 quadros em espera"
+"30 FPS · imagem nativa · 4 quadros em espera"
+"4 · Suave"
+"Uma janela já esconde o papel de parede, então pare de decodificá-lo."
+"ATIVO NA ÁREA DE TRABALHO · {n}"
+"ANIMAÇÃO"
+"Sobre"
+"Cor de destaque, fonte da interface e tamanho do texto."
+"Destaque"
+"Cor de destaque"
+"Acrílico"
+"Domínios do adaptador"
+"Limite de FPS adaptativo"
+"Regulador adaptativo"
+"Adicionar papel de parede"
+"Adicionar"
+"Adicione um papel de parede em Instalado primeiro; ele aparece aqui para arrastar até uma tela."
+"Adicione qualquer pasta com papéis de parede do Wallpaper Engine que você obteve fora do Steam. Uma pasta por papel de parede, com um project.json dentro. Ela é verificada como sua biblioteca do WE e nada é copiado."
+"Adicionar item"
+"Adicionar pasta…"
+"Adicionar selecionado"
+"Adicionar pacote inicial"
+"Adicionar aos Favoritos"
+"Adicionado aos Favoritos"
+"Ajustar"
+"Configurações avançadas"
+"Todos os widgets limpos"
+"Todos"
+"Todos os monitores"
+"Já está na sua biblioteca"
+"Cor ambiente"
+"Quantidade"
+"Amplitude"
+"Ajuste de animação: linhas e gradientes mais limpos em desenhos e cenas de cor plana."
+"Animações e transições entre papéis de parede."
+"Animações"
+"Animações: Desligadas"
+"Animações: Ligadas"
+"Animações: Sistema"
+"Animações: {name}"
+"Banner Kanji Vertical de Anime"
+"Aparência"
+"Aplica imediatamente."
+"Aplicar papel de parede"
+"Aplicar"
+"Aplicar papel de parede selecionado"
+"Aplicando..."
+"Aplicativos (Nome=Caminho|...)"
+"Apps que mantêm o papel de parede pausado enquanto estão na frente. Digite o nome do processo e pressione Enter ou Adicionar."
+"Aplicativos que pausam o papel de parede enquanto estão em primeiro plano."
+"Aplicativos que pausam o papel de parede e quando o mecanismo pausa por conta própria."
+"Argumentos (opcional)"
+"Perguntar antes de criar uma cópia"
+"Perguntando ao mecanismo…"
+"Visão geral"
+"Atenção necessária"
+"Reativo ao áudio"
+"Áudio · Remover tira a trilha sonora da cópia"
+"Aurora"
+"Automático escolhe tinta legível na superfície."
+"Automático"
+"Automático (este PC)"
+"Cor do texto automática"
+"Automático segue o clima deste PC. Ou escolha uma cidade."
+"Automático reduz tamanho e taxa de quadros apenas quando a GPU está carregada. Qualidade mantém o tamanho total. Eco favorece a bateria."
+"Automático combina com o papel de parede. Vidro, Nada, Claro e Obsidiana definem a base."
+"Automação"
+"Evitar widgets"
+"COMPORTAMENTO"
+"Cor de fundo"
+"Backup"
+"Nota de crachá"
+"Equilibrado"
+"Etiqueta da cidade do banner"
+"Etiqueta da barra"
+"Modo Barra"
+"Economia de bateria"
+"Anel de carga da bateria e níveis Bluetooth"
+"Comportamento"
+"Brilho"
+"Desfoque"
+"Centro Inferior"
+"Inferior Esquerdo"
+"Inferior direita"
+"Canto inferior direito"
+"Marca, seleção e Aplicar seguem na hora."
+"Brilho"
+"CATÁLOGO · CLIQUE PARA ADICIONAR"
+"RAIO DO CANTO"
+"Carga da CPU"
+"Unidade de CPU"
+"Medidores de moldura circular CPU, RAM e GPU"
+"Paralaxe da câmera"
+"Tremor da câmera"
+"Zoom da câmera"
+"Cancelar"
+"Centralizar"
+"Champanhe"
+"Procurar uma versão mais recente."
+"Verificar agora"
+"Verificando…"
+"Escolher uma playlist"
+"Cinemático"
+"Círculo"
+"Cidade {n}"
+"Limpar tudo"
+"Limpar"
+"Relógio de pílula ClearGlass + data"
+"Clique"
+"Clique de novo para limpar tudo"
+"Clique de novo para excluir {name}"
+"Relógios, clima e estatísticas na área de trabalho."
+"Clonar"
+"Título do grupo"
+"Codec · {codec_desc}"
+"Coletando amostras. A tendência aparece em alguns segundos."
+"Cor"
+"Servidor da comunidade"
+"Compacto"
+"Conectados: {count} papéis de parede da sua biblioteca do Wallpaper Engine e das suas pastas aparecem na biblioteca e ficam onde estão."
+"Conectada: {count} papéis de parede da sua biblioteca do Wallpaper Engine aparecem na biblioteca e ficam onde o Steam os guarda."
+"Contraste"
+"Caminho copiado"
+"Copia os arquivos para a biblioteca e cria pôsteres."
+"Copiar ID"
+"Copiar caminho"
+"Não foi possível verificar atualizações: {error}"
+"Não foi possível instalar o ffmpeg: {e}"
+"Não foi possível instalar {name}: {error}"
+"Não foi possível carregar a loja: {error}"
+"Não foi possível ler {path}: {error}"
+"Não foi possível gravar {path}: {error}"
+"Não foi possível instalar a nova cópia leve ({}). O papel de parede ainda está reproduzindo-a?"
+"Não foi possível falar com o Steam. Tente de novo quando estiver online."
+"Não foi possível ler esse atalho. Ainda usando {key}."
+"Não foi possível registrar {names}. Outro app está usando."
+"Contadores, handles e detalhes do regulador."
+"Crie uma playlist abaixo e adicione papéis de parede"
+"Crie ou escolha uma playlist primeiro"
+"Criador"
+"Cor atual #{hex}. Escolha uma predefinição ou digite um código hex."
+"Dock inicializador de aplicativos de vidro flutuante personalizado"
+"Personalizado"
+"Personalizável"
+"TEMPO DE PERMANÊNCIA"
+"Texto Escuro"
+"Escuro"
+"Dia {hour}"
+"Dia"
+"Papel de parede diurno"
+"Troca automática dia / noite"
+"Caminho do papel de parede diurno"
+"Pedidos de decodificação"
+"Quadros decodificados prontos para exibir. Mais é mais suave e custa mais RAM; 1 pode engasgar."
+"Amostras decodificadas"
+"Decodificadores"
+"O padrão é Segoe UI Variable Text. Inal Sans só carrega quando escolhida."
+"Padrão"
+"Excluir {del_name}"
+"Excluir item"
+"Excluir"
+"Remoção de ruído: suaviza o grão antes de codificar. Arquivos menores em ação agitada, mas pode suavizar detalhes finos."
+"Widgets da área de trabalho"
+"Área de Trabalho"
+"Ícones e arquivos da área de trabalho"
+"Ferramentas da área de trabalho"
+"Etiqueta do dispositivo"
+"Diagnóstico"
+"Discar legenda"
+"Diferença entre áreas escuras e claras."
+"Desativado"
+"Exibir emblema FPS de Hz e papel de parede"
+"Tela {n}"
+"Telas"
+"Névoa por distância"
+"Relógio digital de matriz de pontos Nothing OS"
+"Papéis de parede baixados"
+"Arraste um papel de parede de cima para uma tela ou defina no cartão abaixo."
+"Arraste-o na área de trabalho ou digite X e Y e pressione Enter."
+"Arraste um para uma tela abaixo ou clique para escolher."
+"Unidade de disco"
+"Unidade"
+"Letras de unidade (por exemplo, C, D)"
+"Letras de unidade, separadas por vírgula, como C,D. Vazio mostra todas as unidades."
+"Solte um vídeo, GIF, imagem, página da web ou pasta de cena nesta janela. É copiado para a biblioteca e aparece aqui."
+"Solte arquivos ou pastas para importar"
+"Obsoletos descartados"
+"Reduz a taxa de quadros quando o notebook está na bateria ou economizando energia."
+"Cartão de fuso horário duplo/mundial"
+"Visão geral dos dois fusos horários das cidades mundiais"
+"Duplicar"
+"Permanência"
+"CONTROLE DO MECANISMO"
+"Terra"
+"Eco"
+"Edite o layout compartilhado de todos os papéis de parede ou dê um próprio a este."
+"Editando {label} · pressione Enter para salvar"
+"Vazio. Selecione um papel de parede em Instalado e pressione Adicionar selecionado."
+"Esforço de codificação · Mais rápido é mais rápido, Menor gasta mais tempo por um arquivo menor"
+"Densidade final"
+"Fim"
+"Tempo de atividade do mecanismo"
+"Mecanismo"
+"Memória do mecanismo"
+"Erro do mecanismo"
+"Memória do mecanismo (privada)"
+"Mecanismo parado. As telas aparecem aqui quando ele inicia."
+"Estado do mecanismo"
+"Estado do mecanismo, decodificadores e apresentações agora."
+"Mecanismo ativo, sem apresentar"
+"Entradas como Nome=Caminho ou Nome=URL, separadas por |. Salvo com Enter ou clicando fora."
+"Cópia estimada: {size_txt}"
+"Estimando tamanho da cópia…"
+"A cada 15 min"
+"A cada 30s"
+"A cada 5 min"
+"A cada minuto"
+"Todas as preferências para o padrão de fábrica."
+"A cada {n} min"
+"Exportar ou importar uma configuração"
+"Exportar configuração"
+"Exportar grava configurações, layouts de widgets, playlists e favoritos em {path}. Importar lê o mesmo arquivo de volta. Os arquivos de mídia da biblioteca ficam onde estão."
+"BORDA FLUTUANTE"
+"Fade ou revelação em círculo entre papéis de parede. A duração está abaixo."
+"Fade"
+"Z distante"
+"Mais rápido"
+"Favorito"
+"Favoritos"
+"Suavização"
+"Buscar detalhes do Workshop"
+"Buscando detalhes do Workshop…"
+"Campo de visão"
+"Arquivos"
+"Preencher"
+"Filtrar resultados"
+"Primeiro dia (seg/dom)"
+"Ajuste"
+"Ajuste: Centralizar"
+"Ajuste: Preencher"
+"Ajuste: Ajustar"
+"Ajuste: Esticar"
+"Ajuste: {fit_title}"
+"Ajuste: {name}"
+"Ajustado a este painel. Arraste aqui para mover ou na área de trabalho para posicionar."
+"Barra flutuante"
+"Botão flutuante"
+"Meta de foco (minutos)"
+"Névoa"
+"Cor da névoa"
+"Pasta adicionada à biblioteca"
+"Seguir reprodução"
+"Seguir papel de parede compartilhado"
+"Taxa de quadros · Fonte mantém a do arquivo"
+"Taxa de quadros"
+"Taxa de quadros na bateria"
+"Taxa de quadros, tamanho e memória"
+"Moldura de foto e apresentação de slides sem moldura"
+"Relógio de pílulas de vidro líquido fosco"
+"Objetos GDI"
+"GIF"
+"OPACIDADE DO VIDRO"
+"Memória da GPU"
+"Unidade de GPU"
+"Geral"
+"Obter papéis de parede · {name}"
+"Serif editorial gigante, dia da semana e relógio"
+"GitHub, Discord e sites para baixar papéis de parede."
+"Cofres de armazenamento de unidades de vidro"
+"Vidro"
+"Ir para Telas"
+"Ir para Instalado"
+"Ir para Desempenho"
+"Ir para Playlists"
+"Ir para Preferências"
+"Ir para Widgets"
+"Nível do regulador"
+"Direção da gravidade"
+"Intensidade da gravidade"
+"H.264 · roda em qualquer PC, ainda menor que o original."
+"Bloom HDR"
+"Intensidade HDR"
+"Limiar HDR"
+"HEVC · cerca de metade do tamanho do H.264. Requer uma GPU que decodifique HEVC."
+"HEVC, qualidade inferior e 30 fps · menor predefinição, codificação mais lenta."
+"ATALHO"
+"Configurações de HUD indisponíveis"
+"HUD"
+"Handles"
+"Devolve memória assim que o papel de parede pausa. Desligado retoma mais rápido."
+"Folha de especificações de hardware CPU, GPU e RAM"
+"Cartão de especificações de hardware e tempo de atividade"
+"Fim da altura"
+"Névoa por altura"
+"Cor da névoa por altura"
+"Início da altura"
+"Hibernado"
+"Ocultar todos os apps"
+"Ocultar tudo"
+"Ocultar borda"
+"Ocultar rodapé"
+"Ocultar em tela cheia"
+"Ocultar sobreposto"
+"Ocultar recomendados"
+"Ocultar busca"
+"Ocultar detalhes técnicos"
+"Mais alto parece mais nítido, mais baixo mais suave."
+"Atalhos"
+"Atalhos: {hotkeys} · Dia: {day} · Noite: {night}"
+"Passar mouse"
+"Quão clara é a imagem."
+"Quão rápido o papel de parede reproduz. 1× é a velocidade normal."
+"Como o papel de parede preenche cada tela."
+"Quão vivas são as cores."
+"Matiz"
+"Endereço IPv4 que o cartão faz ping, por exemplo 1.1.1.1. Salvo com Enter ou clicando fora."
+"ITENS"
+"Etiqueta central ociosa"
+"Texto de mídia ocioso"
+"Word clock em inglês iluminado 11x10"
+"Caminho de arquivo ou pasta de imagem para a apresentação. Digite e pressione Enter ou clique fora para salvar."
+"Imagem"
+"Arquivo ou pasta de imagem"
+"Importar configuração"
+"{copied} papel{plural} importado"
+"Fica só para o RustyWallpaper. Cerca de 120 MB."
+"Instalar"
+"Instalar o ffmpeg"
+"Instalado"
+"Instalando o ffmpeg…"
+"Instalando…"
+"Instantâneo"
+"Calendário mensal interativo com setas"
+"Ela codifica em segundo plano com prioridade abaixo do normal em {threads} threads, e pode levar um minuto. Você pode continuar trabalhando."
+"Item {n}"
+"Iterações"
+"Relógio dividido JaxCore Valli"
+"Pule para um canto ou borda do monitor."
+"Continuar rodando"
+"Manter"
+"Manter posição"
+"Continuar reproduzindo"
+"Teclas que controlam a reprodução de qualquer lugar."
+"MODO DE INÍCIO"
+"LAYOUT E SEÇÕES"
+"Rótulo"
+"Quadros atrasados"
+"Modo de layout"
+"Layout: Geral"
+"Layout: {name}"
+"Esquerda"
+"Biblioteca"
+"Contadores vitalícios"
+"Texto claro"
+"Claro"
+"Aliviar"
+"Cópias leves ligadas. Reproduzindo a cópia leve."
+"Cópias leves"
+"Cópias leves são só para arquivos de vídeo"
+"Cópias leves precisam do ffmpeg"
+"Cópias leves desligadas. Reproduzindo o original."
+"Falha na cópia leve"
+"Falha na cópia leve: {e}"
+"Cópia leve pronta"
+"Cópia leve salva ({pct}% do tamanho original)"
+"Limita a taxa de quadros. Sem limite segue o vídeo."
+"Links"
+"Cartão de encaixe para aplicativos de vidro líquido"
+"Bateria de vidro líquido e anel BT"
+"Espectro de áudio de desktop ao vivo de 32 bandas"
+"Estatísticas ao vivo (HUD da barra de tarefas)"
+"Estatísticas ao vivo"
+"Potência da bateria ativa e pílula de estado de energia"
+"Custo ao vivo"
+"Criptografia ao vivo e ticker de preço de ações"
+"Temperatura e previsão de matriz de pontos ao vivo"
+"Velocidade de download/upload ao vivo e ping de latência"
+"Gráfico de histórico CPU/RAM/GPU rolante ao vivo"
+"Estatísticas ao vivo na barra de tarefas."
+"Estatísticas ao vivo"
+"Papéis de parede ao vivo: vídeos, imagens, GIFs, páginas da web e cenas do Wallpaper Engine. Transições de fade e revelação em círculo, um decodificador compartilhado entre monitores."
+"Bloquear todos os widgets"
+"Arquivos de log"
+"Arquivos de log, relatório de erro e redefinição de fábrica."
+"Repetir"
+"Loops"
+"JANELAS MAXIMIZADAS"
+"MÉTRICAS"
+"Criar e usar cópia leve"
+"Criar uma cópia leve?"
+"Criar cópia"
+"Criar cópia leve…"
+"Criando uma cópia leve"
+"Criando uma cópia leve. Isso pode levar um minuto…"
+"Manual"
+"Qualidade máxima"
+"Integração de mídia"
+"Memória e handles"
+"Memória"
+"Métrica (cpu/gpu/ram/net)"
+"Mini pílula de mídia flutuante"
+"Cartão Flip-Clock Mínimo"
+"Gráfico histórico mínimo de Sparkline"
+"Bolha mínima de ondas sonoras flutuantes"
+"Relógio analógico ferroviário suíço minimalista"
+"Modo"
+"Relógio diurno com serifa gigante Mond"
+"Segunda"
+"Monitor {n} {w}x{h}{primary}"
+"Monitor"
+"Monitore resolução, taxa de atualização e FPS"
+"Monitores e widgets"
+"Equalizador Monstercat/Horizon"
+"Mais ações"
+"Movimento"
+"Montanhas"
+"Influência do mouse"
+"Silenciar / reativar sons"
+"Alternar mudo"
+"Silenciar papel de parede"
+"Silencia o som próprio do papel de parede, o abaixa sob outros áudios ou o silencia em tela cheia. O volume segue o controle."
+"Nome"
+"Z próximo"
+"Rede"
+"Unidade de rede"
+"Rede"
+"Velocímetro de rede e ping"
+"Novo"
+"Próximo papel de parede"
+"Próximo"
+"Próximo na biblioteca"
+"Noite {hour}"
+"Papel de parede noturno"
+"Noite"
+"Caminho do papel de parede noturno"
+"Nenhum item do Workshop do Steam na sua biblioteca"
+"Nenhuma biblioteca do Wallpaper Engine foi encontrada neste PC. O Steam guarda os papéis de parede do Workshop em steamapps\\workshop\\content\\431960."
+"Ainda sem apps, então o papel de parede nunca pausa por um."
+"Nenhuma cidade corresponde"
+"Ainda sem itens. Adicione um abaixo."
+"Ainda sem cópia leve para {selected_name}. Crie uma abaixo ou clique com o botão direito em qualquer papel de parede."
+"Nenhum comando ou papel de parede corresponde"
+"Ainda sem monitores. Aplique um papel de parede e reabra Telas."
+"Ainda sem playlists. Crie uma abaixo."
+"Sem pôster"
+"Nenhum papel de parede selecionado"
+"Nenhum papel de parede encontrado nas suas pastas ainda. Cada papel de parede precisa de uma pasta própria com um project.json dentro."
+"Ainda sem widgets. Adicione um do catálogo abaixo."
+"Normal"
+"Não é um arquivo de configuração: {e}"
+"Agora não"
+"Não registrado."
+"Nada tocando"
+"Nothing"
+"Relógio de matriz de pontos Nothing"
+"Clima de matriz de pontos Nothing"
+"Nothing Estoque ao vivo / Crypto Ticker"
+"Barra de alternância rápida Nothing"
+"Mostradores analógicos duplos Nothing"
+"Tempo de atividade e mostrador de foco Nothing"
+"Nada aqui ainda"
+"Nada corresponde"
+"Nada posicionado. Adicione um widget do catálogo à esquerda ou pressione Adicionar pacote inicial."
+"Notificações enviadas"
+"Arte da faixa e controles de mídia em reprodução"
+"Números, gráficos e o que o mecanismo custa agora."
+"Obsidiana"
+"Oceano"
+"Desligado oculta todos os ícones e arquivos da área de trabalho."
+"Desligado"
+"Na bateria / economia de energia"
+"Ligado"
+"Ligado: você confirma antes de um vídeo sem cópia leve ganhar uma ao escolhê-lo. Desligado: começa sozinho depois que você para no papel de parede."
+"Um decodificador para todos os monitores"
+"Uma linha por saída do mecanismo."
+"Wi-Fi com um clique, mudo, microfone e barra de suspensão"
+"Só a tela principal anima"
+"Opacidade"
+"Opaco"
+"Abrir página da versão"
+"Abrir"
+"Abrir Telas"
+"Abrir Desempenho"
+"Abrir Widgets"
+"Abrir no Explorador de Arquivos"
+"Abrir pasta da biblioteca"
+"Abrir pasta de logs"
+"Abrir roda"
+"Formulário de bug do GitHub aberto no navegador"
+"Formulário de recurso do GitHub aberto no navegador"
+"Abre o formulário de issue do GitHub com sua versão do RustyWallpaper e detalhes do Windows. Você vê e pode mudar cada campo antes de postar; logs não são anexados por você."
+"Opção"
+"Cluster de telemetria de anel orbital"
+"Outras telas não recebem vídeo algum, o que economiza a memória delas. O decodificador é compartilhado de qualquer forma; isso pula as cópias extras."
+"Início por gesto externo"
+"Saídas"
+"Camadas desenhadas na área de trabalho."
+"SELEÇÃO DE PLAYLIST"
+"Pausar enquanto executa"
+"Pausar"
+"Pausar / retomar"
+"Pausar papel de parede"
+"Pausar com um app em tela cheia aberto"
+"Pausar quando coberto por janelas"
+"Pausar quando este monitor perde o foco"
+"Pausado · {reason_text}"
+"Pausado"
+"Pausado · {name}"
+"Pausa o papel de parede nos monitores que você não usa."
+"Por tela dá a cada monitor seu próprio papel de parede. Clonar põe o mesmo em todas. Abranger espalha um por todas as telas."
+"Por tela"
+"Papéis de parede aplicados por monitor"
+"Desempenho"
+"Física"
+"Escolha uma playlist primeiro"
+"Escolha um vídeo da biblioteca primeiro"
+"Escolha um papel de parede da biblioteca primeiro"
+"Escolha um widget à esquerda para editá-lo aqui. A prévia aparece no meio."
+"Escolha o layout e defina abaixo o papel de parede de cada tela."
+"Escolha até 3 cidades. LOCAL sempre vem primeiro."
+"Ping host IPv4"
+"Platina"
+"Reproduzir playlist"
+"Velocidade de reprodução"
+"Reprodução"
+"Reproduzindo suave"
+"Reproduzindo"
+"Playlist limpa"
+"Playlist excluída"
+"A playlist está vazia"
+"Playlist {n}"
+"Playlists"
+"Toca em qualquer PC"
+"Toca em qualquer PC. O padrão seguro."
+"Moldura de vidro Polaroid"
+"Consultando o mecanismo…"
+"Posição"
+"Etiqueta de energia"
+"Preferências redefinidas"
+"Preferências"
+"Etiqueta de prefixo"
+"Pré-carregar o próximo papel de parede"
+"Prepara o próximo em ociosidade para a troca ser instantânea. Desligado economiza RAM."
+"Apresentações"
+"Predefinição · quão pequena a cópia deve ser"
+"Pressione para pesquisar aplicativos e calcular matemática"
+"Papel de parede anterior"
+"Anterior"
+"Anterior na biblioteca"
+"Principal"
+"Contadores privados de commits, GPU e objetos."
+"Produtores"
+"Perfis e fontes"
+"Propriedades redefinidas"
+"Propriedades"
+"Valor da propriedade"
+"Transições de QoS"
+"Qualidade · CRF {crf_cur} (mais baixo fica melhor e gera arquivo maior)"
+"Regulador de qualidade"
+"Qualidade"
+"Nível e limites do regulador de qualidade."
+"Predefinição de qualidade"
+"Predefinição de qualidade: {name}"
+"Predefinições de qualidade, taxa de quadros, tamanho de renderização, quadros de espera e regras de pausa ficam em Desempenho, ao lado dos números ao vivo."
+"Controles deslizantes rápidos de volume, brilho e energia"
+"Unidade de RAM"
+"ATUALIZAÇÃO E LAYOUT"
+"Radial"
+"Configurações da roda indisponíveis"
+"Roda radial"
+"Refazer cópia leve…"
+"Recentes"
+"Recomendado para este PC · {tier}"
+"Recomendado para este PC"
+"Reduzir"
+"Atualizar detalhes do Workshop"
+"Atualizar biblioteca"
+"Registrado. O stub da bandeja e o mecanismo iniciam com o Windows."
+"Liberar papel de parede"
+"Remover {name} da biblioteca"
+"Remover"
+"Remover dos Favoritos"
+"Removido"
+"Removido dos Favoritos"
+"Removido do Workshop"
+"Removido da biblioteca"
+"Removido da playlist"
+"Escala de renderização"
+"Tamanho de renderização"
+"Renderizando prévia…"
+"Renderiza menor que a tela para economizar GPU e RAM. 100% é o tamanho total."
+"Relatar um bug"
+"Relatar um problema"
+"Redefinir preferências padrão"
+"Redefinir propriedades"
+"Redefinir ajuste"
+"Redefinir padrões"
+"Redefinir filtros"
+"Redefinir para padrões"
+"Redefinir…"
+"Restaurar (estatísticas desligadas)"
+"Restaurar (parar papel de parede)"
+"Restaurar Menu Iniciar do Windows"
+"Restaurar barra de tarefas do Windows"
+"Restaurar área de trabalho"
+"Retomar papel de parede"
+"Quadros retidos"
+"Relógio retrô animado com aba dividida"
+"Devolver memória ao pausar"
+"Discagem direita (cpu / gpu / ram)"
+"Direita"
+"Rotação"
+"Cerca de metade do tamanho do H.264. Requer GPU que decodifique HEVC (GTX série 10 e mais novas, Intel e AMD recentes)."
+"Rugosidade"
+"Rodando"
+"RustyWallpaper {app} · mecanismo {engine}"
+"Apenas o mecanismo do RustyWallpaper: {core_pct}% de um núcleo de {cores} núcleos ({pc_cpu}% da CPU deste PC), e {priv_mb} MB de memória privada, {ram_pct}% dos {ram_gb} GB de RAM deste PC. O estúdio e outros apps não contam."
+"Apenas o mecanismo do RustyWallpaper: {core_pct}% de um núcleo de {cores} núcleos ({pc_cpu}% da CPU deste PC), e {priv_mb} MB de memória privada. O estúdio e outros apps não contam."
+"ITEM SELECIONADO · ENTER PARA SALVAR"
+"ESTILO"
+"Sálvia"
+"Igual"
+"Coletando amostras. O gráfico se preenche no primeiro minuto."
+"Saturação"
+"Salvar ou carregar um arquivo de configuração."
+"Salvar"
+"Salvo no layout deste papel de parede. Fica ativo quando ele reproduz."
+"Escala"
+"Escala cada rótulo do estúdio."
+"Dispersão"
+"Propriedade da cena salva"
+"Cena"
+"Opções da cena"
+"Opção de cena salva"
+"Falha ao salvar as opções da cena"
+"Falha nas propriedades da cena"
+"Programação"
+"Tela"
+"Telas"
+"Buscar papéis de parede · {key}"
+"Buscar"
+"Espaço reservado para pesquisa"
+"Buscar cidade…"
+"Buscar fonte…"
+"Buscando…"
+"Buscar…"
+"Atalho do seletor definido como {eff}"
+"Calendário do Mês Limpo da Sequoia"
+"Definir em {label}"
+"Definir"
+"Define taxa de quadros, tamanho de renderização, quadros em espera e imagem em um clique."
+"Configurações aplicadas"
+"Configuração exportada para {path}"
+"Configuração importada"
+"Configuração importada. {missing} {noun} no backup {verb} não estão neste PC."
+"Shader"
+"Compartilhado"
+"Nitidez"
+"Desloca todas as cores pela roda."
+"Mostrar tudo"
+"Mostrar na área de trabalho"
+"Mostrar apenas:"
+"Mostrar detalhes técnicos"
+"Mostrado na lista de widgets. Digite e pressione Enter ou clique fora para salvar."
+"Mostra as tags públicas do Workshop, o criador e o status de atualização e remoção dos itens que já estão neste PC. Nada é baixado."
+"Mostra os papéis de parede da sua biblioteca do Wallpaper Engine (Steam Workshop e seus projetos do WE) na biblioteca, sem movê-los."
+"Aleatório"
+"Prata"
+"Desde que o mecanismo iniciou."
+"Tamanho"
+"Tamanhos variam com o vídeo. Desligue quando quiser; os originais voltam a tocar."
+"Cor do reflexo do céu"
+"Pequeno"
+"Cópias menores dos vídeos para uma reprodução mais suave."
+"Menor"
+"O menor dos três. Requer GPU que decodifique AV1 (RTX série 30, Arc, RX 7000 e mais novas); decodificação por software perde quadros."
+"Mínimo"
+"Saudação diária inteligente, relógio e linha de status"
+"Suave"
+"Posição de encaixe"
+"Ágil"
+"Fonte"
+"Espaço"
+"Abranger tudo"
+"Velocidade"
+"Hora e data verticais em tela dividida"
+"Iniciar com o Windows"
+"Menu Iniciar"
+"Início"
+"Estilo do Menu Iniciar"
+"Iniciar RustyWallpaper ao fazer login"
+"Menu Iniciar"
+"Densidade inicial"
+"Configurações do Menu Iniciar indisponíveis"
+"Iniciar estilo"
+"Iniciar o papel de parede com o Windows."
+"Inicialização"
+"Aço"
+"Parado"
+"Impede arrastar widgets na área de trabalho."
+"Capacidade da unidade de armazenamento e barras de espaço livre"
+"Loja"
+"Intensidade"
+"Esticar"
+"Estúdio já aberto"
+"Sugerir um recurso"
+"Cidade resumida (ou automática)"
+"Domingo"
+"Superfície"
+"Swapchain est."
+"Troca o papel de parede nos seus horários de dia e noite ou segue o tema do Windows. Escolha um vídeo da biblioteca para cada faixa ou deixe no papel compartilhado."
+"Mostrador analógico da ferrovia suíça"
+"Horas de troca (toque para avançar)"
+"Tempo de atividade do sistema e temporizador de foco clique para iniciar"
+"Sistema"
+"O sistema segue os efeitos de animação do Windows."
+"OPACIDADE DA TINTURA"
+"Tags"
+"Alvo"
+"Estilo da barra de tarefas"
+"Barra de tarefas"
+"Estatísticas HUD da barra de tarefas"
+"Configurações da barra de tarefas indisponíveis"
+"Estatísticas da barra de tarefas"
+"Detalhes técnicos"
+"Tinta do texto"
+"Tamanho do texto"
+"Esse arquivo não é uma configuração do RustyWallpaper"
+"A tela em que este widget está."
+"O visual do Menu Iniciar do mecanismo."
+"O visual da barra de tarefas do mecanismo sobre a barra do Windows."
+"O layout usado por todos os papéis de parede. Escolha um para dar um próprio a ele."
+"O mesmo papel de parede em todas as telas compartilha um decodificador. Papéis diferentes por tela são definidos em Telas."
+"A versão curta. Os números completos estão abaixo."
+"O papel de parede pausa enquanto um jogo ou player de vídeo está em tela cheia."
+"Tema"
+"Pílula de potência térmica e energética"
+"Estes monitores vêm do estúdio porque o mecanismo não hospeda vídeo agora. As atribuições valem quando um papel de parede estiver tocando."
+"Esta compilação é a versão {version}. Ainda sem canal de atualização configurado, então não há o que verificar."
+"Esta compilação é a versão {version}. Nada baixa ou instala sozinho."
+"Este shader não pode ser exibido: {problem}"
+"Limite"
+"Símbolos de ação (2, vírgula)"
+"Nível"
+"Cabeçalho do bloco"
+"Formato de hora (24h/12h)"
+"Tonalidade"
+"Centro superior"
+"Canto superior esquerdo"
+"Superior direita"
+"Canto superior direito"
+"Transição"
+"Pílula holofote translúcida"
+"Transparente"
+"Tendência"
+"Tente outra busca ou limpe o filtro."
+"Ligar cópias leves?"
+"Ligar"
+"Liga ou desliga todos os widgets."
+"Relógio analógico duplo + mostrador CPU/GPU/RAM ao vivo"
+"Dois símbolos de mercado, separados por vírgula, como BTC,NVDA. Salvo com Enter ou clicando fora."
+"Digite um comando…"
+"Tipo"
+"Digite X e Y e pressione Enter. Desbloqueie (cadeado na lista) para arrastá-lo na área de trabalho."
+"Digite e pressione Enter ou clique fora para salvar. Padrão: {param_default}"
+"Digite e pressione Enter ou clique fora para salvar."
+"Relógio de palavras tipográfico"
+"Fonte da interface"
+"UNIDADES"
+"Objetos USER"
+"Não atribuído"
+"Sem limite · cor e nitidez reforçadas"
+"Sem limite"
+"Desfazer"
+"Desfeito"
+"Criador desconhecido"
+"Reativar som do papel de parede"
+"Atualização"
+"Atualização disponível"
+"Atualizado em {date}"
+"Atualizações"
+"Tempo ativo"
+"Usar pasta da biblioteca"
+"Usar cópia leve"
+"Usar original"
+"Usar {preset} · {blurb}"
+"A versão {current} é a mais recente no canal."
+"A versão {latest} saiu (esta compilação é {current}). {notes}"
+"A versão {latest} saiu. Esta compilação é {current}."
+"Kanji japonês vertical e banner da cidade"
+"Vídeo · {size}"
+"Vídeo"
+"Vídeos, imagens e GIFs da pasta da biblioteca ou soltos na janela."
+"Espectro radial VisBubble"
+"Cabeçalho de resumo inteligente VisionOS"
+"RAIO"
+"Quadros em espera (RAM)"
+"Papel de parede · {name}"
+"Papel de parede"
+"Este pertence ao Wallpaper Engine; remova-o por lá."
+"Biblioteca do Wallpaper Engine"
+"Propriedades de usuário do Wallpaper Engine para este papel de parede web. Mudanças são enviadas ao papel de parede em execução."
+"Áudio do papel de parede"
+"Papel de parede aplicado"
+"Áudio do papel de parede ligado"
+"Papel de parede silenciado"
+"Papel de parede pausado"
+"Papel de parede restaurado"
+"Papel de parede retomado"
+"Seletor de papel de parede (Win+T sempre funciona)"
+"Papéis de parede"
+"Cidade do tempo (ou automático)"
+"Propriedade web salva"
+"Web"
+"Falha nas propriedades web"
+"O que o mecanismo faz na bateria ou economia de energia."
+"O que o mecanismo está fazendo agora e os controles por trás."
+"Quando parar"
+"De onde vêm os papéis de parede."
+"Widget adicionado. Arraste-o na área de trabalho para posicionar."
+"Widget excluído"
+"Widget duplicado"
+"Editor de widgets"
+"Nome do widget"
+"Opção do widget salva"
+"Opção do widget"
+"Atualização do widget"
+"Widget redefinido para padrões"
+"Configurações de widgets indisponíveis"
+"Widgets"
+"Widgets já desaceleram quando ociosos ou ocultos. O tempo por widget fica em Widgets."
+"Largura · Tela corresponde à tela mais larga; Fonte mantém o tamanho original"
+"Vento"
+"Direção do vento"
+"Intensidade do vento"
+"Toque XAML do Windows 11"
+"Detalhes do Workshop"
+"Detalhes do Workshop salvos"
+"Etiqueta da estação de trabalho"
+"Cidades do mundo (separadas por vírgula)"
+"X px"
+"Y px"
+"Sua própria mistura usando as configurações abaixo."
+"Seus widgets"
+"amanteigado"
+"centro"
+"travando, aumente o limite ou os quadros em espera"
+"coberto nesta tela"
+"tela desligada"
+"ex. Ctrl+Alt+M"
+"ex. Ctrl+Alt+W"
+"ffmpeg falhou (código {status})"
+"ffmpeg falhou (código {status}): {tail}"
+"ffmpeg pronto"
+"ffmpeg não encontrado ({e}). Instale-o ou adicione-o ao PATH."
+"preencher"
+"ajustar"
+"app em foco cobrindo esta tela"
+"tela cheia nesta tela"
+"saudável"
+"pesado"
+"pesado, tente Economia de bateria"
+"oculto"
+"host indisponível"
+"arquivo da biblioteca"
+"arquivos da biblioteca"
+"leve"
+"bloqueado"
+"pouca memória"
+"Bloco do Centro de Controle macOS"
+"requer decodificação AV1 por hardware"
+"requer decodificação HEVC por hardware"
+"sem telas"
+"nenhum"
+"não está rodando"
+"desligado"
+"ligado"
+"tamanho original"
+"pausado por regra de app"
+"pausado"
+"toca em qualquer PC"
+"Verificando…"
+"sessão remota"
+"protetor de tela"
+"largura da tela"
+"sessão bloqueada"
+"mostrado"
+"suave"
+"parando"
+"esticar"
+"studio.log guarda avisos e erros e rotaciona em 1 MB, crash.log guarda travamentos com backtrace e glass.log guarda linhas de conexão e sondagem do HyperGlass. Eles ficam na pasta RustyWallpaper deste PC."
+"sistema suspenso"
+"sistema"
+"o papel de parede selecionado"
+"este vídeo"
+"digite um caminho, pressione Enter"
+"desbloqueado · arraste na área de trabalho"
+"sim ({c})"
+"{label} · {uid} · nativo {w}x{h} px"
+"{label}: {reason}"
+"{name} ({n} itens)"
+"{name} tem uma cópia leve. Ligue para reproduzi-la; o arquivo original nunca é alterado."
+"{name} tem layout próprio. Mudanças em Geral não o afetam."
+"{name} ainda não tem cópia leve. Uma cópia é menor e toca em seu lugar; o arquivo original nunca é alterado."
+"{name} reproduz sua cópia leve ({codec}, {width})."
+"{name} · arraste para uma tela ou clique para escolher"
+"{name} · {id}"
+"{name} · {subtitle}"
+"{name} · {target}"
+"{n} minutos"
+"{n} de {total} · ↑↓←→/jk · Enter ⏎ · Esc"
+"{n} tela{plural}"
+"{n} {w}×{h} · {name}"
+"{pc_cpu}% da CPU deste PC · {priv_mb} MB RAM"
+"{pct}% do tamanho total"
+"{pct}% do tamanho nativo."
+"{pct}% do original de {mb} MB"
+"{pct}% opaco."
+"{query} · {n} mostrados"
+"{state} · {lock} · @{x},{y}{label}"
+"{state} · {scale}% · @{x},{y}"
+"{summary} · Seletor: {selector}. Enter aplica. Uma combinação desconhecida mantém a antiga."
+"{verdict} · {fps} fps · {mem} MB ({mem_word}) · último minuto"
+"{w}×{h} · {fps} fps · {time_txt} · {decode}"
+"{} não está mais na biblioteca"
+"~{m} min para codificar"
+"~{s} s para codificar"
+"↑↓ navegar · Enter executar · Esc fechar"
 ];

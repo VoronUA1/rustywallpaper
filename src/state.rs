@@ -2158,6 +2158,23 @@ pub fn save_scene_options(
     }
 }
 
+/// Cached public Steam Workshop details (`workshop-meta.json`): tags, creator,
+/// last update and removed state for items already under Steam's `431960`
+/// folder. Read-only cache; nothing is downloaded.
+pub fn load_workshop_meta() -> crate::workshop_meta::WorkshopStore {
+    std::fs::read_to_string(dir().join("workshop-meta.json"))
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default()
+}
+
+pub fn save_workshop_meta(store: &crate::workshop_meta::WorkshopStore) {
+    if let Ok(text) = serde_json::to_string_pretty(store) {
+        let _ = std::fs::create_dir_all(dir());
+        let _ = std::fs::write(dir().join("workshop-meta.json"), text);
+    }
+}
+
 /// The editable property definitions of a Wallpaper Engine web or scene project:
 /// `properties` in project.json, sorted by their `order` field (or name),
 /// returned as (name, definition object).
