@@ -301,6 +301,7 @@ impl Studio {
                         .text_xs()
                         .bg(if *uid == cur { p.selection } else { p.tile_bg })
                         .text_color(if *uid == cur { p.text } else { p.text_secondary })
+                        .cursor_pointer()
                         .hover(|s| s.bg(p.tile_hover))
                         .child(ulabel.to_string())
                         .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
@@ -566,8 +567,10 @@ impl Studio {
             layout::DESKTOP_TAB_STATS => v_flex()
                 .w_full()
                 .gap_3()
-                .child(self.perf_stats_body(cx))
+                // Settings first: the live stats above them reflow on every
+                // poll, which moved the controls out from under the click.
                 .child(self.desk_hud_body(cx))
+                .child(self.perf_stats_body(cx))
                 .into_any_element(),
             _ => self.desk_taskbar_body(cx),
         };
