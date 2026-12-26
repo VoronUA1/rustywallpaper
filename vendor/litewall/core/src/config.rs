@@ -550,7 +550,7 @@ impl Command {
         if command.verb == "assign" && command.assignments.is_empty() {
             return Err(Error::new("Assignments required"));
         }
-        const VERBS: [&str; 37] = [
+        const VERBS: [&str; 38] = [
             "assign",
             "autostart",
             "playlist",
@@ -563,6 +563,7 @@ impl Command {
             "set-web",
             "set-scene",
             "scene-properties",
+            "scene-options",
             "fit",
             "monitor-mode",
             "settings",

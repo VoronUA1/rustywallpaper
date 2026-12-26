@@ -222,6 +222,35 @@ fn saved_scene_props(targets: &[Target]) -> BTreeMap<String, serde_json::Value> 
     props
 }
 
+/// Scene-option edits saved by the studio (`scene-options.json`), keyed by
+/// the scene folder's canonical path. Applied on cold start and on restart.
+fn saved_scene_options(targets: &[Target]) -> BTreeMap<String, serde_json::Value> {
+    let mut options = BTreeMap::new();
+    let Some(dir) = targets
+        .iter()
+        .find(|t| t.kind == "scene")
+        .map(|t| std::path::PathBuf::from(&t.assignment.path))
+    else {
+        return options;
+    };
+    let key = std::fs::canonicalize(&dir)
+        .unwrap_or_else(|_| dir.clone())
+        .to_string_lossy()
+        .into_owned();
+    if let Ok(directory) = paths::data_directory() {
+        if let Ok(text) = std::fs::read_to_string(directory.join("scene-options.json")) {
+            if let Ok(doc) = serde_json::from_str::<serde_json::Value>(&text) {
+                if let Some(over) = doc.get(&key).and_then(|v| v.as_object()) {
+                    for (name, value) in over {
+                        options.insert(name.clone(), value.clone());
+                    }
+                }
+            }
+        }
+    }
+    options
+}
+
 /// The web property edits saved by the studio (`web-props.json`) and the
 /// `directory` properties of the first web project, for a cold start with no
 /// studio running to push them.
@@ -387,6 +416,8 @@ pub(crate) struct Controller {
     /// User-property edits last sent for scene wallpapers; applied to the
     /// renderer on start and on every reload.
     pub(crate) scene_props: BTreeMap<String, serde_json::Value>,
+    /// Scene options last sent for the scene wallpaper (scene-options.json).
+    pub(crate) scene_options: BTreeMap<String, serde_json::Value>,
     /// Coverage rests while a still scene sits parked (see `refresh_scene_coverage_rest`).
     pub(crate) scene_rest: crate::scene::SceneRest,
     /// User-property edits last sent for web wallpapers; re-applied when a
@@ -575,6 +606,7 @@ impl Controller {
             scene: None,
             scene_lost_at: None,
             scene_props: BTreeMap::new(),
+            scene_options: BTreeMap::new(),
             scene_rest: crate::scene::SceneRest::default(),
             web_props: BTreeMap::new(),
             web_audio: litewall_win::widget_providers::StereoSpectrumWorker::new(),
@@ -3496,10 +3528,16 @@ impl Controller {
             if self.scene_props.is_empty() {
                 self.scene_props = saved_scene_props(&self.targets);
             }
+            if self.scene_options.is_empty() {
+                self.scene_options = saved_scene_options(&self.targets);
+            }
             match crate::scene::SceneSession::start(&self.config, &self.targets) {
                 Ok(mut scene) => {
                     if !self.scene_props.is_empty() {
                         scene.apply_user_properties(self.scene_props.clone());
+                    }
+                    if !self.scene_options.is_empty() {
+                        scene.apply_scene_options(self.scene_options.clone());
                     }
                     self.scene = Some(scene);
                     self.scene_rest.reset();
@@ -4354,6 +4392,21 @@ impl Controller {
                 self.scene_props = props.clone();
                 if let Some(scene) = &mut self.scene {
                     scene.apply_user_properties(props);
+                }
+                Ok(self.snapshot(false))
+            }
+            "scene-options" => {
+                let object = command
+                    .payload
+                    .as_object()
+                    .ok_or_else(|| Error::new("scene-options payload must be an object"))?;
+                let options: BTreeMap<String, serde_json::Value> = object
+                    .iter()
+                    .map(|(k, v)| (k.clone(), json_to_serde(v)))
+                    .collect();
+                self.scene_options = options.clone();
+                if let Some(scene) = &mut self.scene {
+                    scene.apply_scene_options(options);
                 }
                 Ok(self.snapshot(false))
             }

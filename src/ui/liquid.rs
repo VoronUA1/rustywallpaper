@@ -183,9 +183,9 @@ fn switches() -> std::sync::MutexGuard<'static, BTreeMap<String, SwitchMotion>> 
     SWITCHES.lock().unwrap_or_else(|p| p.into_inner())
 }
 
-/// The track and thumb of a switch, over glass. The caller adds the state word beside it. `toggle` runs on a click; a disabled switch
-/// takes none. Keyboard behaviour is the same as the classic switch's (it has none of its own).
-pub fn switch_track(id: ElementId, p: &Palette, on: bool, disabled: bool, animate: bool, toggle: impl Fn(&mut Window, &mut App) + 'static) -> AnyElement {
+/// The track and thumb of a switch, over glass. The caller adds the state word beside it and owns the
+/// click on the row around it. Keyboard behaviour is the same as the classic switch's (it has none of its own).
+pub fn switch_track(id: ElementId, p: &Palette, on: bool, disabled: bool, animate: bool, _toggle: impl Fn(&mut Window, &mut App) + 'static) -> AnyElement {
     let now = Instant::now();
     let (progress, running) = {
         let mut all = switches();
@@ -213,7 +213,7 @@ pub fn switch_track(id: ElementId, p: &Palette, on: bool, disabled: bool, animat
             s
         });
     }
-    let mut track = div()
+    let track = div()
         .id(id)
         .group(group)
         // Tab reaches the switch; Space/Enter flips it (the classic switch does the same via its focus handler in the caller rows)
@@ -223,6 +223,7 @@ pub fn switch_track(id: ElementId, p: &Palette, on: bool, disabled: bool, animat
         .w(px(SW_W))
         .h(px(SW_H))
         .rounded_full()
+        .cursor_pointer()
         .bg(switch_track_fill(on, p.dark, disabled, p.accent))
         // (only while the thumb slides is a frame asked for)
         .child(
@@ -240,9 +241,8 @@ pub fn switch_track(id: ElementId, p: &Palette, on: bool, disabled: bool, animat
             .size_full(),
         )
         .child(thumb);
-    if !disabled {
-        track = track.cursor_pointer().on_click(move |_, window, cx| toggle(window, cx));
-    }
+    // The row owns the click. Giving the track its own handler swallowed
+    // clicks on the switch itself and made toggles feel unreliable.
     track.into_any_element()
 }
 

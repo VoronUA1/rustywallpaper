@@ -2138,6 +2138,26 @@ pub fn save_web_props(
     }
 }
 
+/// Scene-option overrides made in the inspector for scene wallpapers:
+/// `scene-options.json` maps the canonical project folder path to
+/// `{ sceneGeneralKey: value }` (for example `{"bloom": true, "fov": 75}`).
+/// Keyed by canonical path so a moved folder loses its overrides, the same
+/// shape the engine reads on a cold start.
+pub fn load_scene_options() -> std::collections::BTreeMap<String, serde_json::Map<String, serde_json::Value>> {
+    std::fs::read_to_string(dir().join("scene-options.json"))
+        .ok()
+        .and_then(|t| serde_json::from_str(&t).ok())
+        .unwrap_or_default()
+}
+
+pub fn save_scene_options(
+    options: &std::collections::BTreeMap<String, serde_json::Map<String, serde_json::Value>>,
+) {
+    if let Ok(text) = serde_json::to_string_pretty(options) {
+        let _ = std::fs::write(dir().join("scene-options.json"), text);
+    }
+}
+
 /// The editable property definitions of a Wallpaper Engine web or scene project:
 /// `properties` in project.json, sorted by their `order` field (or name),
 /// returned as (name, definition object).
