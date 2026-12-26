@@ -2035,17 +2035,23 @@ impl Studio {
                 "true" | "1" | "yes" | "on"
             )),
             "slider" => {
-                let v = typed.parse::<f64>().unwrap_or(0.0);
+                let Ok(v) = typed.trim().parse::<f64>() else {
+                    return;
+                };
+                if !v.is_finite() {
+                    return;
+                }
                 let min = def
                     .as_ref()
                     .and_then(|d| d.get("min"))
                     .and_then(|m| m.as_f64())
-                    .unwrap_or(f64::MIN);
+                    .unwrap_or(0.0);
                 let max = def
                     .as_ref()
                     .and_then(|d| d.get("max"))
                     .and_then(|m| m.as_f64())
-                    .unwrap_or(f64::MAX);
+                    .unwrap_or(100.0);
+                let max = if max > min { max } else { min + 100.0 };
                 serde_json::json!(v.clamp(min, max))
             }
             "color" => match crate::we_props::parse_color_input(typed) {
@@ -5139,7 +5145,13 @@ impl Render for Studio {
             self.drag_hover = false;
         }
         if let Some(dir) = self.web_prop_send.take() {
-            self.send_web_props(&dir, cx);
+            let still_selected = self
+                .selected
+                .and_then(|i| self.videos.get(i))
+                .is_some_and(|current| current == &dir);
+            if still_selected {
+                self.send_web_props(&dir, cx);
+            }
         }
         self.ensure_web_prop_sliders(cx);
         if let Some((ox, oy, nx, ny)) = self.widget_field_sync.take() {

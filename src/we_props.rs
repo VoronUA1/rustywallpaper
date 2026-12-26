@@ -87,7 +87,11 @@ pub fn property_defs(project_dir: &Path) -> Vec<(String, Value)> {
     if !project_dir.is_dir() {
         return Vec::new();
     }
-    let Ok(text) = std::fs::read_to_string(project_dir.join("project.json")) else {
+    let path = project_dir.join("project.json");
+    if std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0) > 8 * 1024 * 1024 {
+        return Vec::new();
+    }
+    let Ok(text) = std::fs::read_to_string(path) else {
         return Vec::new();
     };
     let Ok(doc) = serde_json::from_str::<Value>(&text) else {
@@ -103,11 +107,16 @@ pub fn property_defs(project_dir: &Path) -> Vec<(String, Value)> {
     };
     let mut list: Vec<(f64, String, Value)> = props
         .iter()
-        .map(|(name, def)| {
+        .filter_map(|(name, def)| {
+            // Every real entry is an object with a type; a malformed entry
+            // must not become an editable row with an empty kind.
+            if !def.is_object() || def.get("type").and_then(Value::as_str).is_none() {
+                return None;
+            }
             let mut def = def.clone();
             resolve_localization(&doc, &mut def);
             let order = def.get("order").and_then(Value::as_f64).unwrap_or(0.0);
-            (order, name.clone(), def)
+            Some((order, name.clone(), def))
         })
         .collect();
     list.sort_by(|a, b| {
@@ -150,6 +159,12 @@ pub fn is_value_type(kind: &str) -> bool {
     VALUE_TYPES.contains(&kind)
 }
 
+/// Wallpaper Engine keeps `schemecolor` in the properties map, but users
+/// change it from the Scheme color dialog rather than the wallpaper's list.
+pub fn is_internal_property(name: &str) -> bool {
+    name == "schemecolor"
+}
+
 /// A Wallpaper Engine color string (`"0.2 0.4 0.8"`) as RGB channels.
 pub fn color_rgb(value: &serde_json::Value) -> Option<(f32, f32, f32)> {
     let text = value.as_str()?;
@@ -157,7 +172,7 @@ pub fn color_rgb(value: &serde_json::Value) -> Option<(f32, f32, f32)> {
     let r: f32 = parts.next()?.parse().ok()?;
     let g: f32 = parts.next()?.parse().ok()?;
     let b: f32 = parts.next()?.parse().ok()?;
-    if parts.next().is_some() {
+    if parts.next().is_some() || !r.is_finite() || !g.is_finite() || !b.is_finite() {
         return None;
     }
     Some((r.clamp(0.0, 1.0), g.clamp(0.0, 1.0), b.clamp(0.0, 1.0)))
@@ -191,7 +206,7 @@ pub fn parse_color_input(text: &str) -> Option<String> {
         .map(str::parse::<f32>)
         .collect::<Result<_, _>>()
         .ok()?;
-    if nums.len() != 3 {
+    if nums.len() != 3 || nums.iter().any(|n| !n.is_finite()) {
         return None;
     }
     let scale = if nums.iter().any(|n| *n > 1.0) {
@@ -240,6 +255,10 @@ pub fn slider_step(def: &serde_json::Value) -> f64 {
 }
 
 // ---------------------------------------------------------------- condition language
+
+const MAX_CONDITION_BYTES: usize = 8192;
+const MAX_CONDITION_TOKENS: usize = 1024;
+const MAX_PARSE_DEPTH: usize = 96;
 
 #[derive(Clone, Debug, PartialEq)]
 enum CondVal {
@@ -407,6 +426,7 @@ enum Expr {
 struct Parser {
     toks: Vec<Tok>,
     pos: usize,
+    depth: usize,
 }
 
 impl Parser {
@@ -441,7 +461,13 @@ impl Parser {
     }
 
     fn parse_expr(&mut self) -> Option<Expr> {
-        self.parse_ternary()
+        if self.depth >= MAX_PARSE_DEPTH {
+            return None;
+        }
+        self.depth += 1;
+        let expr = self.parse_ternary();
+        self.depth -= 1;
+        expr
     }
 
     fn parse_ternary(&mut self) -> Option<Expr> {
@@ -451,7 +477,7 @@ impl Parser {
             if !self.eat(&Tok::Colon) {
                 return None;
             }
-            let no = self.parse_ternary()?;
+            let no = self.parse_expr()?;
             return Some(Expr::Cond(Box::new(cond), Box::new(yes), Box::new(no)));
         }
         Some(cond)
@@ -508,13 +534,22 @@ impl Parser {
     }
 
     fn parse_unary(&mut self) -> Option<Expr> {
-        if self.eat_op("\u{21}") {
-            return Some(Expr::Unary("\u{21}".into(), Box::new(self.parse_unary()?)));
+        if self.depth >= MAX_PARSE_DEPTH {
+            return None;
         }
-        if self.eat_op("-") {
-            return Some(Expr::Unary("-".into(), Box::new(self.parse_unary()?)));
-        }
-        self.parse_postfix()
+        self.depth += 1;
+        let expr = if self.eat_op("\u{21}") {
+            Some(Expr::Unary(
+                "\u{21}".into(),
+                Box::new(self.parse_unary()?),
+            ))
+        } else if self.eat_op("-") {
+            Some(Expr::Unary("-".into(), Box::new(self.parse_unary()?)))
+        } else {
+            self.parse_postfix()
+        };
+        self.depth -= 1;
+        expr
     }
 
     fn parse_postfix(&mut self) -> Option<Expr> {
@@ -687,8 +722,14 @@ fn eval(expr: &Expr, values: &Map<String, Value>) -> Option<CondVal> {
 /// Evaluates a Wallpaper Engine display condition. Returns `None` when the
 /// expression is malformed or uses something outside the supported subset.
 pub fn evaluate_condition(expression: &str, values: &Map<String, Value>) -> Option<bool> {
+    if expression.len() > MAX_CONDITION_BYTES {
+        return None;
+    }
     let toks = tokenize(expression)?;
-    let mut parser = Parser { toks, pos: 0 };
+    if toks.len() > MAX_CONDITION_TOKENS {
+        return None;
+    }
+    let mut parser = Parser { toks, pos: 0, depth: 0 };
     let expr = parser.parse_expr()?;
     if parser.pos != parser.toks.len() {
         return None;
@@ -748,5 +789,58 @@ mod tests {
         let v = values(&[]);
         assert_eq!(evaluate_condition("missing.value == null", &v), Some(true));
         assert_eq!(evaluate_condition("missing.value == true", &v), Some(false));
+    }
+
+    #[test]
+    fn string_and_number_methods_work() {
+        let v = values(&[
+            ("url", json!("https://example.com/a/b")),
+            ("level", json!(-2)),
+            ("items", json!(["one", "two"])),
+        ]);
+        assert_eq!(evaluate_condition("url.value.split(\"/\").length == 5", &v), Some(true));
+        assert_eq!(evaluate_condition("url.value.indexOf(\"example\") == 8", &v), Some(true));
+        assert_eq!(evaluate_condition("url.value.endsWith(\"/b\")", &v), Some(true));
+        assert_eq!(evaluate_condition("url.value.includes(\"nope\")", &v), Some(false));
+        assert_eq!(evaluate_condition("items.value.includes(\"two\")", &v), Some(true));
+        assert_eq!(evaluate_condition("items.value.length == 2", &v), Some(true));
+        assert_eq!(evaluate_condition("level.value < 0", &v), Some(true));
+        assert_eq!(evaluate_condition("level.value == -2", &v), Some(true));
+    }
+
+    #[test]
+    fn oversized_and_deep_conditions_are_rejected() {
+        let v = values(&[("showclock", json!(true))]);
+        let deep = format!("{}true{}", "(".repeat(300), ")".repeat(300));
+        assert_eq!(evaluate_condition(&deep, &v), None);
+        let long_unary = format!("{}true", "\u{21}".repeat(500));
+        assert_eq!(evaluate_condition(&long_unary, &v), None);
+        let long = format!("showclock.value{}\"\"", " ".repeat(9000));
+        assert_eq!(evaluate_condition(&long, &v), None);
+        let many = format!(
+            "showclock.value == true{}",
+            " && showclock.value == true".repeat(1200)
+        );
+        assert_eq!(evaluate_condition(&many, &v), None);
+        assert!(condition_visible(&json!({"condition": deep}), &v));
+    }
+
+    #[test]
+    fn color_and_slider_formatting() {
+        assert_eq!(color_hex(&json!("0.2 0.4 0.8")), "#3366CC");
+        assert_eq!(color_hex(&json!("NaN 0 0")), "#000000");
+        assert_eq!(color_hex(&json!("1 0 0 0")), "#000000");
+        assert_eq!(parse_color_input("#3366cc").as_deref(), Some("0.2000 0.4000 0.8000"));
+        assert_eq!(parse_color_input("255 0 128").as_deref(), Some("1.0000 0.0000 0.5020"));
+        assert_eq!(parse_color_input("NaN 0 0"), None);
+        assert_eq!(parse_color_input("inf 0 0"), None);
+        assert_eq!(parse_color_input("#12345"), None);
+        assert_eq!(slider_text(3.0, &json!({})), "3");
+        assert_eq!(slider_text(1.24, &json!({"fraction": true, "precision": 2})), "1.2");
+        assert_eq!(slider_text(1.234, &json!({"fraction": true, "precision": 4})), "1.234");
+        assert_eq!(slider_step(&json!({})), 1.0);
+        assert_eq!(slider_step(&json!({"fraction": true, "precision": 2})), 0.1);
+        assert_eq!(slider_step(&json!({"fraction": true, "precision": 4})), 0.001);
+        assert_eq!(slider_step(&json!({"fraction": true, "step": 0.25})), 0.25);
     }
 }

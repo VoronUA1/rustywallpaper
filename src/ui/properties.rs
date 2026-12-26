@@ -18,7 +18,9 @@ use crate::we_props;
 use crate::{glyph, Studio};
 
 fn plain_md(text: &str) -> String {
-    let chars: Vec<char> = text.chars().collect();
+    // The inspector is a narrow panel; cap long third-party descriptions so
+    // repeated bracket lookups cannot turn into a quadratic stall.
+    let chars: Vec<char> = text.chars().take(4000).collect();
     let mut out = String::new();
     let mut i = 0;
     while i < chars.len() {
@@ -79,7 +81,7 @@ fn rgb_hsla(r: f32, g: f32, b: f32, alpha: f32) -> Hsla {
 }
 
 fn we_color(value: &serde_json::Value, alpha: f32) -> Hsla {
-    let (r, g, b) = we_props::color_rgb(value).unwrap_or((0.5, 0.5, 0.5));
+    let (r, g, b) = we_props::color_rgb(value).unwrap_or((0.0, 0.0, 0.0));
     rgb_hsla(r, g, b, alpha)
 }
 
@@ -146,8 +148,17 @@ impl Studio {
             let _ = this.update(cx, |this, cx| {
                 if this.web_prop_send_gen == generation {
                     if let Some(dir) = this.web_prop_send_later.take() {
-                        this.web_prop_send = Some(dir);
-                        cx.notify();
+                        // The selection can move while the slider is settling.
+                        // Sending this directory's map to the new wallpaper
+                        // would feed it another project's property names.
+                        let still_selected = this
+                            .selected
+                            .and_then(|i| this.videos.get(i))
+                            .is_some_and(|current| current == &dir);
+                        if still_selected {
+                            this.web_prop_send = Some(dir);
+                            cx.notify();
+                        }
                     }
                 }
             });
@@ -319,6 +330,10 @@ impl Studio {
         let mut i = start;
         while i < end {
             let (name, def) = &defs[i];
+            if we_props::is_internal_property(name) {
+                i += 1;
+                continue;
+            }
             let kind = def.get("type").and_then(|v| v.as_str()).unwrap_or("");
             if kind == "groupend" {
                 i += 1;
@@ -543,6 +558,7 @@ impl Studio {
                     we_color(color, 0.92)
                 } else if let Some(hue) = def.get("hue").and_then(|v| v.as_f64()) {
                     Hsla {
+                        // `hue` is a 0..1 turn, which is also GPUI's Hsla range.
                         h: hue.clamp(0.0, 1.0) as f32,
                         s: 0.70,
                         l: 0.58,
@@ -551,6 +567,8 @@ impl Studio {
                 } else {
                     p.divider
                 };
+                // Wallpaper Engine falls back to the fade rule for a style it
+                // does not know, so only the explicitly drawn styles opt out.
                 let fade = matches!(
                     style,
                     "fade"
@@ -569,6 +587,9 @@ impl Studio {
                         | "multiply"
                         | "clusterslide"
                         | "spread"
+                ) || !matches!(
+                    style,
+                    "dots" | "notch" | "groove" | "ants" | "hatch" | "sonar"
                 );
                 let line = if fade {
                     div()
@@ -689,6 +710,8 @@ impl Studio {
                             this.web_prop_state.update(cx, |state, cx| {
                                 state.set_value(&field_c, window, cx);
                             });
+                            let focus = this.web_prop_state.read(cx).focus_handle(cx);
+                            window.focus(&focus, cx);
                             cx.notify();
                         }))
                         .into_any_element(),
@@ -697,10 +720,14 @@ impl Studio {
             "slider" => {
                 let pair = (ctx.project.to_string(), name.to_string());
                 let state = self.web_prop_sliders.get(&pair)?.clone();
+                let min = def.get("min").and_then(|v| v.as_f64()).unwrap_or(0.0);
+                let max = def.get("max").and_then(|v| v.as_f64()).unwrap_or(100.0);
+                let max = if max > min { max } else { min + 100.0 };
                 let value = current
                     .as_f64()
                     .or_else(|| def.get("value").and_then(|v| v.as_f64()))
-                    .unwrap_or(0.0);
+                    .unwrap_or(min)
+                    .clamp(min, max);
                 let label = label;
                 Some(
                     v_flex()
@@ -915,6 +942,8 @@ impl Studio {
                             this.web_prop_state.update(cx, |state, cx| {
                                 state.set_value(&field_init, window, cx);
                             });
+                            let focus = this.web_prop_state.read(cx).focus_handle(cx);
+                            window.focus(&focus, cx);
                             cx.notify();
                         }))
                         .into_any_element(),
