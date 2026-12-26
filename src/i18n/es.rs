@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 878] = [
+pub static TEXT: [&str; 895] = [
     " (principal)",
     " · Principal",
     " · activo",
@@ -879,4 +879,21 @@ pub static TEXT: [&str; 878] = [
     "~{m} min para codificar",
     "~{s} s para codificar",
     "↑↓ navegar · Intro ejecutar · Esc cerrar",
+    "Suavizado",
+    "Niebla",
+    "Dirección de la gravedad",
+    "Intensidad de la gravedad",
+    "Bloom HDR",
+    "Intensidad HDR",
+    "Umbral HDR",
+    "Fin de altura",
+    "Niebla por altura",
+    "Color de niebla por altura",
+    "Inicio de altura",
+    "Iteraciones",
+    "Física",
+    "Dispersión",
+    "Viento",
+    "Dirección del viento",
+    "Intensidad del viento",
 ];

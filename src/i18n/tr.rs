@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 878] = [
+pub static TEXT: [&str; 895] = [
     " (birincil)",
     " · Birincil",
     " · etkin",
@@ -879,4 +879,21 @@ pub static TEXT: [&str; 878] = [
     "Kodlama ~{m} dk",
     "Kodlama ~{s} sn",
     "↑↓ gez · enter çalıştır · esc kapat",
+    "Yumuşatma",
+    "Sis",
+    "Yer çekimi yönü",
+    "Yer çekimi gücü",
+    "HDR bloom",
+    "HDR gücü",
+    "HDR eşiği",
+    "Yükseklik sonu",
+    "Yükseklik sisi",
+    "Yükseklik sisi rengi",
+    "Yükseklik başlangıcı",
+    "Yineleme",
+    "Fizik",
+    "Saçılma",
+    "Rüzgar",
+    "Rüzgar yönü",
+    "Rüzgar gücü",
 ];

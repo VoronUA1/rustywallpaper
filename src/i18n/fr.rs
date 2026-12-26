@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 878] = [
+pub static TEXT: [&str; 895] = [
     " (principal)",
     " · Principal",
     " · actif",
@@ -879,4 +879,21 @@ pub static TEXT: [&str; 878] = [
     "~{m} min pour encoder",
     "~{s} s pour encoder",
     "↑↓ naviguer · Entrée exécuter · Échap fermer",
+    "Adoucissement",
+    "Brouillard",
+    "Direction de la gravité",
+    "Force de la gravité",
+    "Bloom HDR",
+    "Force HDR",
+    "Seuil HDR",
+    "Fin de hauteur",
+    "Brouillard de hauteur",
+    "Couleur du brouillard de hauteur",
+    "Début de hauteur",
+    "Itérations",
+    "Physique",
+    "Dispersion",
+    "Vent",
+    "Direction du vent",
+    "Force du vent",
 ];

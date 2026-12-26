@@ -434,6 +434,39 @@ pub struct SceneGeneral {
     /// Distance fog density at end distance (`0.0..1.0`).
     #[serde(default, deserialize_with = "crate::flex::opt_f32")]
     pub fogdistanceenddensity: Option<f32>,
+    /// Enable height fog.
+    #[serde(default, deserialize_with = "crate::flex::opt_bool")]
+    pub fogheight: Option<bool>,
+    /// Height fog RGB color string.
+    #[serde(default)]
+    pub fogheightcolor: Option<DynamicValue>,
+    /// Height at which height fog starts.
+    #[serde(default, deserialize_with = "crate::flex::opt_f32")]
+    pub fogheightstart: Option<f32>,
+    /// Height at which height fog reaches its end density.
+    #[serde(default, deserialize_with = "crate::flex::opt_f32")]
+    pub fogheightend: Option<f32>,
+    /// Height fog density at the start height.
+    #[serde(default, deserialize_with = "crate::flex::opt_f32")]
+    pub fogheightstartdensity: Option<f32>,
+    /// Height fog density at the end height.
+    #[serde(default, deserialize_with = "crate::flex::opt_f32")]
+    pub fogheightenddensity: Option<f32>,
+    /// Enable wind for bone physics.
+    #[serde(default, deserialize_with = "crate::flex::opt_bool")]
+    pub windenabled: Option<bool>,
+    /// Wind direction vector.
+    #[serde(default)]
+    pub winddirection: Option<DynamicValue>,
+    /// Wind strength.
+    #[serde(default)]
+    pub windstrength: Option<DynamicValue>,
+    /// Gravity direction vector for bone physics.
+    #[serde(default)]
+    pub gravitydirection: Option<DynamicValue>,
+    /// Gravity strength for bone physics.
+    #[serde(default)]
+    pub gravitystrength: Option<DynamicValue>,
     /// Enable screen-space ambient occlusion (`SCENESSAO`).
     #[serde(default)]
     pub ssao: Option<DynamicValue>,
@@ -515,6 +548,17 @@ impl SceneGeneral {
                 rgb[2].clamp(0.0, 1.0)
             ))
         }
+        fn vector(value: &Value) -> Option<String> {
+            let text = value.as_str()?.trim();
+            let mut parts = text.split_whitespace();
+            let x = parts.next()?.parse::<f32>().ok()?;
+            let y = parts.next()?.parse::<f32>().ok()?;
+            let z = parts.next()?.parse::<f32>().ok()?;
+            if parts.next().is_some() || !x.is_finite() || !y.is_finite() || !z.is_finite() {
+                return None;
+            }
+            Some(format!("{x:.5} {y:.5} {z:.5}"))
+        }
         fn literal_number(v: f32) -> Option<DynamicValue> {
             serde_json::Number::from_f64(f64::from(v))
                 .map(|n| DynamicValue::Literal(Value::Number(n)))
@@ -537,6 +581,24 @@ impl SceneGeneral {
         }
         if let Some(v) = options.get("bloomtint").and_then(color) {
             self.bloomtint = Some(literal_color(v));
+        }
+        if let Some(v) = options.get("hdr").and_then(flag) {
+            self.hdr = Some(v);
+        }
+        if let Some(v) = options.get("bloomhdrstrength").and_then(number) {
+            self.bloomhdrstrength = literal_number(v.clamp(0.0, 10.0));
+        }
+        if let Some(v) = options.get("bloomhdrthreshold").and_then(number) {
+            self.bloomhdrthreshold = literal_number(v.clamp(0.0, 4.0));
+        }
+        if let Some(v) = options.get("bloomhdrfeather").and_then(number) {
+            self.bloomhdrfeather = literal_number(v.clamp(0.0, 1.0));
+        }
+        if let Some(v) = options.get("bloomhdriterations").and_then(number) {
+            self.bloomhdriterations = literal_number(v.round().clamp(1.0, 8.0));
+        }
+        if let Some(v) = options.get("bloomhdrscatter").and_then(number) {
+            self.bloomhdrscatter = literal_number(v.clamp(0.0, 2.0));
         }
         if let Some(v) = options.get("clearcolor").and_then(color) {
             self.clearcolor = Some(literal_color(v));
@@ -564,6 +626,39 @@ impl SceneGeneral {
         }
         if let Some(v) = options.get("fogdistanceenddensity").and_then(number) {
             self.fogdistanceenddensity = Some(v.clamp(0.0, 1.0));
+        }
+        if let Some(v) = options.get("fogheight").and_then(flag) {
+            self.fogheight = Some(v);
+        }
+        if let Some(v) = options.get("fogheightcolor").and_then(color) {
+            self.fogheightcolor = Some(literal_color(v));
+        }
+        if let Some(v) = options.get("fogheightstart").and_then(number) {
+            self.fogheightstart = Some(v.clamp(-10000.0, 10000.0));
+        }
+        if let Some(v) = options.get("fogheightend").and_then(number) {
+            self.fogheightend = Some(v.clamp(-10000.0, 10000.0));
+        }
+        if let Some(v) = options.get("fogheightstartdensity").and_then(number) {
+            self.fogheightstartdensity = Some(v.clamp(0.0, 1.0));
+        }
+        if let Some(v) = options.get("fogheightenddensity").and_then(number) {
+            self.fogheightenddensity = Some(v.clamp(0.0, 1.0));
+        }
+        if let Some(v) = options.get("windenabled").and_then(flag) {
+            self.windenabled = Some(v);
+        }
+        if let Some(v) = options.get("winddirection").and_then(vector) {
+            self.winddirection = Some(literal_color(v));
+        }
+        if let Some(v) = options.get("windstrength").and_then(number) {
+            self.windstrength = literal_number(v.clamp(0.0, 20.0));
+        }
+        if let Some(v) = options.get("gravitydirection").and_then(vector) {
+            self.gravitydirection = Some(literal_color(v));
+        }
+        if let Some(v) = options.get("gravitystrength").and_then(number) {
+            self.gravitystrength = literal_number(v.clamp(0.0, 50.0));
         }
         if let Some(v) = options.get("fov").and_then(number) {
             self.fov = Some(v.clamp(5.0, 170.0));

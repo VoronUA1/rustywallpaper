@@ -11,6 +11,8 @@ use std::collections::{BTreeMap, HashMap};
 use frame_pkg::{MdlAnimation, MdlAnimationMode, MdlBoneKeyframe, MdlFile};
 use serde_json::Value;
 
+use crate::bone_physics::{BonePhysics, PhysicsFrame};
+
 /// Decomposed local bone transform (`T * Rz * Ry * Rx * S`).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct BoneTrs {
@@ -106,6 +108,8 @@ struct PuppetScratch {
 #[derive(Debug, Clone)]
 pub struct PuppetRig {
     parents: Vec<i32>,
+    bone_order: Vec<usize>,
+    physics: Option<RefCell<BonePhysics>>,
     inv_bind_world: Vec<[f32; 16]>,
     default_local_trs: Vec<BoneTrs>,
     animations: HashMap<u32, MdlAnimation>,
@@ -188,8 +192,14 @@ impl PuppetRig {
             });
         }
 
+        let physics = BonePhysics::from_bone_json(
+            skel.bones.iter().map(|b| b.constraints_json.as_str()),
+        )
+        .map(RefCell::new);
         Some(Self {
             parents,
+            bone_order: compute_bone_order(&skel.bones.iter().map(|b| b.parent).collect::<Vec<_>>()),
+            physics,
             inv_bind_world,
             default_local_trs,
             animations,
@@ -358,6 +368,18 @@ impl PuppetRig {
         blend_overrides: &[Option<f32>],
         f: F,
     ) {
+        self.evaluate_bones_std140_with_physics_into(time_sec, blend_overrides, None, f);
+    }
+
+    /// Physical variant of [`Self::evaluate_bones_std140_into`]. Physics bones are stepped once
+    /// per rendered frame; repeated outputs at the same scene time reuse the previous transforms.
+    pub fn evaluate_bones_std140_with_physics_into<F: FnOnce(&[u8])>(
+        &self,
+        time_sec: f32,
+        blend_overrides: &[Option<f32>],
+        physics_frame: Option<&PhysicsFrame>,
+        f: F,
+    ) {
         let bone_count = self.parents.len();
         let mut sc = self.scratch.borrow_mut();
         sc.cur_trs.copy_from_slice(&self.default_local_trs);
@@ -420,7 +442,24 @@ impl PuppetRig {
             out_bytes,
             ..
         } = &mut *sc;
-        compute_world_matrices_into(&self.parents, local_mats, world_pose, visit_state);
+        if let (Some(physics), Some(frame)) = (&self.physics, physics_frame) {
+            let mut physics = physics.borrow_mut();
+            physics.begin_frame(frame.time, frame.delta);
+            for &idx in &self.bone_order {
+                let parent = self.parents[idx];
+                let mut model = if parent >= 0 && (parent as usize) < local_mats.len() {
+                    mul_mat4(&world_pose[parent as usize], &local_mats[idx])
+                } else {
+                    local_mats[idx]
+                };
+                if let Some(extra) = physics.step_bone(idx, model, frame) {
+                    model = mul_mat4(&model, &extra);
+                }
+                world_pose[idx] = model;
+            }
+        } else {
+            compute_world_matrices_into(&self.parents, local_mats, world_pose, visit_state);
+        }
 
         // Pack each bone's `skin = world_pose[i] * inv_bind_world[i]` into 64-byte std140 `mat4x3`.
         #[allow(clippy::needless_range_loop)]
@@ -689,6 +728,37 @@ pub fn decompose_mat4_trs(m: &[f32; 16]) -> BoneTrs {
         rot: [rx, ry, rz],
         scale: [sx, sy, sz],
     }
+}
+
+/// Orders bones parents first so physics transforms propagate to children in one pass.
+fn compute_bone_order(parents: &[i32]) -> Vec<usize> {
+    let n = parents.len();
+    let mut order = Vec::with_capacity(n);
+    let mut placed = vec![false; n];
+    while order.len() < n {
+        let mut progress = false;
+        for i in 0..n {
+            if placed[i] {
+                continue;
+            }
+            let p = parents[i];
+            let parent_ready = p < 0 || (p as usize) < n && placed[p as usize];
+            if parent_ready {
+                placed[i] = true;
+                order.push(i);
+                progress = true;
+            }
+        }
+        if !progress {
+            for i in 0..n {
+                if !placed[i] {
+                    placed[i] = true;
+                    order.push(i);
+                }
+            }
+        }
+    }
+    order
 }
 
 fn compute_world_matrices(parents: &[i32], locals: &[[f32; 16]]) -> Vec<[f32; 16]> {

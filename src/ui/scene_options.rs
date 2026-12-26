@@ -29,6 +29,9 @@ enum Kind {
     Color {
         default: &'static str,
     },
+    Vector {
+        default: &'static str,
+    },
 }
 
 #[derive(Clone, Copy)]
@@ -76,9 +79,17 @@ const fn color(key: &'static str, label: &'static str, default: &'static str) ->
     }
 }
 
+const fn vector(key: &'static str, label: &'static str, default: &'static str) -> OptDef {
+    OptDef {
+        key,
+        label,
+        kind: Kind::Vector { default },
+    }
+}
+
 /// Every Scene option the renderer in this build honors. Order is the panel's
 /// reading order, split into sections by `ROWS`.
-const OPTIONS: [OptDef; 23] = [
+const OPTIONS: &[OptDef] = &[
     color("clearcolor", "Background color", "0 0 0"),
     color("ambientcolor", "Ambient color", "0.5 0.5 0.5"),
     color("skylightcolor", "Sky reflection color", "0.5 0.5 0.5"),
@@ -86,12 +97,29 @@ const OPTIONS: [OptDef; 23] = [
     number("bloomstrength", "Strength", 0.0, 10.0, 0.1, 1, 2.0),
     number("bloomthreshold", "Threshold", 0.0, 1.0, 0.01, 2, 0.65),
     color("bloomtint", "Tint", "1 1 1"),
+    boolean("hdr", "HDR bloom"),
+    number("bloomhdrstrength", "HDR strength", 0.0, 10.0, 0.1, 1, 2.0),
+    number("bloomhdrthreshold", "HDR threshold", 0.0, 4.0, 0.01, 2, 1.0),
+    number("bloomhdrfeather", "Feather", 0.0, 1.0, 0.01, 2, 0.1),
+    number("bloomhdrscatter", "Scatter", 0.0, 2.0, 0.05, 2, 1.619),
+    number("bloomhdriterations", "Iterations", 1.0, 8.0, 1.0, 0, 8.0),
     boolean("fogdistance", "Distance fog"),
     color("fogdistancecolor", "Fog color", "0 0 0"),
     number("fogdistancestart", "Start", 0.0, 500.0, 1.0, 0, 0.0),
     number("fogdistanceend", "End", 0.0, 500.0, 1.0, 0, 500.0),
     number("fogdistancestartdensity", "Start density", 0.0, 1.0, 0.01, 2, 0.0),
     number("fogdistanceenddensity", "End density", 0.0, 1.0, 0.01, 2, 1.0),
+    boolean("fogheight", "Height fog"),
+    color("fogheightcolor", "Height fog color", "0 0 0"),
+    number("fogheightstart", "Height start", -1000.0, 1000.0, 0.1, 1, 1.0),
+    number("fogheightend", "Height end", -1000.0, 1000.0, 0.1, 1, -3.0),
+    number("fogheightstartdensity", "Start density", 0.0, 1.0, 0.01, 2, 0.0),
+    number("fogheightenddensity", "End density", 0.0, 1.0, 0.01, 2, 1.0),
+    boolean("windenabled", "Wind"),
+    vector("winddirection", "Wind direction", "0.707 0.707 0"),
+    number("windstrength", "Wind strength", 0.0, 20.0, 0.1, 1, 1.0),
+    vector("gravitydirection", "Gravity direction", "0 -1 0"),
+    number("gravitystrength", "Gravity strength", 0.0, 50.0, 0.1, 1, 1.0),
     number("fov", "Field of view", 5.0, 170.0, 1.0, 0, 50.0),
     number("perspectiveoverridefov", "Field of view", 5.0, 170.0, 1.0, 0, 50.0),
     number("nearz", "Near Z", 0.001, 10.0, 0.01, 2, 0.01),
@@ -114,7 +142,7 @@ const OPTIONS: [OptDef; 23] = [
 
 /// `camerashakeamplitude` and `camerashakeroughness` live in their own array
 /// so the main options list stays easy to read.
-const SHAKE_OPTIONS: [OptDef; 2] = [
+const SHAKE_OPTIONS: &[OptDef] = &[
     number("camerashakeamplitude", "Amplitude", 0.0, 1.0, 0.01, 2, 0.5),
     number("camerashakeroughness", "Roughness", 0.0, 2.0, 0.05, 2, 1.0),
 ];
@@ -127,21 +155,41 @@ enum Row {
     Fov,
 }
 
-const ROWS: [Row; 26] = [
+const ROWS: &[Row] = &[
     Row::Section("General"),
     Row::Option("clearcolor"),
     Row::Option("ambientcolor"),
     Row::Option("skylightcolor"),
+    Row::Section("Bloom"),
     Row::Option("bloom"),
     Row::Option("bloomstrength"),
     Row::Option("bloomthreshold"),
     Row::Option("bloomtint"),
+    Row::Option("hdr"),
+    Row::Option("bloomhdrstrength"),
+    Row::Option("bloomhdrthreshold"),
+    Row::Option("bloomhdrfeather"),
+    Row::Option("bloomhdrscatter"),
+    Row::Option("bloomhdriterations"),
+    Row::Section("Fog"),
     Row::Option("fogdistance"),
     Row::Option("fogdistancecolor"),
     Row::Option("fogdistancestart"),
     Row::Option("fogdistanceend"),
     Row::Option("fogdistancestartdensity"),
     Row::Option("fogdistanceenddensity"),
+    Row::Option("fogheight"),
+    Row::Option("fogheightcolor"),
+    Row::Option("fogheightstart"),
+    Row::Option("fogheightend"),
+    Row::Option("fogheightstartdensity"),
+    Row::Option("fogheightenddensity"),
+    Row::Section("Physics"),
+    Row::Option("windenabled"),
+    Row::Option("winddirection"),
+    Row::Option("windstrength"),
+    Row::Option("gravitydirection"),
+    Row::Option("gravitystrength"),
     Row::Section("Camera"),
     Row::Fov,
     Row::Option("nearz"),
@@ -167,7 +215,9 @@ fn default_value(def: &OptDef) -> serde_json::Value {
     match def.kind {
         Kind::Bool => serde_json::Value::Bool(false),
         Kind::Number { default, .. } => serde_json::json!(default),
-        Kind::Color { default } => serde_json::Value::String(default.to_string()),
+        Kind::Color { default } | Kind::Vector { default } => {
+            serde_json::Value::String(default.to_string())
+        }
     }
 }
 
@@ -193,6 +243,17 @@ fn opt_bool(value: &serde_json::Value) -> Option<bool> {
     }
 }
 
+fn parse_vector_text(text: &str) -> Option<[f64; 3]> {
+    let mut parts = text.split_whitespace();
+    let x = parts.next()?.parse::<f64>().ok()?;
+    let y = parts.next()?.parse::<f64>().ok()?;
+    let z = parts.next()?.parse::<f64>().ok()?;
+    if parts.next().is_some() || !x.is_finite() || !y.is_finite() || !z.is_finite() {
+        return None;
+    }
+    Some([x, y, z])
+}
+
 fn effective_value(
     def: &OptDef,
     raw: &serde_json::Map<String, serde_json::Value>,
@@ -212,6 +273,16 @@ fn effective_value(
             .unwrap_or_else(|| default_value(def)),
         Kind::Color { .. } => {
             if we_props::color_rgb(candidate).is_some() {
+                candidate.clone()
+            } else {
+                default_value(def)
+            }
+        }
+        Kind::Vector { .. } => {
+            if candidate
+                .as_str()
+                .is_some_and(|text| parse_vector_text(text).is_some())
+            {
                 candidate.clone()
             } else {
                 default_value(def)
@@ -399,7 +470,7 @@ impl Studio {
         let mut body = v_flex().w_full().gap_2();
         if let Some(editing) = self.scene_opt_editing.clone() {
             if let Some(def) = opt_def(&editing) {
-                if matches!(def.kind, Kind::Color { .. }) {
+                if matches!(def.kind, Kind::Color { .. } | Kind::Vector { .. }) {
                     let label = def.label;
                     body = body.child(
                         v_flex()
@@ -527,6 +598,48 @@ impl Studio {
                             .into_any_element(),
                     );
                 }
+                Kind::Vector { .. } => {
+                    let text = current.as_str().unwrap_or_default().to_string();
+                    let key_c = key.to_string();
+                    let field_c = text.clone();
+                    body = body.child(
+                        h_flex()
+                            .id(ElementId::Name(format!("sceneopt-vector-{key}").into()))
+                            .w_full()
+                            .gap_2()
+                            .items_center()
+                            .px(px(2.))
+                            .py(px(2.))
+                            .rounded(px(5.))
+                            .cursor_pointer()
+                            .hover(|s| s.bg(p.hover))
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .truncate()
+                                    .text_sm()
+                                    .text_color(p.text)
+                                    .child(crate::i18n::t(label).to_string()),
+                            )
+                            .child(
+                                div()
+                                    .text_xs()
+                                    .text_color(p.text_secondary)
+                                    .child(text),
+                            )
+                            .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
+                                this.scene_opt_editing = Some(key_c.clone());
+                                this.scene_opt_state.update(cx, |state, cx| {
+                                    state.set_value(&field_c, window, cx);
+                                });
+                                let focus = this.scene_opt_state.read(cx).focus_handle(cx);
+                                window.focus(&focus, cx);
+                                cx.notify();
+                            }))
+                            .into_any_element(),
+                    );
+                }
                 Kind::Color { .. } => {
                     let hex = we_props::color_hex(&current);
                     let key_c = key.to_string();
@@ -597,10 +710,15 @@ impl Studio {
         let Some(def) = opt_def(&key) else {
             return;
         };
-        if !matches!(def.kind, Kind::Color { .. }) {
-            return;
-        }
-        let Some(value) = we_props::parse_color_input(typed) else {
+        let value = match def.kind {
+            Kind::Color { .. } => we_props::parse_color_input(typed)
+                .map(serde_json::Value::String),
+            Kind::Vector { .. } => parse_vector_text(typed).map(|v| {
+                serde_json::Value::String(format!("{:.5} {:.5} {:.5}", v[0], v[1], v[2]))
+            }),
+            _ => None,
+        };
+        let Some(value) = value else {
             return;
         };
         let Some(dir) = self
@@ -617,7 +735,7 @@ impl Studio {
         self.scene_options
             .entry(project)
             .or_default()
-            .insert(key, serde_json::Value::String(value));
+            .insert(key, value);
         crate::state::save_scene_options(&self.scene_options);
         self.scene_opt_editing = None;
         self.send_scene_options(&dir, cx);
