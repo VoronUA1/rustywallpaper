@@ -30,6 +30,7 @@ mod palette;
 mod resident;
 #[allow(dead_code)]
 mod state;
+mod store;
 mod tray;
 mod tray_menu;
 mod ui;
@@ -208,6 +209,20 @@ pub(crate) struct Studio {
     /// Library search text (the sidebar search field)
     search_state: Entity<InputState>,
     _search_sub: Subscription,
+    /// Store page: search box, result set, selected result and download state.
+    pub(crate) store_query: Entity<InputState>,
+    _store_query_sub: Subscription,
+    pub(crate) store_items: Vec<crate::store::Item>,
+    pub(crate) store_source: crate::store::SourceChoice,
+    pub(crate) store_kind: crate::store::MediaFilter,
+    pub(crate) store_loading: bool,
+    pub(crate) store_loaded: bool,
+    pub(crate) store_error: Option<String>,
+    pub(crate) store_installing: Option<String>,
+    pub(crate) store_installed: std::collections::HashMap<String, PathBuf>,
+    pub(crate) store_sel: Option<usize>,
+    store_gen: u64,
+    pub(crate) store_scroll: ScrollHandle,
     /// Library sort: 0 manual (folder order), 1 name, 2 size (largest first)
     sort_mode: i32,
     /// Library filter pill: 0 All, 1 Favorites (user stars), 2 Recent
@@ -1120,6 +1135,16 @@ impl Studio {
                 }
             },
         );
+        let store_query = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder(crate::i18n::t("Search…"))
+                .default_value("space")
+        });
+        let store_sub = cx.subscribe(&store_query, |this, _, ev: &InputEvent, cx| {
+            if matches!(ev, InputEvent::PressEnter { .. }) {
+                this.store_begin_search(cx);
+            }
+        });
         // Preferences: the pause-apps field (Enter adds the app).
         let selector_hotkey_state = cx.new(|cx| {
             let cur = if settings0.hotkey_selector.trim().is_empty() {
@@ -1323,6 +1348,19 @@ impl Studio {
                 .unwrap_or(layout::PAGE_WALLPAPER),
             search_state,
             _search_sub: search_sub,
+            store_query,
+            _store_query_sub: store_sub,
+            store_items: Vec::new(),
+            store_source: crate::store::SourceChoice::All,
+            store_kind: crate::store::MediaFilter::All,
+            store_loading: false,
+            store_loaded: false,
+            store_error: None,
+            store_installing: None,
+            store_installed: std::collections::HashMap::new(),
+            store_sel: None,
+            store_gen: 0,
+            store_scroll: ScrollHandle::new(),
             sort_mode: 0,
             filter_mode: 0,
             recent_paths: recent_paths(),
@@ -1727,6 +1765,7 @@ impl Studio {
     fn input_entities(&self) -> Vec<Entity<InputState>> {
         let mut all = vec![
             self.search_state.clone(),
+            self.store_query.clone(),
             self.accent_state.clone(),
             self.pause_app_state.clone(),
             self.selector_hotkey_state.clone(),
@@ -2741,6 +2780,9 @@ impl Studio {
             self.page_anim_from = self.page;
             self.page_anim_at = StdInstant::now();
             self.page = page;
+        }
+        if page == layout::PAGE_STORE && !self.store_loaded && !self.store_loading {
+            self.store_begin_search(cx);
         }
         cx.notify();
     }
@@ -6070,7 +6112,9 @@ impl Render for Studio {
             .into_any_element();
 
         // ---------- main column / inspector ----------
-        let main: AnyElement = if self.page == layout::PAGE_PREFERENCES {
+        let main: AnyElement = if self.page == layout::PAGE_STORE {
+            self.page_transition(self.render_store(cx))
+        } else if self.page == layout::PAGE_PREFERENCES {
             let body = self.render_preferences(cx);
             self.page_transition(body)
         } else if self.page == layout::PAGE_PLAYLISTS {
@@ -6393,6 +6437,7 @@ impl Render for Studio {
                         .children(
                             [
                                 (crate::i18n::t("Installed"), layout::PAGE_WALLPAPER, Some(self.videos.len())),
+                                (crate::i18n::t("Store"), layout::PAGE_STORE, None),
                                 (crate::i18n::t("Playlists"), layout::PAGE_PLAYLISTS, None),
                                 (
                                     crate::i18n::t("Preferences"),
