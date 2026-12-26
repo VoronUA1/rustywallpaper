@@ -95,11 +95,11 @@ impl Studio {
                     Ok(path) => {
                         this.store_installed.insert(id, path.clone());
                         this.refresh(cx);
+                        this.toast(crate::i18n::t("Installed"), cx);
                         if let Some(i) = this.videos.iter().position(|v| v == &path) {
                             this.selected = Some(i);
+                            this.apply(cx);
                         }
-                        this.toast(crate::i18n::t("Installed"), cx);
-                        this.apply(cx);
                     }
                     Err(e) => {
                         let name = this
@@ -287,14 +287,16 @@ impl Studio {
                                         d.cursor_pointer().hover(|s| s.opacity(0.9))
                                     })
                                     .on_click(cx.listener(move |this, _, _, cx| {
-                                        if this.store_installing.is_none()
-                                            && !this.store_installed.contains_key(
-                                                &this.store_items[idx].id,
-                                            )
-                                        {
-                                            this.store_install(idx, cx);
-                                        }
-                                    }))
+                                                        let can_install = this
+                                                            .store_items
+                                                            .get(idx)
+                                                            .is_some_and(|item| {
+                                                                !this.store_installed.contains_key(&item.id)
+                                                            });
+                                                        if this.store_installing.is_none() && can_install {
+                                                            this.store_install(idx, cx);
+                                                        }
+                                                    }))
                                     .child(button_text),
                             ),
                     ),

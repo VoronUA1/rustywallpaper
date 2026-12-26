@@ -89,22 +89,44 @@ fn tail_line(text: &str) -> String {
         .collect()
 }
 
+/// Curl is a console program; spawning it from the GUI must not create a
+/// console window for every search or install.
+fn hide_console(cmd: &mut Command) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x0800_0000);
+    }
+}
+
 fn fetch_text(url: &str, max_time_secs: u32) -> Result<String, String> {
     let curl = curl_exe();
     if !curl.is_file() {
         return Err("curl.exe was not found in Windows".into());
     }
-    let out = Command::new(&curl)
-        .args([
-            "-sL",
-            "--fail",
-            "--show-error",
-            "--max-time",
-            &max_time_secs.to_string(),
-            "-A",
-            USER_AGENT,
-            url,
-        ])
+    let mut cmd = Command::new(&curl);
+    cmd.args([
+        "-sL",
+        "--proto",
+        "=https,http",
+        "--proto-redir",
+        "=https,http",
+        "--max-filesize",
+        "16777216",
+        "--fail",
+        "--show-error",
+        "--retry",
+        "1",
+        "--retry-delay",
+        "1",
+        "--max-time",
+        &max_time_secs.to_string(),
+        "-A",
+        USER_AGENT,
+        url,
+    ]);
+    hide_console(&mut cmd);
+    let out = cmd
         .output()
         .map_err(|e| format!("cannot start curl ({e})"))?;
     if !out.status.success() {
@@ -131,21 +153,29 @@ fn fetch_binary(url: &str, dest: &Path, max_time_secs: u32) -> Result<(), String
     if !curl.is_file() {
         return Err("curl.exe was not found in Windows".into());
     }
-    let out = Command::new(&curl)
-        .args([
-            "-sL",
-            "--fail",
-            "--show-error",
-            "--retry",
-            "1",
-            "--max-time",
-            &max_time_secs.to_string(),
-            "-A",
-            USER_AGENT,
-            "-o",
-        ])
-        .arg(dest)
-        .arg(url)
+    let mut cmd = Command::new(&curl);
+    cmd.args([
+        "-sL",
+        "--proto",
+        "=https,http",
+        "--proto-redir",
+        "=https,http",
+        "--fail",
+        "--show-error",
+        "--retry",
+        "1",
+        "--retry-delay",
+        "1",
+        "--max-time",
+        &max_time_secs.to_string(),
+        "-A",
+        USER_AGENT,
+        "-o",
+    ])
+    .arg(dest)
+    .arg(url);
+    hide_console(&mut cmd);
+    let out = cmd
         .output()
         .map_err(|e| format!("cannot start curl ({e})"))?;
     if !out.status.success() {
@@ -343,7 +373,8 @@ fn nasa_search(query: &str, filter: MediaFilter) -> Result<Vec<Item>, String> {
 }
 
 fn nasa_preview_url(links: &[Value]) -> Option<String> {
-    let mut fallback: Option<(u32, String)> = None;
+    let mut smallest: Option<(u32, String)> = None;
+    let mut largest_small: Option<(u32, String)> = None;
     for link in links {
         let Some(href) = link["href"].as_str() else { continue };
         if link["rel"].as_str() == Some("preview") {
@@ -351,14 +382,16 @@ fn nasa_preview_url(links: &[Value]) -> Option<String> {
         }
         if link["render"].as_str() == Some("image") {
             let w = link["width"].as_u64().unwrap_or(0) as u32;
-            if fallback.as_ref().map(|(best, _)| w < *best).unwrap_or(true) && w >= 300 {
-                fallback = Some((w, href.to_string()));
-            } else if fallback.is_none() {
-                fallback = Some((w.max(300), href.to_string()));
+            if w >= 300 {
+                if smallest.as_ref().map(|(best, _)| w < *best).unwrap_or(true) {
+                    smallest = Some((w, href.to_string()));
+                }
+            } else if largest_small.as_ref().map(|(best, _)| w > *best).unwrap_or(true) {
+                largest_small = Some((w, href.to_string()));
             }
         }
     }
-    fallback.map(|(_, u)| u)
+    smallest.or(largest_small).map(|(_, u)| u)
 }
 
 fn nasa_link_dims(links: &[Value], href: &str) -> (u32, u32) {
@@ -461,15 +494,40 @@ fn commons_search(query: &str, filter: MediaFilter) -> Result<Vec<Item>, String>
             None => Ok(Vec::new()),
         };
     }
-    let titles = keys.iter().take(24).cloned().collect::<Vec<_>>().join("|");
-    let url = format!(
-        "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata%7Cmime%7Csize&iiurlwidth=640&titles={}",
-        url_encode(&titles)
-    );
-    let text = fetch_text(&url, 40)?;
-    let v: Value = serde_json::from_str(&text).map_err(|e| format!("bad Commons answer ({e})"))?;
+    // Long file names can push a 24-title query past Wikimedia's URL limit,
+    // so metadata is fetched ten titles at a time.
+    let mut pages: Vec<Value> = Vec::new();
+    let mut query_err: Option<String> = None;
+    for chunk in keys.iter().take(24).collect::<Vec<_>>().chunks(10) {
+        let titles = chunk
+            .iter()
+            .map(|key| key.as_str())
+            .collect::<Vec<_>>()
+            .join("|");
+        let url = format!(
+            "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata%7Cmime%7Csize&iiurlwidth=640&titles={}",
+            url_encode(&titles)
+        );
+        match fetch_text(&url, 40).and_then(|text| {
+            serde_json::from_str::<Value>(&text)
+                .map_err(|e| format!("bad Commons answer ({e})"))
+        }) {
+            Ok(v) => {
+                if let Some(found) = v["query"]["pages"].as_array() {
+                    pages.extend(found.iter().cloned());
+                }
+            }
+            Err(e) => query_err = Some(e),
+        }
+    }
+    if pages.is_empty() {
+        return match query_err {
+            Some(e) => Err(e),
+            None => Ok(Vec::new()),
+        };
+    }
     let mut out = Vec::new();
-    for page in v["query"]["pages"].as_array().cloned().unwrap_or_default() {
+    for page in pages {
         let Some(info) = page["imageinfo"].as_array().and_then(|a| a.first()) else { continue };
         let mime = info["mime"].as_str().unwrap_or("");
         let (kind, ext) = match mime {
@@ -694,5 +752,32 @@ mod tests {
     fn title_becomes_safe_file_stem() {
         assert_eq!(slug_file(" Aurora over Eielson AFB, Alaska "), "aurora-over-eielson-afb-alaska");
         assert_eq!(slug_file("???"), "store-wallpaper");
+    }
+
+    #[test]
+    fn preview_choice_is_bounded() {
+        let links = vec![
+            serde_json::json!({"render": "image", "width": 200, "href": "a.jpg"}),
+            serde_json::json!({"render": "image", "width": 1200, "href": "b.jpg"}),
+            serde_json::json!({"render": "image", "width": 400, "href": "c.jpg"}),
+        ];
+        assert_eq!(nasa_preview_url(&links).as_deref(), Some("c.jpg"));
+        let small = vec![
+            serde_json::json!({"render": "image", "width": 120, "href": "a.jpg"}),
+            serde_json::json!({"render": "image", "width": 200, "href": "b.jpg"}),
+        ];
+        assert_eq!(nasa_preview_url(&small).as_deref(), Some("b.jpg"));
+        let explicit = vec![
+            serde_json::json!({"rel": "preview", "href": "p.jpg"}),
+            serde_json::json!({"render": "image", "width": 400, "href": "c.jpg"}),
+        ];
+        assert_eq!(nasa_preview_url(&explicit).as_deref(), Some("p.jpg"));
+    }
+
+    #[test]
+    fn short_counts_characters_not_bytes() {
+        assert_eq!(short("ééééé", 3), "ééé…");
+        assert_eq!(short("abc", 3), "abc");
+        assert_eq!(short("  padded  ", 10), "padded");
     }
 }
