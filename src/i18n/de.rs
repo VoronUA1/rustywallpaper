@@ -1,943 +1,943 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
 pub static TEXT: [&str; 939] = [
-" (primär)"
-" · Primär"
-" · aktiv"
-" · gesperrt"
-" · inaktiv"
-" · {name}"
-"+ Hinzufügen"
-"+ Neu für {name}"
-"1 · Niedrig"
-"10-Bit-Farbe: weichere Verläufe, weniger Banding. Benötigt 10-Bit-Dekodierung in der Hardware."
-"15 FPS · 75% Render · wenigster RAM"
-"30 FPS · volles Render · 2 Warteframes"
-"30 FPS · natives Bild · 4 Warteframes"
-"4 · Flüssig"
-"Ein Fenster verdeckt das Hintergrundbild ohnehin, also die Dekodierung stoppen."
-"AUF DEM DESKTOP AKTIV · {n}"
-"ANIMATION"
-"Über"
-"Akzentfarbe, Oberflächenschrift und Textgröße."
-"Akzent"
-"Akzentfarbe"
-"Acryl"
-"Adapterdomänen"
-"Adaptive FPS-Grenze"
-"Adaptiver Regler"
-"Hintergrundbild hinzufügen"
-"Hinzufügen"
-"Füge zuerst ein Hintergrundbild unter Installiert hinzu; es erscheint hier zum Ziehen auf einen Bildschirm."
-"Gib jeden Ordner mit Wallpaper-Engine-Hintergrundbildern an, die du außerhalb von Steam bekommen hast. Ein Ordner pro Hintergrundbild, mit project.json darin. Er wird wie deine WE-Bibliothek gescannt und nichts wird kopiert."
-"Element hinzufügen"
-"Ordner hinzufügen…"
-"Ausgewähltes hinzufügen"
-"Startpaket hinzufügen"
-"Zu Favoriten hinzufügen"
-"Zu Favoriten hinzugefügt"
-"Anpassen"
-"Erweiterte Einstellungen"
-"Alle Widgets entfernt"
-"Alle"
-"Alle Monitore"
-"Bereits in deiner Bibliothek"
-"Umgebungsfarbe"
-"Menge"
-"Amplitude"
-"Animationsabstimmung: sauberere Linien und Verläufe bei Cartoons und Flächenfarben-Szenen."
-"Animationen und Übergänge zwischen Hintergrundbildern."
-"Animationen"
-"Animationen: Aus"
-"Animationen: An"
-"Animationen: System"
-"Animationen: {name}"
-"Vertikales Anime-Kanji-Banner"
-"Darstellung"
-"Gilt sofort."
-"Hintergrundbild anwenden"
-"Anwenden"
-"Ausgewähltes Hintergrundbild anwenden"
-"Wird angewendet..."
-"Apps (Name=Pfad|...)"
-"Apps, die das Hintergrundbild pausiert lassen, solange sie im Vordergrund sind. Prozessnamen eingeben und Enter drücken oder Hinzufügen wählen."
-"Apps, die das Hintergrundbild anhalten, solange sie im Vordergrund sind."
-"Apps, die das Hintergrundbild anhalten, und wann der Motor selbst pausiert."
-"Argumente (optional)"
-"Vor dem Erstellen einer Kopie fragen"
-"Engine wird gefragt…"
-"Auf einen Blick"
-"Aufmerksamkeit erforderlich"
-"Audio-reaktiv"
-"Audio · Entfernen entfernt die Tonspur aus der Kopie"
-"Polarlicht"
-"Automatisch wählt eine Tinte, die auf der Oberfläche lesbar ist."
-"Automatisch"
-"Automatisch (dieser PC)"
-"Textfarbe automatisch"
-"Automatisch folgt dem Wetter dieses PCs. Oder wähle eine Stadt."
-"Automatisch senkt Größe und Bildrate nur bei ausgelasteter GPU. Qualität behält die volle Größe. Eco bevorzugt Akkubetrieb."
-"Automatisch passt sich dem Hintergrundbild an. Glas, Nichts, Klar und Obsidian legen die Unterlage fest."
-"Automatisierung"
-"Widgets vermeiden"
-"VERHALTEN"
-"Hintergrundfarbe"
-"Sicherung"
-"Abzeichennotiz"
-"Ausgewogen"
-"Banner-Stadtetikett"
-"Balkenetikett"
-"Bar-Modus"
-"Akkusparmodus"
-"Batterieladering und Bluetooth-Stufen"
-"Verhalten"
-"Bloom"
-"Weichzeichnen"
-"Unten in der Mitte"
-"Unten links"
-"Unten rechts"
-"Unten rechts"
-"Markenzeichen, Auswahl und Anwenden folgen sofort."
-"Helligkeit"
-"KATALOG · ZUM HINZUFÜGEN KLICKEN"
-"ECKENRADIUS"
-"CPU-Last"
-"CPU-Einheit"
-"Rundlünettenmessgeräte CPU, RAM und GPU"
-"Kameraparallaxe"
-"Kamerawackeln"
-"Kamera-Zoom"
-"Abbrechen"
-"Zentrieren"
-"Champagner"
-"Nach einer neueren Version suchen."
-"Jetzt prüfen"
-"Prüfen…"
-"Wiedergabeliste wählen"
-"Filmisch"
-"Kreis"
-"Stadt {n}"
-"Alles löschen"
-"Leeren"
-"ClearGlass Pillenuhr + Datum"
-"Klicken"
-"Zum Löschen aller erneut klicken"
-"Zum Löschen von {name} erneut klicken"
-"Uhr-, Wetter- und Statistik-Widgets auf dem Desktop."
-"Klonen"
-"Clustertitel"
-"Codec · {codec_desc}"
-"Proben werden gesammelt. Der Trend erscheint in wenigen Sekunden."
-"Farbe"
-"Community-Server"
-"Kompakt"
-"Verbunden: {count} Hintergrundbilder aus deiner Wallpaper-Engine-Bibliothek und deinen Ordnern erscheinen in der Bibliothek und bleiben, wo sie sind."
-"Verbunden: {count} Hintergrundbilder aus deiner Wallpaper-Engine-Bibliothek erscheinen in der Bibliothek und bleiben, wo Steam sie ablegt."
-"Kontrast"
-"Pfad kopiert"
-"Kopiert die Dateien in die Bibliothek und erstellt Poster."
-"ID kopieren"
-"Pfad kopieren"
-"Updates konnten nicht geprüft werden: {error}"
-"ffmpeg konnte nicht installiert werden: {e}"
-"{name} konnte nicht installiert werden: {error}"
-"Der Store konnte nicht geladen werden: {error}"
-"{path} konnte nicht gelesen werden: {error}"
-"{path} konnte nicht geschrieben werden: {error}"
-"Die neue leichte Kopie konnte nicht installiert werden ({}). Spielt das Hintergrundbild sie noch?"
-"Steam ist nicht erreichbar. Versuche es später noch einmal, wenn du online bist."
-"Diese Verknüpfung konnte nicht gelesen werden. Verwende weiter {key}."
-"{names} konnten nicht registriert werden. Eine andere App nutzt sie."
-"Zähler, Handles und Regler-Interna."
-"Erstelle unten eine Wiedergabeliste und füge Hintergrundbilder hinzu"
-"Zuerst eine Wiedergabeliste erstellen oder wählen"
-"Ersteller"
-"Aktuelle Farbe #{hex}. Wähle eine Voreinstellung oder gib einen Hex-Code ein."
-"Benutzerdefiniertes App-Launcher-Dock aus schwebendem Glas"
-"Benutzerdefiniert"
-"Anpassbar"
-"VERWEILDAUER"
-"Dunkler Text"
-"Dunkel"
-"Tag {hour}"
-"Tag"
-"Tag-Hintergrundbild"
-"Automatischer Tag-/Nacht-Wechsel"
-"Pfad des Tag-Hintergrundbilds"
-"Dekodieranfragen"
-"Dekodierte Frames auf Abruf. Mehr ist flüssiger und kostet mehr RAM; 1 kann ruckeln."
-"Dekodierte Samples"
-"Dekoder"
-"Standard ist Segoe UI Variable Text. Inal Sans wird nur bei Auswahl geladen."
-"Standard"
-"{del_name} löschen"
-"Element löschen"
-"Löschen"
-"Rauschunterdrückung: glättet Körnung vor der Kodierung. Kleinere Dateien bei unruhigen Aufnahmen, kann aber feine Details glätten."
-"Desktop-Widgets"
-"Desktop"
-"Desktop-Symbole und -Dateien"
-"Desktop-Werkzeuge"
-"Geräteetikett"
-"Diagnose"
-"Untertitel wählen"
-"Unterschied zwischen dunklen und hellen Bereichen."
-"Deaktiviert"
-"Hz- und Hintergrundbild-FPS-Abzeichen anzeigen"
-"Bildschirm {n}"
-"Bildschirme"
-"Distanznebel"
-"Punktmatrix-Digitaluhr Nothing OS"
-"Heruntergeladene Hintergrundbilder"
-"Ziehe ein Hintergrundbild von oben auf einen Bildschirm oder lege es auf der Karte unten fest."
-"Auf dem Desktop ziehen oder X und Y eingeben und Enter drücken."
-"Ziehe eines auf einen Bildschirm unten oder klicke es zum Auswählen an."
-"Laufwerkseinheit"
-"Laufwerk"
-"Laufwerksbuchstaben (z. B. C, D)"
-"Laufwerksbuchstaben, durch Komma getrennt, z. B. C,D. Leer zeigt alle Laufwerke."
-"Ziehe ein Video, GIF, Bild, eine Webseite oder einen Szenenordner auf dieses Fenster. Es wird in die Bibliothek kopiert und erscheint hier."
-"Dateien oder Ordner zum Importieren ablegen"
-"Veraltete verworfen"
-"Senkt die Bildrate, wenn das Laptop vom Netz getrennt ist oder Strom spart."
-"Dual-/Weltzeitzonenkarte"
-"Die Zeitzonen der beiden Weltstädte auf einen Blick"
-"Duplizieren"
-"Verweilen"
-"ENGINE-STEUERUNG"
-"Erde"
-"Eco"
-"Gemeinsames Layout für alle Hintergrundbilder bearbeiten oder diesem ein eigenes geben."
-"{label} bearbeiten · Enter zum Speichern"
-"Leer. Wähle ein Hintergrundbild auf der Seite Installiert und drücke Ausgewähltes hinzufügen."
-"Kodieraufwand · Schneller ist schneller, Kleiner braucht mehr Zeit für eine kleinere Datei"
-"Enddichte"
-"Ende"
-"Engine-Laufzeit"
-"Engine"
-"Engine-Speicher"
-"Engine-Fehler"
-"Engine-Speicher (privat)"
-"Engine läuft nicht. Bildschirme erscheinen hier, sobald sie startet."
-"Engine-Zustand"
-"Engine-Zustand, Dekoder und Präsentationen jetzt."
-"Engine läuft, zeigt nichts an"
-"Einträge als Name=Pfad oder Name=URL, getrennt durch |. Gespeichert mit Enter oder Klick außerhalb."
-"Geschätzte Kopie: {size_txt}"
-"Kopiergröße wird geschätzt…"
-"Alle 15 Min."
-"Alle 30s"
-"Alle 5 Min."
-"Jede Minute"
-"Alle Einstellungen auf Werkseinstellungen zurück."
-"Alle {n} Min."
-"Setup exportieren oder importieren"
-"Setup exportieren"
-"Export schreibt Einstellungen, Widget-Layouts, Wiedergabelisten und Favoriten nach {path}. Import liest dieselbe Datei zurück. Mediendateien der Bibliothek bleiben, wo sie sind."
-"SCHWEBENDER RAND"
-"Überblendung oder Kreisübergang zwischen Hintergrundbildern. Dauer des Übergangs steht unten."
-"Überblenden"
-"Fernes Z"
-"Schneller"
-"Favorit"
-"Favoriten"
-"Weichzeichnung"
-"Workshop-Details abrufen"
-"Workshop-Details werden abgerufen…"
-"Sichtfeld"
-"Dateien"
-"Füllen"
-"Ergebnisse filtern"
-"Erster Tag (Mo / So)"
-"Anpassung"
-"Anpassung: Zentrieren"
-"Anpassung: Füllen"
-"Anpassung: Einpassen"
-"Anpassung: Strecken"
-"Anpassung: {fit_title}"
-"Anpassung: {name}"
-"An dieses Feld angepasst. Hierher ziehen zum Verschieben oder auf dem Desktop ziehen zum Platzieren."
-"Schwebende Leiste"
-"Schwebender Knopf"
-"Fokusziel (Minuten)"
-"Nebel"
-"Nebelfarbe"
-"Ordner zur Bibliothek hinzugefügt"
-"Wiedergabe folgen"
-"Gemeinsamem Hintergrundbild folgen"
-"Bildrate · Quelle behält die Dateibildrate"
-"Bildrate"
-"Bildrate im Akkubetrieb"
-"Bildrate, Größe und Speicher"
-"Rahmenloser Desktop-Foto- und Diashow-Rahmen"
-"Pillenuhr aus mattiertem Flüssigglas"
-"GDI-Objekte"
-"GIF"
-"GLAS-DECKKRAFT"
-"GPU-Speicher"
-"GPU-Einheit"
-"Allgemein"
-"Hintergrundbilder holen · {name}"
-"Riesiger redaktioneller Serifen-Wochentag und Uhrzeit"
-"GitHub, Discord und Bezugsquellen für Hintergrundbilder."
-"Speichertresore für Glaslaufwerke"
-"Glas"
-"Zu Bildschirme"
-"Zu Installiert"
-"Zu Leistung"
-"Zu Wiedergabelisten"
-"Zu Einstellungen"
-"Zu Widgets"
-"Reglerstufe"
-"Schwerkraftrichtung"
-"Schwerkraftstärke"
-"H.264 · läuft auf jedem PC, dennoch kleiner als das Original."
-"HDR-Bloom"
-"HDR-Stärke"
-"HDR-Schwellenwert"
-"HEVC · etwa halbe H.264-Größe. Benötigt eine GPU, die HEVC dekodiert."
-"HEVC, geringere Qualität und 30 fps · kleinste Voreinstellung, langsamste Kodierung."
-"TASTENKÜRZEL"
-"HUD-Einstellungen nicht verfügbar"
-"HUD"
-"Handles"
-"Gibt Speicher frei, sobald das Hintergrundbild pausiert. Aus setzt schneller fort."
-"Datenblatt zur Hardware CPU, GPU und RAM"
-"Hardware-Spezifikationen und Betriebszeitkarte"
-"Höhenende"
-"Höhennebel"
-"Höhennebel-Farbe"
-"Höhenbeginn"
-"Ruhezustand"
-"Alle Apps ausblenden"
-"Alle ausblenden"
-"Rand ausblenden"
-"Fußzeile ausblenden"
-"Im Vollbild ausblenden"
-"Bei Überlappung ausblenden"
-"Empfohlene ausblenden"
-"Suche ausblenden"
-"Technische Details ausblenden"
-"Höher wirkt schärfer, niedriger weicher."
-"Tastenkürzel"
-"Tastenkürzel: {hotkeys} · Tag: {day} · Nacht: {night}"
-"Überfahren"
-"Wie hell das Bild ist."
-"Wie schnell das Hintergrundbild läuft. 1× ist normale Geschwindigkeit."
-"Wie das Hintergrundbild jeden Bildschirm füllt."
-"Wie kräftig die Farben sind."
-"Farbton"
-"IPv4-Adresse, die die Karte anpingt, zum Beispiel 1.1.1.1. Gespeichert mit Enter oder Klick außerhalb."
-"ELEMENTE"
-"Etikett für die Leerlaufmitte"
-"Leerlauf-Medientext"
-"Beleuchtete englische Wordclock im Format 11x10"
-"Bilddatei- oder Ordnerpfad für die Diashow. Eingeben, dann Enter oder Klick außerhalb zum Speichern."
-"Bild"
-"Bilddatei oder Ordner"
-"Setup importieren"
-"{copied} Hintergrundbild{plural} importiert"
-"Wird nur für RustyWallpaper installiert. Etwa 120 MB."
-"Installieren"
-"ffmpeg installieren"
-"Installiert"
-"ffmpeg wird installiert…"
-"Installiere…"
-"Sofort"
-"Interaktiver Monatskalender mit Pfeilen"
-"Sie kodiert im Hintergrund mit unter normaler Priorität auf {threads} Threads und kann eine Minute dauern. Du kannst währenddessen weiterarbeiten."
-"Element {n}"
-"Durchläufe"
-"JaxCore Valli Geteilter Takt"
-"In eine Ecke oder an den Rand seines Monitors springen."
-"Weiterlaufen"
-"Behalten"
-"Position behalten"
-"Weiter abspielen"
-"Tasten, die die Wiedergabe von überall steuern."
-"STARTMODUS"
-"LAYOUT & BEREICHE"
-"Bezeichnung"
-"Späte Frames"
-"Layoutmodus"
-"Layout: Allgemein"
-"Layout: {name}"
-"Links"
-"Bibliothek"
-"Lebenszeit-Zähler"
-"Heller Text"
-"Hell"
-"Verkleinern"
-"Leichtere Kopien an. Leichte Kopie wird abgespielt."
-"Leichtere Kopien"
-"Leichtere Kopien gelten nur für Videodateien"
-"Leichtere Kopien benötigen ffmpeg"
-"Leichtere Kopien aus. Original wird abgespielt."
-"Leichtere Kopie fehlgeschlagen"
-"Leichtere Kopie fehlgeschlagen: {e}"
-"Leichtere Kopie bereit"
-"Leichtere Kopie gespeichert ({pct}% der Originalgröße)"
-"Begrenzt die Bildrate. Ungedeckelt folgt dem Video."
-"Verknüpfungen"
-"Liquid-Glass-App-Dock-Karte"
-"Flüssigglasbatterie und BT-Ring"
-"Live-32-Band-Desktop-Audiospektrum"
-"Live-Statistiken (Taskleisten-HUD)"
-"Live-Statistiken"
-"Live-Anzeige der Batterieleistung und des Energiezustands"
-"Live-Kosten"
-"Live-Krypto- und Aktienkursticker"
-"Live-Punktmatrix-Temperatur und -Vorhersage"
-"Live-Download-/Upload-Geschwindigkeit und Latenz-Ping"
-"Live-Rollendes CPU/RAM/GPU-Verlaufsdiagramm"
-"Live-Statistiken in der Taskleiste."
-"Live-Statistiken"
-"Live-Hintergrundbilder: Videos, Bilder, GIFs, Webseiten und Wallpaper Engine-Szenen. Überblend- und Kreisübergänge, ein gemeinsamer Dekoder für alle Monitore."
-"Alle Widgets sperren"
-"Protokolldateien"
-"Protokolldateien, Fehlerbericht und Zurücksetzen auf Werkseinstellungen."
-"Wiederholen"
-"Schleifen"
-"MAXIMIERTE FENSTER"
-"MESSWERTE"
-"Leichtere Kopie erstellen und nutzen"
-"Leichtere Kopie erstellen?"
-"Kopie erstellen"
-"Leichtere Kopie erstellen…"
-"Leichtere Kopie wird erstellt"
-"Leichtere Kopie wird erstellt. Das kann eine Minute dauern…"
-"Manuell"
-"Maximale Qualität"
-"Medienintegration"
-"Speicher & Handles"
-"Speicher"
-"Metrik (CPU / GPU / RAM / Netto)"
-"Mini schwimmende Medienpille"
-"Minimale Flip-Clock-Karte"
-"Minimales Sparkline-Verlaufsdiagramm"
-"Minimale schwebende Schallwellenblase"
-"Minimalistische Analoguhr der Schweizer Eisenbahn"
-"Modus"
-"Mond Riesige Serifen-Tagesuhr"
-"Montag"
-"Monitor {n} {w}x{h}{primary}"
-"Monitor"
-"Monitorauflösung, Bildwiederholfrequenz und FPS"
-"Monitore & Widgets"
-"Monstercat / Horizon Equalizer"
-"Weitere Aktionen"
-"Bewegung"
-"Berge"
-"Mauseinfluss"
-"Töne stummschalten / einschalten"
-"Stummschaltung umschalten"
-"Hintergrundbild stummschalten"
-"Schaltet den eigenen Ton des Hintergrundbilds stumm, hält ihn unter anderem Audio leise oder schaltet ihn im Vollbild stumm. Lautstärke folgt dem Regler."
-"Name"
-"Nahes Z"
-"Netz"
-"Netzwerkeinheit"
-"Netzwerk"
-"Netzwerk-Tachometer und Ping"
-"Neu"
-"Nächstes Hintergrundbild"
-"Weiter"
-"Nächstes in der Bibliothek"
-"Nacht {hour}"
-"Nacht-Hintergrundbild"
-"Nacht"
-"Pfad des Nacht-Hintergrundbilds"
-"Keine Steam-Workshop-Einträge in deiner Bibliothek"
-"Auf diesem PC wurde keine Wallpaper-Engine-Bibliothek gefunden. Steam legt Workshop-Hintergrundbilder unter steamapps\\workshop\\content\\431960 ab."
-"Noch keine Apps, daher pausiert das Hintergrundbild für keine."
-"Keine Stadt stimmt überein"
-"Noch keine Elemente. Füge unten eines hinzu."
-"Noch keine leichtere Kopie für {selected_name}. Erstelle unten eine oder klicke mit der rechten Maustaste auf ein Hintergrundbild."
-"Keine passenden Befehle oder Hintergrundbilder"
-"Noch keine Monitore. Wende ein Hintergrundbild an und öffne Bildschirme erneut."
-"Noch keine Wiedergabelisten. Erstelle unten eine."
-"Kein Poster"
-"Kein Hintergrundbild ausgewählt"
-"In deinen Ordnern wurden noch keine Hintergrundbilder gefunden. Jedes Hintergrundbild braucht einen eigenen Ordner mit einer project.json darin."
-"Noch keine Widgets. Füge unten eines aus dem Katalog hinzu."
-"Normal"
-"Keine Setup-Datei: {e}"
-"Nicht jetzt"
-"Nicht registriert."
-"Nichts wird abgespielt"
-"Nothing"
-"Nothing Punktmatrixuhr"
-"Nothing Punktmatrix-Wetter"
-"Nothing Live-Aktien-/Krypto-Ticker"
-"Nothing Schnellwechselleiste"
-"Nothing Doppelte analoge Zifferblätter"
-"Nothing Einstellrad für Betriebszeit und Fokus"
-"Noch nichts hier"
-"Nichts stimmt überein"
-"Noch nichts platziert. Füge links ein Widget aus dem Katalog hinzu oder drücke Startpaket hinzufügen."
-"Benachrichtigungen gesendet"
-"Steuerelemente für aktuell abgespielte Titelgrafiken und Medien"
-"Zahlen, Diagramme und was der Motor gerade kostet."
-"Obsidian"
-"Ozean"
-"Aus blendet jedes Symbol und jede Datei auf dem Desktop aus."
-"Aus"
-"Im Akku- / Energiesparmodus"
-"An"
-"An: Du bestätigst, bevor ein Video ohne leichtere Kopie eine bekommt, sobald du es auswählst. Aus: Es startet von selbst, nachdem du beim Hintergrundbild geblieben bist."
-"Ein Dekoder für alle Monitore"
-"Eine Zeile pro Engine-Ausgang."
-"Ein-Klick-Wi-Fi-, Stumm-, Mikrofon- und Ruhezustandsleiste"
-"Nur der Hauptbildschirm animiert"
-"Deckkraft"
-"Deckend"
-"Release-Seite öffnen"
-"Öffnen"
-"Bildschirme öffnen"
-"Leistung öffnen"
-"Widgets öffnen"
-"Im Datei-Explorer öffnen"
-"Bibliotheksordner öffnen"
-"Protokollordner öffnen"
-"Rad öffnen"
-"Das GitHub-Fehlerformular wurde im Browser geöffnet"
-"Das GitHub-Funktionsformular wurde im Browser geöffnet"
-"Öffnet das GitHub-Issue-Formular mit deiner RustyWallpaper-Version und Windows-Details. Du siehst und änderst jedes Feld vor dem Senden; Protokolldateien werden nicht automatisch angehängt."
-"Option"
-"Orbitalring-Telemetrie-Cluster"
-"Andere Bildschirme bekommen gar kein Video, was deren Speicher spart. Der Dekoder wird sowieso geteilt; dies überspringt die zusätzlichen Kopien."
-"Äußerer Flick-Start"
-"Ausgänge"
-"Overlays, die auf dem Desktop gezeichnet werden."
-"WIEDERGABELISTEN-AUSWAHL"
-"Pausieren während der Ausführung"
-"Pause"
-"Pause / Fortsetzen"
-"Hintergrundbild pausieren"
-"Pausieren, wenn eine Vollbild-App geöffnet ist"
-"Pausieren, wenn Fenster es verdecken"
-"Pausieren, wenn dieser Monitor den Fokus verliert"
-"Pausiert · {reason_text}"
-"Pausiert"
-"Pausiert · {name}"
-"Pausiert das Hintergrundbild auf Monitoren, die du nicht nutzt."
-"Pro Bildschirm gibt jedem Monitor sein eigenes Hintergrundbild. Klonen legt dasselbe überall an. Erstrecken verteilt eines auf alle Bildschirme."
-"Pro Bildschirm"
-"Pro Monitor angewendete Hintergrundbilder"
-"Leistung"
-"Physik"
-"Zuerst eine Wiedergabeliste wählen"
-"Zuerst ein Video aus der Bibliothek wählen"
-"Zuerst ein Hintergrundbild in der Bibliothek wählen"
-"Wähle links ein Widget zum Bearbeiten. Die Vorschau erscheint in der Mitte."
-"Wähle das Layout und lege dann unten das Hintergrundbild für jeden Bildschirm fest."
-"Wähle bis zu 3 Städte. LOKAL kommt immer zuerst."
-"Ping-Host-IPv4"
-"Platin"
-"Wiedergabeliste abspielen"
-"Wiedergabegeschwindigkeit"
-"Wiedergabe"
-"Läuft flüssig"
-"Läuft"
-"Wiedergabeliste geleert"
-"Wiedergabeliste gelöscht"
-"Wiedergabeliste ist leer"
-"Wiedergabeliste {n}"
-"Wiedergabelisten"
-"Läuft überall"
-"Läuft auf jedem PC. Die sichere Standardwahl."
-"Polaroid Glas-Fotorahmen"
-"Engine wird abgefragt…"
-"Position"
-"Leistungsetikett"
-"Einstellungen auf Standard zurückgesetzt"
-"Einstellungen"
-"Präfixbezeichnung"
-"Nächstes Hintergrundbild vorladen"
-"Bereitet das nächste Hintergrundbild im Leerlauf vor, damit der Wechsel sofort erfolgt. Aus spart RAM."
-"Präsentationen"
-"Voreinstellung · wie klein die Kopie sein soll"
-"Drücken Sie, um nach Apps zu suchen und Mathematik zu berechnen"
-"Vorheriges Hintergrundbild"
-"Zurück"
-"Vorheriges in der Bibliothek"
-"Primär"
-"Private Commit-, GPU- und Objektzähler."
-"Produzenten"
-"Profile & Quellen"
-"Eigenschaften zurückgesetzt"
-"Eigenschaften"
-"Eigenschaftswert"
-"QoS-Übergänge"
-"Qualität · CRF {crf_cur} (niedriger sieht besser aus, macht eine größere Datei)"
-"Qualitätsregler"
-"Qualität"
-"Qualitätsregler-Stufe und Grenzen."
-"Qualitätsvoreinstellung"
-"Qualitätsvoreinstellung: {name}"
-"Qualitätsvoreinstellungen, Bildrate, Rendergröße, Warteframes und Pausierregeln stehen unter Leistung neben den Live-Zahlen."
-"Schnelle Lautstärke-, Helligkeits- und Leistungsregler"
-"RAM-Einheit"
-"AKTUALISIEREN & LAYOUT"
-"Rad"
-"Rad-Einstellungen nicht verfügbar"
-"Radmenü"
-"Leichtere Kopie neu erstellen…"
-"Zuletzt"
-"Für diesen PC empfohlen · {tier}"
-"Für diesen PC empfohlen"
-"Reduzieren"
-"Workshop-Details aktualisieren"
-"Bibliothek aktualisieren"
-"Registriert. Der Tray-Stub und die Engine starten mit Windows."
-"Hintergrundbild freigeben"
-"{name} aus der Bibliothek entfernen"
-"Entfernen"
-"Aus Favoriten entfernen"
-"Entfernt"
-"Aus Favoriten entfernt"
-"Aus dem Workshop entfernt"
-"Aus der Bibliothek entfernt"
-"Aus der Wiedergabeliste entfernt"
-"Renderskalierung"
-"Rendergröße"
-"Vorschau wird gerendert…"
-"Rendert kleiner als der Bildschirm, um GPU und RAM zu sparen. 100% ist volle Größe."
-"Fehler melden"
-"Problem melden"
-"Standardeinstellungen zurücksetzen"
-"Eigenschaften zurücksetzen"
-"Anpassung zurücksetzen"
-"Standardwerte zurücksetzen"
-"Filter zurücksetzen"
-"Auf Standard zurücksetzen"
-"Zurücksetzen…"
-"Wiederherstellen (Statistiken aus)"
-"Wiederherstellen (Hintergrundbild stoppen)"
-"Windows-Start wiederherstellen"
-"Windows-Taskleiste wiederherstellen"
-"Desktop wiederherstellen"
-"Hintergrundbild fortsetzen"
-"Behaltene Frames"
-"Animierte Retro-Uhr mit geteilter Klappe"
-"Speicher bei Pause zurückgeben"
-"Rechtes Zifferblatt (CPU / GPU / RAM)"
-"Rechts"
-"Rotation"
-"Etwa halbe Größe von H.264. Benötigt eine GPU, die HEVC dekodiert (GTX 10-Serie und neuer, neuere Intel und AMD)."
-"Rauheit"
-"Läuft"
-"RustyWallpaper {app} · Engine {engine}"
-"Nur die Engine von RustyWallpaper: {core_pct}% eines Kerns von {cores} Kernen ({pc_cpu}% der CPU dieses PCs) und {priv_mb} MB privater Speicher, {ram_pct}% des {ram_gb} GB RAM dieses PCs. Studio und andere Apps zählen nicht."
-"Nur die Engine von RustyWallpaper: {core_pct}% eines Kerns von {cores} Kernen ({pc_cpu}% der CPU dieses PCs) und {priv_mb} MB privater Speicher. Studio und andere Apps zählen nicht."
-"AUSGEWÄHLTES ELEMENT · ENTER ZUM SPEICHERN"
-"STIL"
-"Salbeigrün"
-"Gleich"
-"Wird abgetastet. Die Kurve füllt sich in der ersten Minute."
-"Sättigung"
-"Eine Einrichtungsdatei speichern oder laden."
-"Speichern"
-"Im Layout dieses Hintergrundbilds gespeichert. Es wird aktiv, wenn dieses Hintergrundbild läuft."
-"Skalierung"
-"Skaliert jede Beschriftung im Studio."
-"Streuung"
-"Szeneneigenschaft gespeichert"
-"Szene"
-"Szenenoptionen"
-"Szenenoption gespeichert"
-"Szenenoptionen konnten nicht gespeichert werden"
-"Szeneneigenschaften fehlgeschlagen"
-"Zeitplan"
-"Bildschirm"
-"Bildschirme"
-"Hintergrundbilder suchen · {key}"
-"Suchen"
-"Platzhalter suchen"
-"Stadt suchen…"
-"Schriftart suchen…"
-"Suche…"
-"Suchen…"
-"Auswahl-Shortcut auf {eff} gesetzt"
-"Sequoia Clean-Monatskalender"
-"Auf {label} setzen"
-"Festlegen"
-"Legt Bildrate, Rendergröße, Warteframes und Bild mit einem Klick fest."
-"Einstellungen angewendet"
-"Setup exportiert nach {path}"
-"Setup importiert"
-"Setup importiert. {missing} {noun} im Backup {verb} nicht auf diesem PC."
-"Shader"
-"Gemeinsam"
-"Schärfe"
-"Verschiebt alle Farben auf dem Farbrad."
-"Alle anzeigen"
-"Auf dem Desktop anzeigen"
-"Nur anzeigen:"
-"Technische Details anzeigen"
-"In der Widget-Liste angezeigt. Eingeben, dann Enter oder Klick außerhalb zum Speichern."
-"Zeigt öffentliche Workshop-Tags, Ersteller sowie Update- und Entfernungsstatus für Einträge, die bereits auf diesem PC sind. Nichts wird heruntergeladen."
-"Zeigt die Hintergrundbilder aus deiner Wallpaper-Engine-Bibliothek (Steam Workshop und deine WE-Projekte) an ihrem Ort in der Bibliothek."
-"Zufällig"
-"Silber"
-"Seit dem Start der Engine."
-"Größe"
-"Größen hängen vom Video ab. Jederzeit ausschalten; die Originale laufen wieder."
-"Himmelsreflexionsfarbe"
-"Klein"
-"Kleinere Videokopien für flüssigere Wiedergabe."
-"Kleiner"
-"Kleinste der drei. Benötigt eine GPU, die AV1 dekodiert (RTX 30-Serie, Arc, RX 7000 und neuer); Softwaredekodierung lässt Frames fallen."
-"Kleinste"
-"Intelligente tägliche Begrüßung, Uhr und Statuszeile"
-"Flüssig"
-"Einrastposition"
-"Zügig"
-"Quelle"
-"Weltraum"
-"Alle umfassen"
-"Geschwindigkeit"
-"Vertikale Zeit- und Datumsanzeige im geteilten Bildschirm"
-"Mit Windows starten"
-"Startmenü"
-"Start"
-"Startmenü-Stil"
-"RustyWallpaper bei der Anmeldung starten"
-"Startmenü"
-"Startdichte"
-"Startmenü-Einstellungen nicht verfügbar"
-"Stil starten"
-"Hintergrundbild mit Windows starten."
-"Autostart"
-"Stahl"
-"Gestoppt"
-"Verhindert, dass Widgets auf dem Desktop gezogen werden."
-"Kapazität des Speicherlaufwerks und freie Speicherplatzleisten"
-"Store"
-"Stärke"
-"Strecken"
-"Studio bereits geöffnet"
-"Funktion vorschlagen"
-"Zusammenfassung Stadt (oder Auto)"
-"Sonntag"
-"Oberfläche"
-"Swapchain geschätzt"
-"Wechselt das Hintergrundbild zu deinen Tag- und Nachtzeiten oder folgt dem Windows-Design. Wähle ein Bibliotheksvideo für jeden Platz oder lass den gemeinsamen Hintergrund laufen."
-"Analoges Zifferblatt der Schweizer Bahn"
-"Wechselstunden (zum Schritt antippen)"
-"Systemverfügbarkeit und Fokus-Timer zum Starten durch Klicken"
-"System"
-"System folgt den Animationseffekten von Windows."
-"TÖNUNGS-DECKKRAFT"
-"Tags"
-"Ziel"
-"Taskleisten-Stil"
-"Taskleiste"
-"Taskleisten-HUD-Statistiken"
-"Taskleisten-Einstellungen nicht verfügbar"
-"Taskleisten-Statistiken"
-"Technische Details"
-"Textfarbe"
-"Textgröße"
-"Diese Datei ist keine RustyWallpaper-Setup-Datei"
-"Der Bildschirm, auf dem dieses Widget sitzt."
-"Das Startmenü-Aussehen der Engine."
-"Das Taskleisten-Aussehen der Engine über der Desktop-Taskleiste."
-"Das Layout, das alle Hintergrundbilder nutzen. Wähle ein Hintergrundbild, um ihm ein eigenes zu geben."
-"Dasselbe Hintergrundbild auf allen Bildschirmen teilt einen Dekoder. Unterschiedliche Hintergrundbilder pro Bildschirm werden unter Bildschirme festgelegt."
-"Die Kurzfassung. Vollständige Zahlen stehen unten."
-"Das Hintergrundbild pausiert, während ein Spiel oder Videoplayer im Vollbild läuft."
-"Design"
-"Wärme- und Leistungswatt-Pille"
-"Diese Monitore stammen aus dem Studio, weil die Engine gerade keinen Videohost bereitstellt. Zuweisungen gelten, sobald ein Hintergrundbild läuft."
-"Diese Version ist {version}. Noch kein Update-Kanal konfiguriert, daher gibt es nichts zu prüfen."
-"Diese Version ist {version}. Nichts wird automatisch heruntergeladen oder installiert."
-"Dieser Shader kann nicht angezeigt werden: {problem}"
-"Schwellenwert"
-"Tickersymbole (2, Komma)"
-"Stufe"
-"Kachelkopfzeile"
-"Zeitformat (24h / 12h)"
-"Farbton"
-"Oben in der Mitte"
-"Oben links"
-"Oben rechts"
-"Oben rechts"
-"Übergang"
-"Durchscheinende Spotlight-Pille"
-"Transparent"
-"Trend"
-"Versuche eine andere Suche oder leere den Filter."
-"Leichtere Kopien einschalten?"
-"Einschalten"
-"Schaltet alle Widgets ein oder aus."
-"Doppelte Analoguhr + Live-Zifferblatt CPU/GPU/RAM"
-"Zwei Kurssymbole, durch Komma getrennt, z. B. BTC,NVDA. Gespeichert mit Enter oder Klick außerhalb."
-"Befehl eingeben…"
-"Typ"
-"X und Y eingeben, dann Enter drücken. Entsperre es (Schloss in der Liste), um es stattdessen auf dem Desktop zu ziehen."
-"Eingeben, dann Enter oder Klick außerhalb zum Speichern. Standard: {param_default}"
-"Eingeben, dann Enter oder Klick außerhalb zum Speichern."
-"Typografische Wordclock"
-"UI-Schriftart"
-"EINHEITEN"
-"USER-Objekte"
-"Nicht zugewiesen"
-"Ungedeckelt · verstärkte Farbe und Schärfe"
-"Ungedeckelt"
-"Rückgängig"
-"Rückgängig gemacht"
-"Unbekannter Ersteller"
-"Hintergrundbild-Ton einschalten"
-"Update"
-"Update verfügbar"
-"Aktualisiert {date}"
-"Updates"
-"Laufzeit"
-"Bibliotheksordner verwenden"
-"Leichtere Kopie verwenden"
-"Stattdessen Original verwenden"
-"{preset} verwenden · {blurb}"
-"Version {current} ist die neueste auf dem Kanal."
-"Version {latest} ist verfügbar (diese Version ist {current}). {notes}"
-"Version {latest} ist verfügbar. Diese Version ist {current}."
-"Vertikales japanisches Kanji- und Stadtbanner"
-"Video · {size}"
-"Video"
-"Videos, Bilder und GIFs aus dem Bibliotheksordner oder auf das Fenster gezogen."
-"VisBubble Radialspektrum"
-"VisionOS Smart Summary Header"
-"RADIUS"
-"Warteframes (RAM)"
-"Hintergrundbild · {name}"
-"Hintergrundbild"
-"Dieses gehört zu Wallpaper Engine; entferne es dort."
-"Wallpaper-Engine-Bibliothek"
-"Wallpaper Engine-Benutzereigenschaften für dieses Web-Hintergrundbild. Änderungen werden an das laufende Hintergrundbild gesendet."
-"Hintergrundbild-Ton"
-"Hintergrundbild angewendet"
-"Hintergrundbild-Ton an"
-"Hintergrundbild stummgeschaltet"
-"Hintergrundbild pausiert"
-"Hintergrundbild wiederhergestellt"
-"Hintergrundbild fortgesetzt"
-"Hintergrundbild-Auswahl (Win+T funktioniert immer)"
-"Hintergrundbilder"
-"Wetter Stadt (oder Auto)"
-"Web-Eigenschaft gespeichert"
-"Web"
-"Web-Eigenschaften fehlgeschlagen"
-"Was die Engine im Akku- oder Energiesparmodus tut."
-"Was die Engine gerade tut und welche Steuerung dahintersteckt."
-"Wann stoppen"
-"Woher die Hintergrundbilder kommen."
-"Widget hinzugefügt. Auf dem Desktop ziehen zum Platzieren."
-"Widget gelöscht"
-"Widget dupliziert"
-"Widget-Editor"
-"Widget-Name"
-"Widget-Option gespeichert"
-"Widget-Option"
-"Widget-Aktualisierung"
-"Widget auf Standard zurückgesetzt"
-"Widget-Einstellungen nicht verfügbar"
-"Widgets"
-"Widgets werden bereits langsamer, wenn sie inaktiv oder verborgen sind. Die Zeiten pro Widget stehen auf der Seite Widgets."
-"Breite · Bildschirm entspricht dem breitesten Display; Quelle behält die Originalgröße"
-"Wind"
-"Windrichtung"
-"Windstärke"
-"Windows-11-XAML-Tipp"
-"Workshop-Details"
-"Workshop-Details gespeichert"
-"Workstation-Tag"
-"Weltstädte (durch Kommas getrennt)"
-"X px"
-"Y px"
-"Deine eigene Mischung mit den Einstellungen unten."
-"Deine Widgets"
-"buttrig"
-"zentrieren"
-"unruhig, erhöhe die Grenze oder die Warteframes"
-"auf diesem Bildschirm verdeckt"
-"Bildschirm aus"
-"z. B. Strg+Alt+M"
-"z. B. Strg+Alt+W"
-"ffmpeg fehlgeschlagen (Exit {status})"
-"ffmpeg fehlgeschlagen (Exit {status}): {tail}"
-"ffmpeg ist bereit"
-"ffmpeg nicht gefunden ({e}). Installiere es oder füge es zu PATH hinzu."
-"füllen"
-"einpassen"
-"fokussierte App verdeckt diesen Bildschirm"
-"im Vollbild auf diesem Bildschirm"
-"gesund"
-"schwer"
-"schwer, versuche den Akkusparmodus"
-"verborgen"
-"Host nicht verfügbar"
-"Bibliotheksdatei"
-"Bibliotheksdateien"
-"leicht"
-"gesperrt"
-"wenig Speicher"
-"macOS Kontrollzentrumskachel"
-"benötigt AV1-Hardwaredekodierung"
-"benötigt HEVC-Hardwaredekodierung"
-"keine Bildschirme"
-"keine"
-"läuft nicht"
-"aus"
-"an"
-"Originalgröße"
-"durch App-Regel pausiert"
-"pausiert"
-"läuft auf jedem PC"
-"Prüfen…"
-"Remote-Sitzung"
-"Bildschirmschoner"
-"Bildschirmbreite"
-"Sitzung gesperrt"
-"angezeigt"
-"flüssig"
-"wird gestoppt"
-"strecken"
-"studio.log enthält Warnungen und Fehler und rotiert bei 1 MB, crash.log enthält Abstürze mit Backtrace und glass.log enthält HyperGlass-Verbindungs- und Abfragezeilen. Sie bleiben im RustyWallpaper-Ordner auf diesem PC."
-"System wechselt in den Ruhezustand"
-"System"
-"das ausgewählte Hintergrundbild"
-"dieses Video"
-"Pfad eingeben, Enter drücken"
-"entsperrt · auf dem Desktop ziehen"
-"ja ({c})"
-"{label} · {uid} · nativ {w}x{h} px"
-"{label}: {reason}"
-"{name} ({n} Elemente)"
-"{name} hat eine leichtere Kopie. Einschalten, um sie stattdessen zu spielen; die Originaldatei wird nie geändert."
-"{name} hat ein eigenes Layout. Änderungen an Allgemein betreffen es nicht."
-"{name} hat noch keine leichtere Kopie. Eine Kopie ist kleiner und läuft an ihrer Stelle; die Originaldatei wird nie geändert."
-"{name} spielt seine leichtere Kopie ({codec}, {width})."
-"{name} · auf einen Bildschirm ziehen oder anklicken zum Auswählen"
-"{name} · {id}"
-"{name} · {subtitle}"
-"{name} · {target}"
-"{n} Minuten"
-"{n} von {total} · ↑↓←→/jk · Enter ⏎ · Esc"
-"{n} Bildschirm{plural}"
-"{n} {w}×{h} · {name}"
-"{pc_cpu}% der CPU dieses PCs · {priv_mb} MB RAM"
-"{pct}% der vollen Größe"
-"{pct}% der nativen Größe."
-"{pct}% des Originals mit {mb} MB"
-"{pct}% undurchsichtig."
-"{query} · {n} angezeigt"
-"{state} · {lock} · @{x},{y}{label}"
-"{state} · {scale}% · @{x},{y}"
-"{summary} · Auswahl: {selector}. Enter wendet an. Eine unbekannte Kombination behält die alte."
-"{verdict} · {fps} fps · {mem} MB ({mem_word}) · letzte Minute"
-"{w}×{h} · {fps} fps · {time_txt} · {decode}"
-"{} ist nicht mehr in der Bibliothek"
-"~{m} min zum Kodieren"
-"~{s} s zum Kodieren"
-"↑↓ navigieren · Enter ausführen · Esc schließen"
+    " (primär)",
+    " · Primär",
+    " · aktiv",
+    " · gesperrt",
+    " · inaktiv",
+    " · {name}",
+    "+ Hinzufügen",
+    "+ Neu für {name}",
+    "1 · Niedrig",
+    "10-Bit-Farbe: weichere Verläufe, weniger Banding. Benötigt 10-Bit-Dekodierung in der Hardware.",
+    "15 FPS · 75% Render · wenigster RAM",
+    "30 FPS · volles Render · 2 Warteframes",
+    "30 FPS · natives Bild · 4 Warteframes",
+    "4 · Flüssig",
+    "Ein Fenster verdeckt das Hintergrundbild ohnehin, also die Dekodierung stoppen.",
+    "AUF DEM DESKTOP AKTIV · {n}",
+    "ANIMATION",
+    "Über",
+    "Akzentfarbe, Oberflächenschrift und Textgröße.",
+    "Akzent",
+    "Akzentfarbe",
+    "Acryl",
+    "Adapterdomänen",
+    "Adaptive FPS-Grenze",
+    "Adaptiver Regler",
+    "Hintergrundbild hinzufügen",
+    "Hinzufügen",
+    "Füge zuerst ein Hintergrundbild unter Installiert hinzu; es erscheint hier zum Ziehen auf einen Bildschirm.",
+    "Gib jeden Ordner mit Wallpaper-Engine-Hintergrundbildern an, die du außerhalb von Steam bekommen hast. Ein Ordner pro Hintergrundbild, mit project.json darin. Er wird wie deine WE-Bibliothek gescannt und nichts wird kopiert.",
+    "Element hinzufügen",
+    "Ordner hinzufügen…",
+    "Ausgewähltes hinzufügen",
+    "Startpaket hinzufügen",
+    "Zu Favoriten hinzufügen",
+    "Zu Favoriten hinzugefügt",
+    "Anpassen",
+    "Erweiterte Einstellungen",
+    "Alle Widgets entfernt",
+    "Alle",
+    "Alle Monitore",
+    "Bereits in deiner Bibliothek",
+    "Umgebungsfarbe",
+    "Menge",
+    "Amplitude",
+    "Animationsabstimmung: sauberere Linien und Verläufe bei Cartoons und Flächenfarben-Szenen.",
+    "Animationen und Übergänge zwischen Hintergrundbildern.",
+    "Animationen",
+    "Animationen: Aus",
+    "Animationen: An",
+    "Animationen: System",
+    "Animationen: {name}",
+    "Vertikales Anime-Kanji-Banner",
+    "Darstellung",
+    "Gilt sofort.",
+    "Hintergrundbild anwenden",
+    "Anwenden",
+    "Ausgewähltes Hintergrundbild anwenden",
+    "Wird angewendet...",
+    "Apps (Name=Pfad|...)",
+    "Apps, die das Hintergrundbild pausiert lassen, solange sie im Vordergrund sind. Prozessnamen eingeben und Enter drücken oder Hinzufügen wählen.",
+    "Apps, die das Hintergrundbild anhalten, solange sie im Vordergrund sind.",
+    "Apps, die das Hintergrundbild anhalten, und wann der Motor selbst pausiert.",
+    "Argumente (optional)",
+    "Vor dem Erstellen einer Kopie fragen",
+    "Engine wird gefragt…",
+    "Auf einen Blick",
+    "Aufmerksamkeit erforderlich",
+    "Audio-reaktiv",
+    "Audio · Entfernen entfernt die Tonspur aus der Kopie",
+    "Polarlicht",
+    "Automatisch wählt eine Tinte, die auf der Oberfläche lesbar ist.",
+    "Automatisch",
+    "Automatisch (dieser PC)",
+    "Textfarbe automatisch",
+    "Automatisch folgt dem Wetter dieses PCs. Oder wähle eine Stadt.",
+    "Automatisch senkt Größe und Bildrate nur bei ausgelasteter GPU. Qualität behält die volle Größe. Eco bevorzugt Akkubetrieb.",
+    "Automatisch passt sich dem Hintergrundbild an. Glas, Nichts, Klar und Obsidian legen die Unterlage fest.",
+    "Automatisierung",
+    "Widgets vermeiden",
+    "VERHALTEN",
+    "Hintergrundfarbe",
+    "Sicherung",
+    "Abzeichennotiz",
+    "Ausgewogen",
+    "Banner-Stadtetikett",
+    "Balkenetikett",
+    "Bar-Modus",
+    "Akkusparmodus",
+    "Batterieladering und Bluetooth-Stufen",
+    "Verhalten",
+    "Bloom",
+    "Weichzeichnen",
+    "Unten in der Mitte",
+    "Unten links",
+    "Unten rechts",
+    "Unten rechts",
+    "Markenzeichen, Auswahl und Anwenden folgen sofort.",
+    "Helligkeit",
+    "KATALOG · ZUM HINZUFÜGEN KLICKEN",
+    "ECKENRADIUS",
+    "CPU-Last",
+    "CPU-Einheit",
+    "Rundlünettenmessgeräte CPU, RAM und GPU",
+    "Kameraparallaxe",
+    "Kamerawackeln",
+    "Kamera-Zoom",
+    "Abbrechen",
+    "Zentrieren",
+    "Champagner",
+    "Nach einer neueren Version suchen.",
+    "Jetzt prüfen",
+    "Prüfen…",
+    "Wiedergabeliste wählen",
+    "Filmisch",
+    "Kreis",
+    "Stadt {n}",
+    "Alles löschen",
+    "Leeren",
+    "ClearGlass Pillenuhr + Datum",
+    "Klicken",
+    "Zum Löschen aller erneut klicken",
+    "Zum Löschen von {name} erneut klicken",
+    "Uhr-, Wetter- und Statistik-Widgets auf dem Desktop.",
+    "Klonen",
+    "Clustertitel",
+    "Codec · {codec_desc}",
+    "Proben werden gesammelt. Der Trend erscheint in wenigen Sekunden.",
+    "Farbe",
+    "Community-Server",
+    "Kompakt",
+    "Verbunden: {count} Hintergrundbilder aus deiner Wallpaper-Engine-Bibliothek und deinen Ordnern erscheinen in der Bibliothek und bleiben, wo sie sind.",
+    "Verbunden: {count} Hintergrundbilder aus deiner Wallpaper-Engine-Bibliothek erscheinen in der Bibliothek und bleiben, wo Steam sie ablegt.",
+    "Kontrast",
+    "Pfad kopiert",
+    "Kopiert die Dateien in die Bibliothek und erstellt Poster.",
+    "ID kopieren",
+    "Pfad kopieren",
+    "Updates konnten nicht geprüft werden: {error}",
+    "ffmpeg konnte nicht installiert werden: {e}",
+    "{name} konnte nicht installiert werden: {error}",
+    "Der Store konnte nicht geladen werden: {error}",
+    "{path} konnte nicht gelesen werden: {error}",
+    "{path} konnte nicht geschrieben werden: {error}",
+    "Die neue leichte Kopie konnte nicht installiert werden ({}). Spielt das Hintergrundbild sie noch?",
+    "Steam ist nicht erreichbar. Versuche es später noch einmal, wenn du online bist.",
+    "Diese Verknüpfung konnte nicht gelesen werden. Verwende weiter {key}.",
+    "{names} konnten nicht registriert werden. Eine andere App nutzt sie.",
+    "Zähler, Handles und Regler-Interna.",
+    "Erstelle unten eine Wiedergabeliste und füge Hintergrundbilder hinzu",
+    "Zuerst eine Wiedergabeliste erstellen oder wählen",
+    "Ersteller",
+    "Aktuelle Farbe #{hex}. Wähle eine Voreinstellung oder gib einen Hex-Code ein.",
+    "Benutzerdefiniertes App-Launcher-Dock aus schwebendem Glas",
+    "Benutzerdefiniert",
+    "Anpassbar",
+    "VERWEILDAUER",
+    "Dunkler Text",
+    "Dunkel",
+    "Tag {hour}",
+    "Tag",
+    "Tag-Hintergrundbild",
+    "Automatischer Tag-/Nacht-Wechsel",
+    "Pfad des Tag-Hintergrundbilds",
+    "Dekodieranfragen",
+    "Dekodierte Frames auf Abruf. Mehr ist flüssiger und kostet mehr RAM; 1 kann ruckeln.",
+    "Dekodierte Samples",
+    "Dekoder",
+    "Standard ist Segoe UI Variable Text. Inal Sans wird nur bei Auswahl geladen.",
+    "Standard",
+    "{del_name} löschen",
+    "Element löschen",
+    "Löschen",
+    "Rauschunterdrückung: glättet Körnung vor der Kodierung. Kleinere Dateien bei unruhigen Aufnahmen, kann aber feine Details glätten.",
+    "Desktop-Widgets",
+    "Desktop",
+    "Desktop-Symbole und -Dateien",
+    "Desktop-Werkzeuge",
+    "Geräteetikett",
+    "Diagnose",
+    "Untertitel wählen",
+    "Unterschied zwischen dunklen und hellen Bereichen.",
+    "Deaktiviert",
+    "Hz- und Hintergrundbild-FPS-Abzeichen anzeigen",
+    "Bildschirm {n}",
+    "Bildschirme",
+    "Distanznebel",
+    "Punktmatrix-Digitaluhr Nothing OS",
+    "Heruntergeladene Hintergrundbilder",
+    "Ziehe ein Hintergrundbild von oben auf einen Bildschirm oder lege es auf der Karte unten fest.",
+    "Auf dem Desktop ziehen oder X und Y eingeben und Enter drücken.",
+    "Ziehe eines auf einen Bildschirm unten oder klicke es zum Auswählen an.",
+    "Laufwerkseinheit",
+    "Laufwerk",
+    "Laufwerksbuchstaben (z. B. C, D)",
+    "Laufwerksbuchstaben, durch Komma getrennt, z. B. C,D. Leer zeigt alle Laufwerke.",
+    "Ziehe ein Video, GIF, Bild, eine Webseite oder einen Szenenordner auf dieses Fenster. Es wird in die Bibliothek kopiert und erscheint hier.",
+    "Dateien oder Ordner zum Importieren ablegen",
+    "Veraltete verworfen",
+    "Senkt die Bildrate, wenn das Laptop vom Netz getrennt ist oder Strom spart.",
+    "Dual-/Weltzeitzonenkarte",
+    "Die Zeitzonen der beiden Weltstädte auf einen Blick",
+    "Duplizieren",
+    "Verweilen",
+    "ENGINE-STEUERUNG",
+    "Erde",
+    "Eco",
+    "Gemeinsames Layout für alle Hintergrundbilder bearbeiten oder diesem ein eigenes geben.",
+    "{label} bearbeiten · Enter zum Speichern",
+    "Leer. Wähle ein Hintergrundbild auf der Seite Installiert und drücke Ausgewähltes hinzufügen.",
+    "Kodieraufwand · Schneller ist schneller, Kleiner braucht mehr Zeit für eine kleinere Datei",
+    "Enddichte",
+    "Ende",
+    "Engine-Laufzeit",
+    "Engine",
+    "Engine-Speicher",
+    "Engine-Fehler",
+    "Engine-Speicher (privat)",
+    "Engine läuft nicht. Bildschirme erscheinen hier, sobald sie startet.",
+    "Engine-Zustand",
+    "Engine-Zustand, Dekoder und Präsentationen jetzt.",
+    "Engine läuft, zeigt nichts an",
+    "Einträge als Name=Pfad oder Name=URL, getrennt durch |. Gespeichert mit Enter oder Klick außerhalb.",
+    "Geschätzte Kopie: {size_txt}",
+    "Kopiergröße wird geschätzt…",
+    "Alle 15 Min.",
+    "Alle 30s",
+    "Alle 5 Min.",
+    "Jede Minute",
+    "Alle Einstellungen auf Werkseinstellungen zurück.",
+    "Alle {n} Min.",
+    "Setup exportieren oder importieren",
+    "Setup exportieren",
+    "Export schreibt Einstellungen, Widget-Layouts, Wiedergabelisten und Favoriten nach {path}. Import liest dieselbe Datei zurück. Mediendateien der Bibliothek bleiben, wo sie sind.",
+    "SCHWEBENDER RAND",
+    "Überblendung oder Kreisübergang zwischen Hintergrundbildern. Dauer des Übergangs steht unten.",
+    "Überblenden",
+    "Fernes Z",
+    "Schneller",
+    "Favorit",
+    "Favoriten",
+    "Weichzeichnung",
+    "Workshop-Details abrufen",
+    "Workshop-Details werden abgerufen…",
+    "Sichtfeld",
+    "Dateien",
+    "Füllen",
+    "Ergebnisse filtern",
+    "Erster Tag (Mo / So)",
+    "Anpassung",
+    "Anpassung: Zentrieren",
+    "Anpassung: Füllen",
+    "Anpassung: Einpassen",
+    "Anpassung: Strecken",
+    "Anpassung: {fit_title}",
+    "Anpassung: {name}",
+    "An dieses Feld angepasst. Hierher ziehen zum Verschieben oder auf dem Desktop ziehen zum Platzieren.",
+    "Schwebende Leiste",
+    "Schwebender Knopf",
+    "Fokusziel (Minuten)",
+    "Nebel",
+    "Nebelfarbe",
+    "Ordner zur Bibliothek hinzugefügt",
+    "Wiedergabe folgen",
+    "Gemeinsamem Hintergrundbild folgen",
+    "Bildrate · Quelle behält die Dateibildrate",
+    "Bildrate",
+    "Bildrate im Akkubetrieb",
+    "Bildrate, Größe und Speicher",
+    "Rahmenloser Desktop-Foto- und Diashow-Rahmen",
+    "Pillenuhr aus mattiertem Flüssigglas",
+    "GDI-Objekte",
+    "GIF",
+    "GLAS-DECKKRAFT",
+    "GPU-Speicher",
+    "GPU-Einheit",
+    "Allgemein",
+    "Hintergrundbilder holen · {name}",
+    "Riesiger redaktioneller Serifen-Wochentag und Uhrzeit",
+    "GitHub, Discord und Bezugsquellen für Hintergrundbilder.",
+    "Speichertresore für Glaslaufwerke",
+    "Glas",
+    "Zu Bildschirme",
+    "Zu Installiert",
+    "Zu Leistung",
+    "Zu Wiedergabelisten",
+    "Zu Einstellungen",
+    "Zu Widgets",
+    "Reglerstufe",
+    "Schwerkraftrichtung",
+    "Schwerkraftstärke",
+    "H.264 · läuft auf jedem PC, dennoch kleiner als das Original.",
+    "HDR-Bloom",
+    "HDR-Stärke",
+    "HDR-Schwellenwert",
+    "HEVC · etwa halbe H.264-Größe. Benötigt eine GPU, die HEVC dekodiert.",
+    "HEVC, geringere Qualität und 30 fps · kleinste Voreinstellung, langsamste Kodierung.",
+    "TASTENKÜRZEL",
+    "HUD-Einstellungen nicht verfügbar",
+    "HUD",
+    "Handles",
+    "Gibt Speicher frei, sobald das Hintergrundbild pausiert. Aus setzt schneller fort.",
+    "Datenblatt zur Hardware CPU, GPU und RAM",
+    "Hardware-Spezifikationen und Betriebszeitkarte",
+    "Höhenende",
+    "Höhennebel",
+    "Höhennebel-Farbe",
+    "Höhenbeginn",
+    "Ruhezustand",
+    "Alle Apps ausblenden",
+    "Alle ausblenden",
+    "Rand ausblenden",
+    "Fußzeile ausblenden",
+    "Im Vollbild ausblenden",
+    "Bei Überlappung ausblenden",
+    "Empfohlene ausblenden",
+    "Suche ausblenden",
+    "Technische Details ausblenden",
+    "Höher wirkt schärfer, niedriger weicher.",
+    "Tastenkürzel",
+    "Tastenkürzel: {hotkeys} · Tag: {day} · Nacht: {night}",
+    "Überfahren",
+    "Wie hell das Bild ist.",
+    "Wie schnell das Hintergrundbild läuft. 1× ist normale Geschwindigkeit.",
+    "Wie das Hintergrundbild jeden Bildschirm füllt.",
+    "Wie kräftig die Farben sind.",
+    "Farbton",
+    "IPv4-Adresse, die die Karte anpingt, zum Beispiel 1.1.1.1. Gespeichert mit Enter oder Klick außerhalb.",
+    "ELEMENTE",
+    "Etikett für die Leerlaufmitte",
+    "Leerlauf-Medientext",
+    "Beleuchtete englische Wordclock im Format 11x10",
+    "Bilddatei- oder Ordnerpfad für die Diashow. Eingeben, dann Enter oder Klick außerhalb zum Speichern.",
+    "Bild",
+    "Bilddatei oder Ordner",
+    "Setup importieren",
+    "{copied} Hintergrundbild{plural} importiert",
+    "Wird nur für RustyWallpaper installiert. Etwa 120 MB.",
+    "Installieren",
+    "ffmpeg installieren",
+    "Installiert",
+    "ffmpeg wird installiert…",
+    "Installiere…",
+    "Sofort",
+    "Interaktiver Monatskalender mit Pfeilen",
+    "Sie kodiert im Hintergrund mit unter normaler Priorität auf {threads} Threads und kann eine Minute dauern. Du kannst währenddessen weiterarbeiten.",
+    "Element {n}",
+    "Durchläufe",
+    "JaxCore Valli Geteilter Takt",
+    "In eine Ecke oder an den Rand seines Monitors springen.",
+    "Weiterlaufen",
+    "Behalten",
+    "Position behalten",
+    "Weiter abspielen",
+    "Tasten, die die Wiedergabe von überall steuern.",
+    "STARTMODUS",
+    "LAYOUT & BEREICHE",
+    "Bezeichnung",
+    "Späte Frames",
+    "Layoutmodus",
+    "Layout: Allgemein",
+    "Layout: {name}",
+    "Links",
+    "Bibliothek",
+    "Lebenszeit-Zähler",
+    "Heller Text",
+    "Hell",
+    "Verkleinern",
+    "Leichtere Kopien an. Leichte Kopie wird abgespielt.",
+    "Leichtere Kopien",
+    "Leichtere Kopien gelten nur für Videodateien",
+    "Leichtere Kopien benötigen ffmpeg",
+    "Leichtere Kopien aus. Original wird abgespielt.",
+    "Leichtere Kopie fehlgeschlagen",
+    "Leichtere Kopie fehlgeschlagen: {e}",
+    "Leichtere Kopie bereit",
+    "Leichtere Kopie gespeichert ({pct}% der Originalgröße)",
+    "Begrenzt die Bildrate. Ungedeckelt folgt dem Video.",
+    "Verknüpfungen",
+    "Liquid-Glass-App-Dock-Karte",
+    "Flüssigglasbatterie und BT-Ring",
+    "Live-32-Band-Desktop-Audiospektrum",
+    "Live-Statistiken (Taskleisten-HUD)",
+    "Live-Statistiken",
+    "Live-Anzeige der Batterieleistung und des Energiezustands",
+    "Live-Kosten",
+    "Live-Krypto- und Aktienkursticker",
+    "Live-Punktmatrix-Temperatur und -Vorhersage",
+    "Live-Download-/Upload-Geschwindigkeit und Latenz-Ping",
+    "Live-Rollendes CPU/RAM/GPU-Verlaufsdiagramm",
+    "Live-Statistiken in der Taskleiste.",
+    "Live-Statistiken",
+    "Live-Hintergrundbilder: Videos, Bilder, GIFs, Webseiten und Wallpaper Engine-Szenen. Überblend- und Kreisübergänge, ein gemeinsamer Dekoder für alle Monitore.",
+    "Alle Widgets sperren",
+    "Protokolldateien",
+    "Protokolldateien, Fehlerbericht und Zurücksetzen auf Werkseinstellungen.",
+    "Wiederholen",
+    "Schleifen",
+    "MAXIMIERTE FENSTER",
+    "MESSWERTE",
+    "Leichtere Kopie erstellen und nutzen",
+    "Leichtere Kopie erstellen?",
+    "Kopie erstellen",
+    "Leichtere Kopie erstellen…",
+    "Leichtere Kopie wird erstellt",
+    "Leichtere Kopie wird erstellt. Das kann eine Minute dauern…",
+    "Manuell",
+    "Maximale Qualität",
+    "Medienintegration",
+    "Speicher & Handles",
+    "Speicher",
+    "Metrik (CPU / GPU / RAM / Netto)",
+    "Mini schwimmende Medienpille",
+    "Minimale Flip-Clock-Karte",
+    "Minimales Sparkline-Verlaufsdiagramm",
+    "Minimale schwebende Schallwellenblase",
+    "Minimalistische Analoguhr der Schweizer Eisenbahn",
+    "Modus",
+    "Mond Riesige Serifen-Tagesuhr",
+    "Montag",
+    "Monitor {n} {w}x{h}{primary}",
+    "Monitor",
+    "Monitorauflösung, Bildwiederholfrequenz und FPS",
+    "Monitore & Widgets",
+    "Monstercat / Horizon Equalizer",
+    "Weitere Aktionen",
+    "Bewegung",
+    "Berge",
+    "Mauseinfluss",
+    "Töne stummschalten / einschalten",
+    "Stummschaltung umschalten",
+    "Hintergrundbild stummschalten",
+    "Schaltet den eigenen Ton des Hintergrundbilds stumm, hält ihn unter anderem Audio leise oder schaltet ihn im Vollbild stumm. Lautstärke folgt dem Regler.",
+    "Name",
+    "Nahes Z",
+    "Netz",
+    "Netzwerkeinheit",
+    "Netzwerk",
+    "Netzwerk-Tachometer und Ping",
+    "Neu",
+    "Nächstes Hintergrundbild",
+    "Weiter",
+    "Nächstes in der Bibliothek",
+    "Nacht {hour}",
+    "Nacht-Hintergrundbild",
+    "Nacht",
+    "Pfad des Nacht-Hintergrundbilds",
+    "Keine Steam-Workshop-Einträge in deiner Bibliothek",
+    "Auf diesem PC wurde keine Wallpaper-Engine-Bibliothek gefunden. Steam legt Workshop-Hintergrundbilder unter steamapps\\workshop\\content\\431960 ab.",
+    "Noch keine Apps, daher pausiert das Hintergrundbild für keine.",
+    "Keine Stadt stimmt überein",
+    "Noch keine Elemente. Füge unten eines hinzu.",
+    "Noch keine leichtere Kopie für {selected_name}. Erstelle unten eine oder klicke mit der rechten Maustaste auf ein Hintergrundbild.",
+    "Keine passenden Befehle oder Hintergrundbilder",
+    "Noch keine Monitore. Wende ein Hintergrundbild an und öffne Bildschirme erneut.",
+    "Noch keine Wiedergabelisten. Erstelle unten eine.",
+    "Kein Poster",
+    "Kein Hintergrundbild ausgewählt",
+    "In deinen Ordnern wurden noch keine Hintergrundbilder gefunden. Jedes Hintergrundbild braucht einen eigenen Ordner mit einer project.json darin.",
+    "Noch keine Widgets. Füge unten eines aus dem Katalog hinzu.",
+    "Normal",
+    "Keine Setup-Datei: {e}",
+    "Nicht jetzt",
+    "Nicht registriert.",
+    "Nichts wird abgespielt",
+    "Nothing",
+    "Nothing Punktmatrixuhr",
+    "Nothing Punktmatrix-Wetter",
+    "Nothing Live-Aktien-/Krypto-Ticker",
+    "Nothing Schnellwechselleiste",
+    "Nothing Doppelte analoge Zifferblätter",
+    "Nothing Einstellrad für Betriebszeit und Fokus",
+    "Noch nichts hier",
+    "Nichts stimmt überein",
+    "Noch nichts platziert. Füge links ein Widget aus dem Katalog hinzu oder drücke Startpaket hinzufügen.",
+    "Benachrichtigungen gesendet",
+    "Steuerelemente für aktuell abgespielte Titelgrafiken und Medien",
+    "Zahlen, Diagramme und was der Motor gerade kostet.",
+    "Obsidian",
+    "Ozean",
+    "Aus blendet jedes Symbol und jede Datei auf dem Desktop aus.",
+    "Aus",
+    "Im Akku- / Energiesparmodus",
+    "An",
+    "An: Du bestätigst, bevor ein Video ohne leichtere Kopie eine bekommt, sobald du es auswählst. Aus: Es startet von selbst, nachdem du beim Hintergrundbild geblieben bist.",
+    "Ein Dekoder für alle Monitore",
+    "Eine Zeile pro Engine-Ausgang.",
+    "Ein-Klick-Wi-Fi-, Stumm-, Mikrofon- und Ruhezustandsleiste",
+    "Nur der Hauptbildschirm animiert",
+    "Deckkraft",
+    "Deckend",
+    "Release-Seite öffnen",
+    "Öffnen",
+    "Bildschirme öffnen",
+    "Leistung öffnen",
+    "Widgets öffnen",
+    "Im Datei-Explorer öffnen",
+    "Bibliotheksordner öffnen",
+    "Protokollordner öffnen",
+    "Rad öffnen",
+    "Das GitHub-Fehlerformular wurde im Browser geöffnet",
+    "Das GitHub-Funktionsformular wurde im Browser geöffnet",
+    "Öffnet das GitHub-Issue-Formular mit deiner RustyWallpaper-Version und Windows-Details. Du siehst und änderst jedes Feld vor dem Senden; Protokolldateien werden nicht automatisch angehängt.",
+    "Option",
+    "Orbitalring-Telemetrie-Cluster",
+    "Andere Bildschirme bekommen gar kein Video, was deren Speicher spart. Der Dekoder wird sowieso geteilt; dies überspringt die zusätzlichen Kopien.",
+    "Äußerer Flick-Start",
+    "Ausgänge",
+    "Overlays, die auf dem Desktop gezeichnet werden.",
+    "WIEDERGABELISTEN-AUSWAHL",
+    "Pausieren während der Ausführung",
+    "Pause",
+    "Pause / Fortsetzen",
+    "Hintergrundbild pausieren",
+    "Pausieren, wenn eine Vollbild-App geöffnet ist",
+    "Pausieren, wenn Fenster es verdecken",
+    "Pausieren, wenn dieser Monitor den Fokus verliert",
+    "Pausiert · {reason_text}",
+    "Pausiert",
+    "Pausiert · {name}",
+    "Pausiert das Hintergrundbild auf Monitoren, die du nicht nutzt.",
+    "Pro Bildschirm gibt jedem Monitor sein eigenes Hintergrundbild. Klonen legt dasselbe überall an. Erstrecken verteilt eines auf alle Bildschirme.",
+    "Pro Bildschirm",
+    "Pro Monitor angewendete Hintergrundbilder",
+    "Leistung",
+    "Physik",
+    "Zuerst eine Wiedergabeliste wählen",
+    "Zuerst ein Video aus der Bibliothek wählen",
+    "Zuerst ein Hintergrundbild in der Bibliothek wählen",
+    "Wähle links ein Widget zum Bearbeiten. Die Vorschau erscheint in der Mitte.",
+    "Wähle das Layout und lege dann unten das Hintergrundbild für jeden Bildschirm fest.",
+    "Wähle bis zu 3 Städte. LOKAL kommt immer zuerst.",
+    "Ping-Host-IPv4",
+    "Platin",
+    "Wiedergabeliste abspielen",
+    "Wiedergabegeschwindigkeit",
+    "Wiedergabe",
+    "Läuft flüssig",
+    "Läuft",
+    "Wiedergabeliste geleert",
+    "Wiedergabeliste gelöscht",
+    "Wiedergabeliste ist leer",
+    "Wiedergabeliste {n}",
+    "Wiedergabelisten",
+    "Läuft überall",
+    "Läuft auf jedem PC. Die sichere Standardwahl.",
+    "Polaroid Glas-Fotorahmen",
+    "Engine wird abgefragt…",
+    "Position",
+    "Leistungsetikett",
+    "Einstellungen auf Standard zurückgesetzt",
+    "Einstellungen",
+    "Präfixbezeichnung",
+    "Nächstes Hintergrundbild vorladen",
+    "Bereitet das nächste Hintergrundbild im Leerlauf vor, damit der Wechsel sofort erfolgt. Aus spart RAM.",
+    "Präsentationen",
+    "Voreinstellung · wie klein die Kopie sein soll",
+    "Drücken Sie, um nach Apps zu suchen und Mathematik zu berechnen",
+    "Vorheriges Hintergrundbild",
+    "Zurück",
+    "Vorheriges in der Bibliothek",
+    "Primär",
+    "Private Commit-, GPU- und Objektzähler.",
+    "Produzenten",
+    "Profile & Quellen",
+    "Eigenschaften zurückgesetzt",
+    "Eigenschaften",
+    "Eigenschaftswert",
+    "QoS-Übergänge",
+    "Qualität · CRF {crf_cur} (niedriger sieht besser aus, macht eine größere Datei)",
+    "Qualitätsregler",
+    "Qualität",
+    "Qualitätsregler-Stufe und Grenzen.",
+    "Qualitätsvoreinstellung",
+    "Qualitätsvoreinstellung: {name}",
+    "Qualitätsvoreinstellungen, Bildrate, Rendergröße, Warteframes und Pausierregeln stehen unter Leistung neben den Live-Zahlen.",
+    "Schnelle Lautstärke-, Helligkeits- und Leistungsregler",
+    "RAM-Einheit",
+    "AKTUALISIEREN & LAYOUT",
+    "Rad",
+    "Rad-Einstellungen nicht verfügbar",
+    "Radmenü",
+    "Leichtere Kopie neu erstellen…",
+    "Zuletzt",
+    "Für diesen PC empfohlen · {tier}",
+    "Für diesen PC empfohlen",
+    "Reduzieren",
+    "Workshop-Details aktualisieren",
+    "Bibliothek aktualisieren",
+    "Registriert. Der Tray-Stub und die Engine starten mit Windows.",
+    "Hintergrundbild freigeben",
+    "{name} aus der Bibliothek entfernen",
+    "Entfernen",
+    "Aus Favoriten entfernen",
+    "Entfernt",
+    "Aus Favoriten entfernt",
+    "Aus dem Workshop entfernt",
+    "Aus der Bibliothek entfernt",
+    "Aus der Wiedergabeliste entfernt",
+    "Renderskalierung",
+    "Rendergröße",
+    "Vorschau wird gerendert…",
+    "Rendert kleiner als der Bildschirm, um GPU und RAM zu sparen. 100% ist volle Größe.",
+    "Fehler melden",
+    "Problem melden",
+    "Standardeinstellungen zurücksetzen",
+    "Eigenschaften zurücksetzen",
+    "Anpassung zurücksetzen",
+    "Standardwerte zurücksetzen",
+    "Filter zurücksetzen",
+    "Auf Standard zurücksetzen",
+    "Zurücksetzen…",
+    "Wiederherstellen (Statistiken aus)",
+    "Wiederherstellen (Hintergrundbild stoppen)",
+    "Windows-Start wiederherstellen",
+    "Windows-Taskleiste wiederherstellen",
+    "Desktop wiederherstellen",
+    "Hintergrundbild fortsetzen",
+    "Behaltene Frames",
+    "Animierte Retro-Uhr mit geteilter Klappe",
+    "Speicher bei Pause zurückgeben",
+    "Rechtes Zifferblatt (CPU / GPU / RAM)",
+    "Rechts",
+    "Rotation",
+    "Etwa halbe Größe von H.264. Benötigt eine GPU, die HEVC dekodiert (GTX 10-Serie und neuer, neuere Intel und AMD).",
+    "Rauheit",
+    "Läuft",
+    "RustyWallpaper {app} · Engine {engine}",
+    "Nur die Engine von RustyWallpaper: {core_pct}% eines Kerns von {cores} Kernen ({pc_cpu}% der CPU dieses PCs) und {priv_mb} MB privater Speicher, {ram_pct}% des {ram_gb} GB RAM dieses PCs. Studio und andere Apps zählen nicht.",
+    "Nur die Engine von RustyWallpaper: {core_pct}% eines Kerns von {cores} Kernen ({pc_cpu}% der CPU dieses PCs) und {priv_mb} MB privater Speicher. Studio und andere Apps zählen nicht.",
+    "AUSGEWÄHLTES ELEMENT · ENTER ZUM SPEICHERN",
+    "STIL",
+    "Salbeigrün",
+    "Gleich",
+    "Wird abgetastet. Die Kurve füllt sich in der ersten Minute.",
+    "Sättigung",
+    "Eine Einrichtungsdatei speichern oder laden.",
+    "Speichern",
+    "Im Layout dieses Hintergrundbilds gespeichert. Es wird aktiv, wenn dieses Hintergrundbild läuft.",
+    "Skalierung",
+    "Skaliert jede Beschriftung im Studio.",
+    "Streuung",
+    "Szeneneigenschaft gespeichert",
+    "Szene",
+    "Szenenoptionen",
+    "Szenenoption gespeichert",
+    "Szenenoptionen konnten nicht gespeichert werden",
+    "Szeneneigenschaften fehlgeschlagen",
+    "Zeitplan",
+    "Bildschirm",
+    "Bildschirme",
+    "Hintergrundbilder suchen · {key}",
+    "Suchen",
+    "Platzhalter suchen",
+    "Stadt suchen…",
+    "Schriftart suchen…",
+    "Suche…",
+    "Suchen…",
+    "Auswahl-Shortcut auf {eff} gesetzt",
+    "Sequoia Clean-Monatskalender",
+    "Auf {label} setzen",
+    "Festlegen",
+    "Legt Bildrate, Rendergröße, Warteframes und Bild mit einem Klick fest.",
+    "Einstellungen angewendet",
+    "Setup exportiert nach {path}",
+    "Setup importiert",
+    "Setup importiert. {missing} {noun} im Backup {verb} nicht auf diesem PC.",
+    "Shader",
+    "Gemeinsam",
+    "Schärfe",
+    "Verschiebt alle Farben auf dem Farbrad.",
+    "Alle anzeigen",
+    "Auf dem Desktop anzeigen",
+    "Nur anzeigen:",
+    "Technische Details anzeigen",
+    "In der Widget-Liste angezeigt. Eingeben, dann Enter oder Klick außerhalb zum Speichern.",
+    "Zeigt öffentliche Workshop-Tags, Ersteller sowie Update- und Entfernungsstatus für Einträge, die bereits auf diesem PC sind. Nichts wird heruntergeladen.",
+    "Zeigt die Hintergrundbilder aus deiner Wallpaper-Engine-Bibliothek (Steam Workshop und deine WE-Projekte) an ihrem Ort in der Bibliothek.",
+    "Zufällig",
+    "Silber",
+    "Seit dem Start der Engine.",
+    "Größe",
+    "Größen hängen vom Video ab. Jederzeit ausschalten; die Originale laufen wieder.",
+    "Himmelsreflexionsfarbe",
+    "Klein",
+    "Kleinere Videokopien für flüssigere Wiedergabe.",
+    "Kleiner",
+    "Kleinste der drei. Benötigt eine GPU, die AV1 dekodiert (RTX 30-Serie, Arc, RX 7000 und neuer); Softwaredekodierung lässt Frames fallen.",
+    "Kleinste",
+    "Intelligente tägliche Begrüßung, Uhr und Statuszeile",
+    "Flüssig",
+    "Einrastposition",
+    "Zügig",
+    "Quelle",
+    "Weltraum",
+    "Alle umfassen",
+    "Geschwindigkeit",
+    "Vertikale Zeit- und Datumsanzeige im geteilten Bildschirm",
+    "Mit Windows starten",
+    "Startmenü",
+    "Start",
+    "Startmenü-Stil",
+    "RustyWallpaper bei der Anmeldung starten",
+    "Startmenü",
+    "Startdichte",
+    "Startmenü-Einstellungen nicht verfügbar",
+    "Stil starten",
+    "Hintergrundbild mit Windows starten.",
+    "Autostart",
+    "Stahl",
+    "Gestoppt",
+    "Verhindert, dass Widgets auf dem Desktop gezogen werden.",
+    "Kapazität des Speicherlaufwerks und freie Speicherplatzleisten",
+    "Store",
+    "Stärke",
+    "Strecken",
+    "Studio bereits geöffnet",
+    "Funktion vorschlagen",
+    "Zusammenfassung Stadt (oder Auto)",
+    "Sonntag",
+    "Oberfläche",
+    "Swapchain geschätzt",
+    "Wechselt das Hintergrundbild zu deinen Tag- und Nachtzeiten oder folgt dem Windows-Design. Wähle ein Bibliotheksvideo für jeden Platz oder lass den gemeinsamen Hintergrund laufen.",
+    "Analoges Zifferblatt der Schweizer Bahn",
+    "Wechselstunden (zum Schritt antippen)",
+    "Systemverfügbarkeit und Fokus-Timer zum Starten durch Klicken",
+    "System",
+    "System folgt den Animationseffekten von Windows.",
+    "TÖNUNGS-DECKKRAFT",
+    "Tags",
+    "Ziel",
+    "Taskleisten-Stil",
+    "Taskleiste",
+    "Taskleisten-HUD-Statistiken",
+    "Taskleisten-Einstellungen nicht verfügbar",
+    "Taskleisten-Statistiken",
+    "Technische Details",
+    "Textfarbe",
+    "Textgröße",
+    "Diese Datei ist keine RustyWallpaper-Setup-Datei",
+    "Der Bildschirm, auf dem dieses Widget sitzt.",
+    "Das Startmenü-Aussehen der Engine.",
+    "Das Taskleisten-Aussehen der Engine über der Desktop-Taskleiste.",
+    "Das Layout, das alle Hintergrundbilder nutzen. Wähle ein Hintergrundbild, um ihm ein eigenes zu geben.",
+    "Dasselbe Hintergrundbild auf allen Bildschirmen teilt einen Dekoder. Unterschiedliche Hintergrundbilder pro Bildschirm werden unter Bildschirme festgelegt.",
+    "Die Kurzfassung. Vollständige Zahlen stehen unten.",
+    "Das Hintergrundbild pausiert, während ein Spiel oder Videoplayer im Vollbild läuft.",
+    "Design",
+    "Wärme- und Leistungswatt-Pille",
+    "Diese Monitore stammen aus dem Studio, weil die Engine gerade keinen Videohost bereitstellt. Zuweisungen gelten, sobald ein Hintergrundbild läuft.",
+    "Diese Version ist {version}. Noch kein Update-Kanal konfiguriert, daher gibt es nichts zu prüfen.",
+    "Diese Version ist {version}. Nichts wird automatisch heruntergeladen oder installiert.",
+    "Dieser Shader kann nicht angezeigt werden: {problem}",
+    "Schwellenwert",
+    "Tickersymbole (2, Komma)",
+    "Stufe",
+    "Kachelkopfzeile",
+    "Zeitformat (24h / 12h)",
+    "Farbton",
+    "Oben in der Mitte",
+    "Oben links",
+    "Oben rechts",
+    "Oben rechts",
+    "Übergang",
+    "Durchscheinende Spotlight-Pille",
+    "Transparent",
+    "Trend",
+    "Versuche eine andere Suche oder leere den Filter.",
+    "Leichtere Kopien einschalten?",
+    "Einschalten",
+    "Schaltet alle Widgets ein oder aus.",
+    "Doppelte Analoguhr + Live-Zifferblatt CPU/GPU/RAM",
+    "Zwei Kurssymbole, durch Komma getrennt, z. B. BTC,NVDA. Gespeichert mit Enter oder Klick außerhalb.",
+    "Befehl eingeben…",
+    "Typ",
+    "X und Y eingeben, dann Enter drücken. Entsperre es (Schloss in der Liste), um es stattdessen auf dem Desktop zu ziehen.",
+    "Eingeben, dann Enter oder Klick außerhalb zum Speichern. Standard: {param_default}",
+    "Eingeben, dann Enter oder Klick außerhalb zum Speichern.",
+    "Typografische Wordclock",
+    "UI-Schriftart",
+    "EINHEITEN",
+    "USER-Objekte",
+    "Nicht zugewiesen",
+    "Ungedeckelt · verstärkte Farbe und Schärfe",
+    "Ungedeckelt",
+    "Rückgängig",
+    "Rückgängig gemacht",
+    "Unbekannter Ersteller",
+    "Hintergrundbild-Ton einschalten",
+    "Update",
+    "Update verfügbar",
+    "Aktualisiert {date}",
+    "Updates",
+    "Laufzeit",
+    "Bibliotheksordner verwenden",
+    "Leichtere Kopie verwenden",
+    "Stattdessen Original verwenden",
+    "{preset} verwenden · {blurb}",
+    "Version {current} ist die neueste auf dem Kanal.",
+    "Version {latest} ist verfügbar (diese Version ist {current}). {notes}",
+    "Version {latest} ist verfügbar. Diese Version ist {current}.",
+    "Vertikales japanisches Kanji- und Stadtbanner",
+    "Video · {size}",
+    "Video",
+    "Videos, Bilder und GIFs aus dem Bibliotheksordner oder auf das Fenster gezogen.",
+    "VisBubble Radialspektrum",
+    "VisionOS Smart Summary Header",
+    "RADIUS",
+    "Warteframes (RAM)",
+    "Hintergrundbild · {name}",
+    "Hintergrundbild",
+    "Dieses gehört zu Wallpaper Engine; entferne es dort.",
+    "Wallpaper-Engine-Bibliothek",
+    "Wallpaper Engine-Benutzereigenschaften für dieses Web-Hintergrundbild. Änderungen werden an das laufende Hintergrundbild gesendet.",
+    "Hintergrundbild-Ton",
+    "Hintergrundbild angewendet",
+    "Hintergrundbild-Ton an",
+    "Hintergrundbild stummgeschaltet",
+    "Hintergrundbild pausiert",
+    "Hintergrundbild wiederhergestellt",
+    "Hintergrundbild fortgesetzt",
+    "Hintergrundbild-Auswahl (Win+T funktioniert immer)",
+    "Hintergrundbilder",
+    "Wetter Stadt (oder Auto)",
+    "Web-Eigenschaft gespeichert",
+    "Web",
+    "Web-Eigenschaften fehlgeschlagen",
+    "Was die Engine im Akku- oder Energiesparmodus tut.",
+    "Was die Engine gerade tut und welche Steuerung dahintersteckt.",
+    "Wann stoppen",
+    "Woher die Hintergrundbilder kommen.",
+    "Widget hinzugefügt. Auf dem Desktop ziehen zum Platzieren.",
+    "Widget gelöscht",
+    "Widget dupliziert",
+    "Widget-Editor",
+    "Widget-Name",
+    "Widget-Option gespeichert",
+    "Widget-Option",
+    "Widget-Aktualisierung",
+    "Widget auf Standard zurückgesetzt",
+    "Widget-Einstellungen nicht verfügbar",
+    "Widgets",
+    "Widgets werden bereits langsamer, wenn sie inaktiv oder verborgen sind. Die Zeiten pro Widget stehen auf der Seite Widgets.",
+    "Breite · Bildschirm entspricht dem breitesten Display; Quelle behält die Originalgröße",
+    "Wind",
+    "Windrichtung",
+    "Windstärke",
+    "Windows-11-XAML-Tipp",
+    "Workshop-Details",
+    "Workshop-Details gespeichert",
+    "Workstation-Tag",
+    "Weltstädte (durch Kommas getrennt)",
+    "X px",
+    "Y px",
+    "Deine eigene Mischung mit den Einstellungen unten.",
+    "Deine Widgets",
+    "buttrig",
+    "zentrieren",
+    "unruhig, erhöhe die Grenze oder die Warteframes",
+    "auf diesem Bildschirm verdeckt",
+    "Bildschirm aus",
+    "z. B. Strg+Alt+M",
+    "z. B. Strg+Alt+W",
+    "ffmpeg fehlgeschlagen (Exit {status})",
+    "ffmpeg fehlgeschlagen (Exit {status}): {tail}",
+    "ffmpeg ist bereit",
+    "ffmpeg nicht gefunden ({e}). Installiere es oder füge es zu PATH hinzu.",
+    "füllen",
+    "einpassen",
+    "fokussierte App verdeckt diesen Bildschirm",
+    "im Vollbild auf diesem Bildschirm",
+    "gesund",
+    "schwer",
+    "schwer, versuche den Akkusparmodus",
+    "verborgen",
+    "Host nicht verfügbar",
+    "Bibliotheksdatei",
+    "Bibliotheksdateien",
+    "leicht",
+    "gesperrt",
+    "wenig Speicher",
+    "macOS Kontrollzentrumskachel",
+    "benötigt AV1-Hardwaredekodierung",
+    "benötigt HEVC-Hardwaredekodierung",
+    "keine Bildschirme",
+    "keine",
+    "läuft nicht",
+    "aus",
+    "an",
+    "Originalgröße",
+    "durch App-Regel pausiert",
+    "pausiert",
+    "läuft auf jedem PC",
+    "Prüfen…",
+    "Remote-Sitzung",
+    "Bildschirmschoner",
+    "Bildschirmbreite",
+    "Sitzung gesperrt",
+    "angezeigt",
+    "flüssig",
+    "wird gestoppt",
+    "strecken",
+    "studio.log enthält Warnungen und Fehler und rotiert bei 1 MB, crash.log enthält Abstürze mit Backtrace und glass.log enthält HyperGlass-Verbindungs- und Abfragezeilen. Sie bleiben im RustyWallpaper-Ordner auf diesem PC.",
+    "System wechselt in den Ruhezustand",
+    "System",
+    "das ausgewählte Hintergrundbild",
+    "dieses Video",
+    "Pfad eingeben, Enter drücken",
+    "entsperrt · auf dem Desktop ziehen",
+    "ja ({c})",
+    "{label} · {uid} · nativ {w}x{h} px",
+    "{label}: {reason}",
+    "{name} ({n} Elemente)",
+    "{name} hat eine leichtere Kopie. Einschalten, um sie stattdessen zu spielen; die Originaldatei wird nie geändert.",
+    "{name} hat ein eigenes Layout. Änderungen an Allgemein betreffen es nicht.",
+    "{name} hat noch keine leichtere Kopie. Eine Kopie ist kleiner und läuft an ihrer Stelle; die Originaldatei wird nie geändert.",
+    "{name} spielt seine leichtere Kopie ({codec}, {width}).",
+    "{name} · auf einen Bildschirm ziehen oder anklicken zum Auswählen",
+    "{name} · {id}",
+    "{name} · {subtitle}",
+    "{name} · {target}",
+    "{n} Minuten",
+    "{n} von {total} · ↑↓←→/jk · Enter ⏎ · Esc",
+    "{n} Bildschirm{plural}",
+    "{n} {w}×{h} · {name}",
+    "{pc_cpu}% der CPU dieses PCs · {priv_mb} MB RAM",
+    "{pct}% der vollen Größe",
+    "{pct}% der nativen Größe.",
+    "{pct}% des Originals mit {mb} MB",
+    "{pct}% undurchsichtig.",
+    "{query} · {n} angezeigt",
+    "{state} · {lock} · @{x},{y}{label}",
+    "{state} · {scale}% · @{x},{y}",
+    "{summary} · Auswahl: {selector}. Enter wendet an. Eine unbekannte Kombination behält die alte.",
+    "{verdict} · {fps} fps · {mem} MB ({mem_word}) · letzte Minute",
+    "{w}×{h} · {fps} fps · {time_txt} · {decode}",
+    "{} ist nicht mehr in der Bibliothek",
+    "~{m} min zum Kodieren",
+    "~{s} s zum Kodieren",
+    "↑↓ navigieren · Enter ausführen · Esc schließen",
 ];

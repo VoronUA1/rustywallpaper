@@ -7,3 +7,11 @@ at: 2026-12-25
 approve: version-bump 0.5.3
 by: Noah
 at: 2026-12-25
+
+approve: version-bump 0.6.0
+by: Noah
+at: 2026-12-26
+
+approve: refs/tags/v0.6.0
+by: Noah
+at: 2026-12-26

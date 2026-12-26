@@ -1,943 +1,943 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
 pub static TEXT: [&str; 939] = [
-" (birincil)"
-" · Birincil"
-" · etkin"
-" · kilitli"
-" · etkin değil"
-" · {name}"
-"+ Ekle"
-"{name} için yeni"
-"1 · Düşük"
-"10 bit renk: daha yumuşak geçişler, daha az bantlanma. Donanımda 10 bit çözme gerekir."
-"15 FPS · %75 işleme · en az RAM"
-"30 FPS · tam işleme · 2 bekleyen kare"
-"30 FPS · yerel görüntü · 4 bekleyen kare"
-"4 · Pürüzsüz"
-"Bir pencere duvar kağıdını zaten örtüyor, bu yüzden çözmeyi durdur."
-"MASAÜSTÜNDE ETKİN · {n}"
-"ANİMASYON"
-"Hakkında"
-"Vurgu rengi, arayüz yazı tipi ve metin boyutu."
-"Vurgu"
-"Vurgu rengi"
-"Akrilik"
-"Bağdaştırıcı alanları"
-"Uyarlanabilir FPS sınırı"
-"Uyarlanabilir yöneti"
-"Duvar kağıdı ekle"
-"Ekle"
-"Önce Yüklü sayfasından bir duvar kağıdı ekle; burada görünür ve ekrana sürüklenir."
-"Steam dışından aldığınız Wallpaper Engine duvar kâğıtlarının bulunduğu klasörü ekleyin. Her duvar kâğıdı için bir klasör, içinde project.json olmalı. WE kitaplığınız gibi taranır ve hiçbir dosya kopyalanmaz."
-"Öğe ekle"
-"Klasör ekle…"
-"Seçileni ekle"
-"Başlangıç paketini ekle"
-"Favorilere ekle"
-"Favorilere eklendi"
-"Ayarla"
-"Gelişmiş ayarlar"
-"Tüm bileşenler temizlendi"
-"Tümü"
-"Tüm monitörler"
-"Zaten kitaplığında"
-"Ortam rengi"
-"Miktar"
-"Genlik"
-"Animasyon ayarı: çizgi filmlerde ve düz renkli sahnelerde daha temiz çizgiler ve geçişler."
-"Duvar kağıtları arasındaki animasyonlar ve geçişler."
-"Animasyonlar"
-"Animasyonlar: Kapalı"
-"Animasyonlar: Açık"
-"Animasyonlar: Sistem"
-"Animasyonlar: {name}"
-"Anime Dikey Kanji Banner"
-"Görünüm"
-"Hemen uygulanır."
-"Duvar kağıdını uygula"
-"Uygula"
-"Seçili duvar kağıdını uygula"
-"Uygulanıyor..."
-"Uygulamalar (Ad=Yol|...)"
-"Öndeyken duvar kağıdını duraklatan uygulamalar. Bir işlem adı yaz, sonra Enter ya da Ekle."
-"Ön plandayken duvar kağıdını duraklatan uygulamalar."
-"Duvar kağıdını duraklatan uygulamalar ve motorun kendini duraklattığı durumlar."
-"Bağımsız değişkenler (isteğe bağlı)"
-"Kopya yapmadan önce sor"
-"Motor sorgulanıyor…"
-"Bir bakışta"
-"İlgi gerekiyor"
-"Sese duyarlı"
-"Ses · Kaldır, kopyadan ses parçasını çıkarır"
-"Aurora"
-"Otomatik, yüzeyde okunan mürekkebi seçer."
-"Otomatik"
-"Otomatik (bu PC)"
-"Otomatik yazı rengi"
-"Otomatik bu PC'nin havasını izler. Ya da bir şehir seç."
-"Otomatik, boyut ve kare hızını yalnızca GPU yüklenince düşürür. Kalite tam boyutu korur. Tasarruf pili önceler."
-"Otomatik duvar kağıdına uyar. Cam, Yok, Saydam ve Obsidyen arka planı belirler."
-"Otomasyon"
-"Bileşenlerden kaçın"
-"DAVRANIŞ"
-"Arka plan rengi"
-"Yedek"
-"Rozet Notu"
-"Dengeli"
-"Banner Şehir Etiketi"
-"Çubuk Etiketi"
-"Çubuk Modu"
-"Pil Tasarrufu"
-"Pil şarj halkası ve Bluetooth seviyeleri"
-"Davranış"
-"Parlama"
-"Bulanık"
-"Alt Orta"
-"Sol Alt"
-"Alt sağ"
-"Sağ Alt"
-"Marka işareti, seçim ve Uygula hemen uyar."
-"Parlaklık"
-"KATALOG · EKLEMEK İÇİN TIKLA"
-"KÖŞE YARIÇAPI"
-"CPU yükü"
-"CPU birimi"
-"CPU, RAM ve GPU dairesel çerçeve göstergeleri"
-"Kamera paralaksı"
-"Kamera sarsıntısı"
-"Kamera yakınlaştırma"
-"Vazgeç"
-"Ortala"
-"Şampanya"
-"Daha yeni bir sürümü denetle."
-"Şimdi denetle"
-"Denetleniyor…"
-"Bir çalma listesi seç"
-"Sinematik"
-"Daire"
-"Şehir {n}"
-"Tümünü temizle"
-"Temizle"
-"ClearGlass Hap Saati + Tarih"
-"Tık"
-"Tümünü temizlemek için tekrar tıkla"
-"Silmek için tekrar tıkla: {name}"
-"Masaüstünde saat, hava durumu ve istatistik bileşenleri."
-"Klon"
-"Küme Başlığı"
-"Kodek · {codec_desc}"
-"Örnekler toplanıyor. Eğilim birkaç saniye içinde görünür."
-"Renk"
-"Topluluk sunucusu"
-"Sık"
-"Bağlı: Wallpaper Engine kitaplığınızdan ve klasörlerinizden {count} duvar kâğıdı kitaplıkta görünür ve olduğu yerde kalır."
-"Bağlandı: Wallpaper Engine kitaplığından {count} duvar kâğıdı kitaplıkta görünüyor ve Steam'in tuttuğu yerde kalıyor."
-"Karşıtlık"
-"Yol kopyalandı"
-"Dosyaları kitaplığa kopyalar ve poster yapar."
-"Kimliği kopyala"
-"Yolu kopyala"
-"Güncellemeler denetlenemedi: {error}"
-"ffmpeg yüklenemedi: {e}"
-"{name} yüklenemedi: {error}"
-"Mağaza yüklenemedi: {error}"
-"{path} okunamadı: {error}"
-"{path} yazılamadı: {error}"
-"Yeni hafif kopya kurulamadı ({}). Duvar kağıdı hâlâ onu oynatıyor mu?"
-"Steam'e ulaşılamadı. Çevrimiçi olduğunda tekrar dene."
-"Kısayol okunamadı. Yine {key} kullanılıyor."
-"Kaydedilemedi: {names}. Başka bir uygulama kullanıyor."
-"Sayaçlar, tanıtıcılar ve yöneti iç yapısı."
-"Aşağıda bir çalma listesi oluştur, sonra duvar kağıtlarını ekle"
-"Önce bir çalma listesi oluştur ya da seç"
-"Oluşturan"
-"Geçerli renk #{hex}. Bir ön ayar seç ya da altı haneli renk kodu yaz."
-"Özel yüzen cam uygulama başlatıcı yuvası"
-"Özel"
-"Özelleştirilebilir"
-"BEKLEME SÜRESİ"
-"Koyu Metin"
-"Koyu"
-"Gündüz {hour}"
-"Gündüz"
-"Gündüz duvar kağıdı"
-"Gündüz / gece otomatik geçiş"
-"Gündüz duvar kağıdı yolu"
-"Çözme istekleri"
-"Gösterilmeye hazır tutulan çözülmüş kareler. Fazlası daha pürüzsüz ve daha çok RAM ister; 1 tanesi takılabilir."
-"Çözülmüş örnekler"
-"Çözücüler"
-"Varsayılan Segoe UI Variable Text. Inal Sans yalnızca seçilince yüklenir."
-"Varsayılan"
-"Sil: {del_name}"
-"Öğeyi sil"
-"Sil"
-"Gürültü azaltma: kodlamadan önce greni yumuşatır. Hareketli görüntüde daha küçük dosyalar, ama ince ayrıntıyı yumuşatabilir."
-"Masaüstü bileşenleri"
-"Masaüstü"
-"Masaüstü simgeleri ve dosyalar"
-"Masaüstü araçları"
-"Cihaz Etiketi"
-"Tanılama"
-"Altyazıyı Çevir"
-"Koyu ve açık alanlar arasındaki fark."
-"Kapalı"
-"Ekran Hz ve Duvar Kağıdı FPS Rozeti"
-"Ekran {n}"
-"Ekranlar"
-"Uzaklık sisi"
-"Nokta vuruşlu Nothing OS dijital saat"
-"İndirilen duvar kâğıtları"
-"Yukarıdan bir duvar kağıdını ekrana sürükle; ya da aşağıdaki karttan ata."
-"Masaüstünde sürükle, ya da X ve Y yaz ve Enter'a bas."
-"Aşağıdaki bir ekrana sürükle, ya da seçmek için tıkla."
-"Sürücü birimi"
-"Sürücü"
-"Sürücü Harfleri (örn. C,D)"
-"Sürücü harfleri, virgülle ayrılmış, örneğin C,D. Boş bırakılırsa tüm sürücüler görünür."
-"Bu pencereye video, GIF, resim, web sayfası ya da sahne klasörü bırak. Kitaplığa kopyalanır ve burada görünür."
-"İçe aktarmak için dosya ya da klasör bırak"
-"Eski kareler atıldı"
-"Dizüstü prizden çekilince ya da güç tasarrufundayken kare hızını düşürür."
-"Çift / Dünya Saat Dilimi Kartı"
-"Bir bakışta ikili dünya şehri zaman dilimleri"
-"Çoğalt"
-"Bekleme"
-"MOTOR DENETİMİ"
-"Dünya"
-"Tasarruf"
-"Tüm duvar kağıtlarının kullandığı ortak düzeni düzenle, ya da buna kendi düzenini ver."
-"Düzenleniyor: {label} · kaydetmek için Enter"
-"Boş. Yüklü sayfasından bir duvar kağıdı seç, sonra Seçileni ekle'ye bas."
-"Kodlama çabası · Hızlı daha çabuk, Küçük daha küçük dosya için daha çok zaman harcar"
-"Bitiş yoğunluğu"
-"Bitiş"
-"Motor çalışma süresi"
-"Motor"
-"Motor belleği"
-"Motor hatası"
-"Motor belleği (özel)"
-"Motor çalışmıyor. Başlayınca ekranlar burada görünür."
-"Motor durumu"
-"Şu anki motor durumu, çözücüler ve sunumlar."
-"Motor açık, görüntü sunmuyor"
-"Ad=Yol ya da Ad=URL girişleri, | ile ayrılır. Enter'da ya da dışarı tıklayınca kaydedilir."
-"Tahmini kopya: {size_txt}"
-"Kopya boyutu tahmin ediliyor…"
-"Her 15 dakikada"
-"Her 30 sn"
-"Her 5 dakikada"
-"Her dakika"
-"Her tercihi fabrika ayarına döndürür."
-"Her {n} dk"
-"Ayar dosyasını dışa ya da içe aktar"
-"Ayarı dışa aktar"
-"Dışa aktarma ayarları, bileşen yerleşimlerini, çalma listelerini ve favorileri {path} konumuna yazar. İçe aktarma aynı dosyayı geri okur. Kitaplık medyası yerinde kalır."
-"YÜZEN KENAR"
-"Duvar kağıtları arasında soluklaşma ya da daire açılması. Açılma süresi aşağıda."
-"Solma"
-"Uzak Z"
-"Daha hızlı"
-"Favori"
-"Favoriler"
-"Yumuşatma"
-"Atölye bilgilerini getir"
-"Atölye bilgileri getiriliyor…"
-"Görüş alanı"
-"Dosyalar"
-"Doldur"
-"Sonuçları süz"
-"İlk Gün (pazartesi / pazar)"
-"Sığdır"
-"Sığdırma: Ortala"
-"Sığdırma: Doldur"
-"Sığdırma: Sığdır"
-"Sığdırma: Gerdir"
-"Sığdırma: {fit_title}"
-"Sığdırma: {name}"
-"Bu bölmeye sığdırıldı. Taşımak için burada sürükle, ya da yerleştirmek için masaüstünde sürükle."
-"Yüzen çubuk"
-"Yüzen düğme"
-"Odaklanma Hedefi (dakika)"
-"Sis"
-"Sis rengi"
-"Klasör kitaplığa eklendi"
-"Çalanı izle"
-"Ortak duvar kağıdını izle"
-"Kare hızı · Kaynak, dosyanın hızını korur"
-"Kare hızı"
-"Pilde kare hızı"
-"Kare hızı, boyut ve bellek"
-"Çerçevesiz masaüstü fotoğraf ve slayt gösterisi çerçevesi"
-"Buzlu sıvı cam hap saati"
-"GDI nesneleri"
-"GIF"
-"CAM OPAKLIĞI"
-"GPU belleği"
-"GPU birimi"
-"Genel"
-"Duvar kağıtları al · {name}"
-"Dev editoryal serif hafta içi ve saat"
-"GitHub, Discord ve duvar kağıdı kaynakları."
-"Glass Drive Depolama Kasaları"
-"Cam"
-"Ekranlara git"
-"Yüklü'ye git"
-"Başarıma git"
-"Çalma listelerine git"
-"Tercihlere git"
-"Bileşenlere git"
-"Yöneti düzeyi"
-"Yer çekimi yönü"
-"Yer çekimi gücü"
-"H.264 · her PC'de oynar, yine de orijinalden küçük."
-"HDR bloom"
-"HDR gücü"
-"HDR eşiği"
-"HEVC · H.264 boyutunun yarısı kadar. HEVC çözen bir GPU gerekir."
-"HEVC, daha düşük kalite ve 30 fps · en küçük ön ayar, en yavaş kodlanır."
-"KISAYOL"
-"HUD ayarları kullanılamıyor"
-"HUD"
-"Tanıtıcılar"
-"Duvar kağıdı duraklayınca belleği hemen geri verir. Kapalıyken daha hızlı sürer."
-"Donanım CPU, GPU ve RAM teknik özellikler sayfası"
-"Donanım Özellikleri ve Çalışma Süresi Kartı"
-"Yükseklik sonu"
-"Yükseklik sisi"
-"Yükseklik sisi rengi"
-"Yükseklik başlangıcı"
-"Uyutuldu"
-"Tüm uygulamaları gizle"
-"Tümünü gizle"
-"Çerçeveyi gizle"
-"Altbilgiyi gizle"
-"Tam ekranda gizle"
-"Çakışınca gizle"
-"Önerilenleri gizle"
-"Aramayı gizle"
-"Teknik ayrıntıları gizle"
-"Yüksek daha keskin, düşük daha yumuşak görünür."
-"Kısayollar"
-"Kısayollar: {hotkeys} · Gündüz: {day} · Gece: {night}"
-"Üzerine gelme"
-"Görüntünün parlaklığı."
-"Duvar kağıdının oynama hızı. 1× normal hızdır."
-"Duvar kağıdının her ekranı nasıl doldurduğu."
-"Renklerin canlılığı."
-"Ton"
-"Kartın ping attığı IPv4 adresi, örneğin 1.1.1.1. Enter'da ya da dışarı tıklayınca kaydedilir."
-"ÖĞELER"
-"Boş Merkez Etiketi"
-"Boş Medya Metni"
-"Işıklı 11x10 İngilizce kelime saati"
-"Slayt gösterisi için resim dosyası ya da klasör yolu. Yaz, sonra kaydetmek için Enter'a bas ya da dışarı tıkla."
-"Resim"
-"Görüntü Dosyası veya Klasörü"
-"Ayarı içe aktar"
-"İçe aktarıldı: {copied} duvar kağıdı"
-"Yalnızca RustyWallpaper için yükleyin. Yaklaşık 120 MB."
-"Yükle"
-"ffmpeg'i yükle"
-"Yüklü"
-"ffmpeg yükleniyor…"
-"Yükleniyor…"
-"Anında"
-"Oklarla etkileşimli aylık takvim"
-"Arka planda normalin altında öncelikle {threads} iş parçacığında kodlar ve bir dakika sürebilir. Çalışırken çalışmaya devam edebilirsin."
-"Öğe {n}"
-"Yineleme"
-"JaxCore Valli Bölünmüş Saat"
-"Monitörünün bir köşesine ya da kenarına atla."
-"Çalışmaya devam et"
-"Tut"
-"Pozisyonu Koru"
-"Oynamaya devam et"
-"Her yerden oynatmayı yöneten tuşlar."
-"BAŞLATMA KİPİ"
-"DÜZEN VE BÖLÜMLER"
-"Etiket"
-"Geç kareler"
-"Düzen kipi"
-"Düzen: Genel"
-"Yerleşim: {name}"
-"Sol"
-"Kitaplık"
-"Toplam sayaçlar"
-"Açık Metin"
-"Açık"
-"Hafiflet"
-"Hafif kopyalar açık. Hafif kopya oynatılıyor."
-"Hafif kopyalar"
-"Hafif kopyalar yalnızca video dosyaları içindir"
-"Hafif kopyalar için ffmpeg gerekir"
-"Hafif kopyalar kapalı. Orijinal oynatılıyor."
-"Hafif kopya başarısız"
-"Hafif kopya başarısız: {e}"
-"Hafif kopya hazır"
-"Hafif kopya kaydedildi (özgün boyutun %{pct}'i)"
-"Kare hızını sınırlar. Sınırsız, videoyu izler."
-"Bağlantılar"
-"Liquid-Glass Uygulama Bağlantı İstasyonu Kartı"
-"Sıvı Cam Pil ve BT Halkası"
-"Canlı 32 bantlı masaüstü ses spektrumu"
-"Canlı İstatistikler (görev çubuğu HUD)"
-"Canlı İstatistikler"
-"Canlı pil gücü ve güç durumu hapı"
-"Canlı maliyet"
-"Canlı kripto ve hisse senedi fiyat göstergesi"
-"Canlı nokta vuruşlu sıcaklık ve tahmin"
-"Canlı indirme/yükleme hızı ve gecikme pingi"
-"Canlı hareketli CPU/RAM/GPU geçmiş grafiği"
-"Görev çubuğunda canlı istatistikler."
-"Canlı istatistikler"
-"Canlı duvar kağıtları: video, resim, GIF, web sayfası ve Wallpaper Engine sahneleri. Solma ve daire açılma geçişleri, monitörler arasında paylaşılan tek çözücü."
-"Tüm bileşenleri kilitle"
-"Günlük dosyaları"
-"Günlük dosyaları, hata bildirimi ve fabrika ayarları."
-"Döngü"
-"Döngüler"
-"EKRANI DOLDURAN PENCERELER"
-"ÖLÇÜMLER"
-"Hafif kopya yap ve kullan"
-"Hafif kopya yapılsın mı?"
-"Kopya yap"
-"Hafif kopya yap…"
-"Hafif kopya yapılıyor"
-"Hafif kopya yapılıyor. Bu bir dakika sürebilir…"
-"El ile"
-"En Yüksek Kalite"
-"Medya tümleşimi"
-"Bellek ve tanıtıcılar"
-"Bellek"
-"Metrik (cpu / gpu / ram / net)"
-"Mini Yüzen Medya Hapı"
-"Minimal Çevirmeli Saat Kartı"
-"Minimal Sparkline Geçmiş Grafiği"
-"Minimum yüzen ses dalgası kabarcığı"
-"Minimalist İsviçre demiryolu analog saati"
-"Kip"
-"Mond Dev Serif Gündüz Saati"
-"Pazartesi"
-"Monitör {n} {w}x{h}{primary}"
-"Monitör"
-"Monitör çözünürlüğü, yenileme hızı ve FPS"
-"Monitörler ve bileşenler"
-"Monstercat / Horizon Ekolayzer"
-"Daha çok eylem"
-"Hareket"
-"Dağlar"
-"Fare etkisi"
-"Sesleri kıs / aç"
-"Sessize alma düğmesi"
-"Duvar kağıdını sessize al"
-"Duvar kağıdının kendi sesini kısar, başka seslerin altında alçaltır ya da tam ekranda sessize alır. Ses düzeyi sürgüyü izler."
-"Ad"
-"Yakın Z"
-"Net"
-"Ağ birimi"
-"Ağ"
-"Ağ Hız Göstergesi ve Ping"
-"Yeni"
-"Sonraki duvar kağıdı"
-"Sonraki"
-"Kitaplıkta sonraki"
-"Gece {hour}"
-"Gece duvar kağıdı"
-"Gece"
-"Gece duvar kağıdı yolu"
-"Kitaplığında Steam Atölyesi öğesi yok"
-"Bu bilgisayarda Wallpaper Engine kitaplığı bulunamadı. Steam, Atölye duvar kâğıtlarını steamapps\\workshop\\content\\431960 altında tutar."
-"Henüz uygulama yok, bu yüzden duvar kağıdı hiçbiri için duraklamaz."
-"Uyan şehir yok"
-"Henüz öğe yok. Aşağıdan bir tane ekle."
-"{selected_name} için henüz hafif kopya yok. Aşağıdan yap, ya da bir duvar kağıdına sağ tıkla."
-"Uyan komut ya da duvar kağıdı yok"
-"Henüz monitör yok. Bir duvar kağıdı uygula, sonra Ekranlar'ı yeniden aç."
-"Henüz çalma listesi yok. Aşağıdan bir tane oluştur."
-"Poster yok"
-"Duvar kağıdı seçilmedi"
-"Klasörlerinizde henüz duvar kâğıdı bulunamadı. Her duvar kâğıdı için içinde project.json olan ayrı bir klasör gerekir."
-"Henüz bileşen yok. Aşağıdaki katalogdan bir tane ekle."
-"Normal"
-"Ayar dosyası değil: {e}"
-"Şimdi değil"
-"Kayıtlı değil."
-"Çalan bir şey yok"
-"Nothing"
-"Nothing Nokta Vuruşlu Saat"
-"Nothing Dot-Matrix Hava Durumu"
-"Nothing Canlı Stok / Kripto Göstergesi"
-"Nothing Hızlı Geçiş Çubuğu"
-"Nothing İkiz Analog Kadranlar"
-"Nothing Çalışma Süresi ve Odak Kadranı"
-"Burada henüz bir şey yok"
-"Uyan bir şey yok"
-"Henüz bir şey yerleştirilmedi. Soldaki katalogdan bir bileşen ekle, ya da Başlangıç paketini ekle'ye bas."
-"Bildirimler gönderildi"
-"Şu anda çalınan parça resmi ve medya kontrolleri"
-"Sayılar, grafikler ve motorun şu anda ne harcadığı."
-"Obsidyen"
-"Okyanus"
-"Kapalı, masaüstündeki tüm simge ve dosyaları gizler."
-"Kapalı"
-"Pilde / güç tasarrufunda"
-"Açık"
-"Açık: hafif kopyası olmayan bir videoyu seçtiğinde kopya açmadan önce onay istersin. Kapalı: duvar kağıdında karar kıldıktan sonra kendi kendine başlar."
-"Monitörlerinde tek çözücü"
-"Her motor çıkışı için bir satır."
-"Tek tıklamayla Wi-Fi, Sessize Alma, Mikrofon ve Uyku çubuğu"
-"Yalnızca ana ekran canlanır"
-"Opaklık"
-"Opak"
-"Sürüm sayfasını aç"
-"Aç"
-"Ekranları aç"
-"Başarımı aç"
-"Bileşenleri aç"
-"Dosya Gezgini'nde aç"
-"Kitaplık klasörünü aç"
-"Günlük klasörünü aç"
-"Çarkı aç"
-"GitHub hata formu tarayıcında açıldı"
-"GitHub özellik formu tarayıcında açıldı"
-"RustyWallpaper sürümün ve Windows ayrıntıların doldurulmuş olarak GitHub sorun formunu açar. Göndermeden önce her alanı görür ve değiştirebilirsin; günlük dosyaları senin yerine eklenmez."
-"Seçenek"
-"Yörünge Halkası Telemetri Kümesi"
-"Diğer ekranlar hiç video almaz, bu da belleklerini korur. Çözücü iki durumda da paylaşılır; bu yalnızca fazladan kopyaları atlar."
-"Dış savurma başlatma"
-"Çıkışlar"
-"Masaüstünde çizilen katmanlar."
-"ÇALMA LİSTESİ SEÇİMİ"
-"Çalışırken duraklat"
-"Duraklat"
-"Duraklat / devam et"
-"Duvar kağıdını duraklat"
-"Tam ekran bir uygulama açıkken duraklat"
-"Pencerelerle örtülünce duraklat"
-"Bu monitör odağı kaybedince duraklat"
-"Duraklatıldı · {reason_text}"
-"Duraklatıldı"
-"Duraklatıldı · {name}"
-"Kullanmadığın monitörlerde duvar kağıdını duraklatır."
-"Ekran Başına her monitöre kendi duvar kağıdını verir. Klon aynısını her yere koyar. Yay birini tüm ekranlara yayar."
-"Ekran başına"
-"Monitör başına duvar kağıtları uygulandı"
-"Başarım"
-"Fizik"
-"Önce bir çalma listesi seç"
-"Önce kitaplıktan bir video seç"
-"Önce kitaplıktan bir duvar kağıdı seç"
-"Düzenlemek için soldan bir bileşen seç. Önizlemesi ortada görünür."
-"Düzeni seç, sonra aşağıdan her ekranın duvar kağıdını ata."
-"En çok 3 şehir seç. YEREL her zaman başta gelir."
-"Ana Bilgisayar IPv4'e Ping Atma"
-"Platin"
-"Çalma listesini oynat"
-"Oynatma hızı"
-"Oynatma"
-"Akıcı oynuyor"
-"Oynatılıyor"
-"Çalma listesi temizlendi"
-"Çalma listesi silindi"
-"Çalma listesi boş"
-"Çalma listesi {n}"
-"Çalma Listeleri"
-"Her yerde oynar"
-"Her PC'de oynar. Güvenli varsayılan."
-"Polaroid Cam Fotoğraf Çerçevesi"
-"Motor yoklanıyor…"
-"Konum"
-"Güç Etiketi"
-"Tercihler varsayılanlara sıfırlandı"
-"Tercihler"
-"Önek Etiketi"
-"Sonraki duvar kağıdını önceden yükle"
-"Boştayken sonraki duvar kağıdını hazırlar, böylece geçiş anında olur. Kapalı RAM tasarrufu sağlar."
-"Sunumlar"
-"Ön ayar · kopyanın ne kadar küçük olacağı"
-"Uygulamaları aramak ve matematik hesaplamak için basın"
-"Önceki duvar kağıdı"
-"Önceki"
-"Kitaplıkta önceki"
-"Birincil"
-"Özel commit, GPU ve nesne sayıları."
-"Üreticiler"
-"Profiller ve kaynaklar"
-"Özellikler sıfırlandı"
-"Özellikler"
-"Özellik değeri"
-"QoS geçişleri"
-"Kalite · CRF {crf_cur} (düşük daha iyi görünür, daha büyük dosya yapar)"
-"Kalite yönetisi"
-"Kalite"
-"Kalite yönetisi düzeyi ve sınırları."
-"Kalite ön ayarı"
-"Kalite ön ayarı: {name}"
-"Kalite ön ayarları, kare hızı, işleme boyutu, bekleyen kareler ve duraklatma kuralları Başarım'da, canlı sayıların yanında."
-"Hızlı ses seviyesi, parlaklık ve güç kaydırıcıları"
-"RAM birimi"
-"YENİLEME VE DÜZEN"
-"Tekerlek"
-"Dairesel ayarlar kullanılamıyor"
-"Dairesel çark"
-"Hafif kopyayı yeniden yap…"
-"Son kullanılan"
-"Bu PC için önerilen · {tier}"
-"Bu PC için önerilen"
-"Azalt"
-"Atölye bilgilerini yenile"
-"Kitaplığı yenile"
-"Kaydedildi. Tepsi yardımcısı ve motor Windows ile başlar."
-"Duvar kağıdını serbest bırak"
-"{name} kitaplıktan kaldırılsın mı"
-"Kaldır"
-"Favorilerden çıkar"
-"Kaldırıldı"
-"Favorilerden çıkarıldı"
-"Atölyeden kaldırıldı"
-"Kitaplıktan kaldırıldı"
-"Çalma listesinden kaldırıldı"
-"İşleme ölçeği"
-"İşleme boyutu"
-"Önizleme işleniyor…"
-"GPU ve RAM tasarrufu için ekrandan küçük işler. %100 tam boyuttur."
-"Hata bildir"
-"Sorun bildir"
-"Tercih varsayılanlarını sıfırla"
-"Özellikleri sıfırla"
-"Ayarı sıfırla"
-"Varsayılanları sıfırla"
-"Süzgeçleri sıfırla"
-"Varsayılanlara sıfırla"
-"Sıfırla…"
-"Geri yükle (istatistikler kapalı)"
-"Geri yükle (duvar kağıdını durdur)"
-"Windows Başlat'ı geri yükle"
-"Windows görev çubuğunu geri yükle"
-"Masaüstünü geri yükle"
-"Duvar kağıdını oynatmaya devam et"
-"Tutulan kareler"
-"Retro bölünmüş kapaklı animasyonlu saat"
-"Duraklayınca belleği geri ver"
-"Sağ Arama (cpu / gpu / ram)"
-"Sağ"
-"Dönüş"
-"H.264 boyutunun yaklaşık yarısı. HEVC çözen bir GPU gerekir (GTX 10 serisi ve yenisi, yeni Intel ve AMD)."
-"Pürüzlülük"
-"Çalışıyor"
-"RustyWallpaper {app} · motor {engine}"
-"Yalnızca RustyWallpaper motoru: {cores} çekirdekten birinin %{core_pct}'i (bu PC işlemcisinin %{pc_cpu}'i) ve {priv_mb} MB özel bellek, bu PC'nin {ram_gb} GB RAM'inin %{ram_pct}'i. Studio ve diğer uygulamalar sayılmaz."
-"Yalnızca RustyWallpaper motoru: {cores} çekirdekten birinin %{core_pct}'i (bu PC işlemcisinin %{pc_cpu}'i) ve {priv_mb} MB özel bellek. Studio ve diğer uygulamalar sayılmaz."
-"SEÇİLİ ÖĞE · KAYDETMEK İÇİN ENTER"
-"BİÇİM"
-"Adaçayı yeşili"
-"Aynı"
-"Örnekleniyor. İz ilk dakikada dolar."
-"Doygunluk"
-"Bir kurulum dosyasını kaydet veya yükle."
-"Kaydet"
-"Bu duvar kağıdının düzenine kaydedildi. Bu duvar kağıdı oynayınca canlanır."
-"Ölçek"
-"Stüdyodaki her etiketi ölçekler."
-"Saçılma"
-"Sahne özelliği kaydedildi"
-"Sahne"
-"Sahne seçenekleri"
-"Sahne seçeneği kaydedildi"
-"Sahne seçenekleri kaydedilemedi"
-"Sahne özellikleri başarısız"
-"Zamanlama"
-"Ekran"
-"Ekranlar"
-"Duvar kağıdı ara · {key}"
-"Ara"
-"Yer Tutucuda Ara"
-"Şehir ara…"
-"Yazı tipi ara…"
-"Aranıyor…"
-"Ara…"
-"Seçici kısayolu {eff} olarak ayarlandı"
-"Sekoya Temiz Ay Takvimi"
-"{label} üzerinde ata"
-"Ayarlandı"
-"Kare hızını, işleme boyutunu, bekleyen kareleri ve görüntüyü tek tıkla ayarlar."
-"Ayarlar uygulandı"
-"Ayar dışa aktarıldı: {path}"
-"Ayar içe aktarıldı"
-"Kurulum içe aktarıldı. Yedekteki {missing} {noun} bu PC'de yok."
-"Shader"
-"Paylaşılan"
-"Keskinlik"
-"Tüm renkleri renk çemberi boyunca kaydırır."
-"Tümünü göster"
-"Masaüstünde göster"
-"Yalnızca göster:"
-"Teknik ayrıntıları göster"
-"Bileşen listesinde görünür. Yaz, sonra kaydetmek için Enter'a bas ya da dışarı tıkla."
-"Bu PC'de zaten bulunan öğeler için herkese açık Atölye etiketlerini, oluşturanı ve güncelleme ya da kaldırılma durumunu gösterir. Hiçbir şey indirilmez."
-"Wallpaper Engine kitaplığındaki duvar kâğıtlarını (Steam Atölyesi ve WE projeleriniz) oldukları yerde kitaplıkta gösterir."
-"Karıştır"
-"Gümüş"
-"Motor başladığından beri."
-"Boyut"
-"Boyutlar videoya göre değişir. İstediğin zaman kapat; orijinaller yeniden oynar."
-"Gökyüzü yansıma rengi"
-"Küçük"
-"Daha akıcı oynatma için videoların küçük kopyaları."
-"Daha küçük"
-"Üçünün en küçüğü. AV1 çözen bir GPU gerekir (RTX 30 serisi, Arc, RX 7000 ve yenileri); yazılım çözme kare düşürür."
-"En küçük"
-"Akıllı günlük karşılama, saat ve durum satırı"
-"Pürüzsüz"
-"Yakalama konumu"
-"Çevik"
-"Kaynak"
-"Uzay"
-"Tümüne yay"
-"Hız"
-"Bölünmüş ekran dikey saat ve tarih"
-"Windows ile başlat"
-"Başlat Menüsü"
-"Başlangıç"
-"Başlat Menüsü biçimi"
-"Oturum açılışında RustyWallpaper'ı başlat"
-"Başlat menüsü"
-"Başlangıç yoğunluğu"
-"Başlat menüsü ayarları kullanılamıyor"
-"Biçimlendirmeyi başlat"
-"Duvar kağıdını Windows ile başlat."
-"Başlangıç"
-"Çelik"
-"Durduruldu"
-"Bileşenlerin masaüstünde sürüklenmesini engeller."
-"Depolama sürücüsü kapasitesi ve boş alan çubukları"
-"Mağaza"
-"Güç"
-"Gerdir"
-"Stüdyo zaten açık"
-"Özellik öner"
-"Özet Şehir (veya otomatik)"
-"Pazar"
-"Yüzey"
-"Takas zinciri tahmini"
-"Duvar kağıdını gündüz ve gece saatlerinde değiştirir ya da Windows temasını izler. Her yuva için kitaplıktan bir video seç ya da paylaşılan duvar kağıdında bırak."
-"İsviçre Demiryolu Analog Kadranı"
-"Saatleri değiştir (adımlamak için dokun)"
-"Sistem çalışma süresi ve tıkla-başlat odaklanma zamanlayıcısı"
-"Sistem"
-"Sistem, Windows'un Animasyon efektlerini izler."
-"TON OPAKLIĞI"
-"Etiketler"
-"Hedef"
-"Görev çubuğu biçimi"
-"Görev çubuğu"
-"Görev çubuğu HUD istatistikleri"
-"Görev çubuğu ayarları kullanılamıyor"
-"Görev çubuğu istatistikleri"
-"Teknik ayrıntılar"
-"Metin mürekkebi"
-"Metin boyutu"
-"Bu dosya bir RustyWallpaper ayar dosyası değil"
-"Bu bileşenin oturduğu ekran."
-"Motorun Başlat Menüsü görünümü."
-"Masaüstü görev çubuğu üzerinde motorun görev çubuğu görünümü."
-"Tüm duvar kağıtlarının kullandığı düzen. Birine kendi düzenini vermek için bir duvar kağıdı seç."
-"Her ekranda aynı duvar kağıdı tek çözücüyü paylaşır. Ekran başına farklı duvar kağıtları Ekranlar'da atanır."
-"Kısa sürüm. Tüm sayılar aşağıda."
-"Bir oyun ya da video oynatıcı tam ekranken duvar kağıdı duraklar."
-"Tema"
-"Termal ve Güç Watt Hapı"
-"Bu monitörler studio'dan geliyor çünkü motor şu anda video sunmuyor. Atamalar bir duvar kağıdı oynarken uygulanır."
-"Bu yapı {version} sürümü. Henüz güncelleme kanalı ayarlanmadı, bu yüzden denetlenecek bir şey yok."
-"Bu yapı {version} sürümü. Hiçbir şey kendiliğinden indirilmez ya da kurulmaz."
-"Bu shader gösterilemiyor: {problem}"
-"Eşik"
-"Hisse Senedi Sembolleri (2, virgül)"
-"Düzey"
-"Döşeme Başlığı"
-"Zaman Formatı (24h / 12h)"
-"Renk tonu"
-"Üst Merkez"
-"Sol Üst"
-"Üst sağ"
-"Sağ Üst"
-"Geçiş"
-"Yarı Saydam Spot Işığı Hapı"
-"Saydam"
-"Eğilim"
-"Başka bir arama dene ya da süzgeci temizle."
-"Hafif kopyalar açılsın mı?"
-"Aç"
-"Tüm bileşenleri açar ya da kapatır."
-"İkiz analog saat + canlı CPU/GPU/RAM kadranı"
-"İki piyasa simgesi, virgülle ayrılmış, örneğin BTC,NVDA. Enter'da ya da dışarı tıklayınca kaydedilir."
-"Bir komut yaz…"
-"Tür"
-"X ve Y yaz, sonra Enter'a bas. Masaüstünde sürüklemek için kilidini aç (listedeki kilit)."
-"Yaz, sonra kaydetmek için Enter'a bas ya da dışarı tıkla. Varsayılan: {param_default}"
-"Yaz, sonra kaydetmek için Enter'a bas ya da dışarı tıkla."
-"Tipografik Kelime Saati"
-"Arayüz yazı tipi"
-"BİRİMLER"
-"USER nesneleri"
-"Atanmadı"
-"Sınırsız · artırılmış renk ve keskinlik"
-"Sınırsız"
-"Geri al"
-"Geri alındı"
-"Bilinmeyen oluşturan"
-"Duvar kağıdının sesini aç"
-"Güncelleme"
-"Güncelleme var"
-"Güncellendi: {date}"
-"Güncellemeler"
-"Çalışma süresi"
-"Kitaplık klasörünü kullan"
-"Hafif kopyayı kullan"
-"Bunun yerine orijinali kullan"
-"{preset} kullan · {blurb}"
-"Kanalda en son sürüm {current}."
-"{latest} sürümü çıktı (bu yapı {current}). {notes}"
-"{latest} sürümü çıktı. Bu yapı {current}."
-"Dikey Japon kanjisi ve şehir afişi"
-"Video · {size}"
-"Video"
-"Kitaplık klasöründen ya da pencereye bırakılan videolar, resimler ve GIF'ler."
-"VisBubble Radyal Spektrum"
-"VisionOS Akıllı Özet Başlığı"
-"ÇARK YARIÇAPI"
-"Bekleyen kareler (RAM)"
-"Duvar kağıdı · {name}"
-"Duvar kağıdı"
-"Bu duvar kâğıdı Wallpaper Engine'de; silmek için oradan kaldırın."
-"Wallpaper Engine kitaplığı"
-"Bu web duvar kağıdı için Wallpaper Engine kullanıcı özellikleri. Değişiklikler çalan duvar kağıdına gönderilir."
-"Duvar kağıdı sesi"
-"Duvar kağıdı uygulandı"
-"Duvar kağıdı sesi açık"
-"Duvar kağıdı sessize alındı"
-"Duvar kağıdı duraklatıldı"
-"Duvar kağıdı geri yüklendi"
-"Duvar kağıdı oynatılmaya devam ediyor"
-"Duvar kağıdı seçici (Win+T her zaman çalışır)"
-"Duvar kağıtları"
-"Hava Durumu Şehri (veya otomatik)"
-"Web özelliği kaydedildi"
-"Web"
-"Web özellikleri başarısız"
-"Motorun pilde ya da güç tasarrufunda ne yaptığı."
-"Motorun şu an ne yaptığı ve arkasındaki denetimler."
-"Ne zaman durmalı"
-"Duvar kağıtlarının geldiği yer."
-"Bileşen eklendi. Yerleştirmek için masaüstünde sürükle."
-"Bileşen silindi"
-"Bileşen çoğaltıldı"
-"Bileşen düzenleyici"
-"Bileşen adı"
-"Bileşen seçeneği kaydedildi"
-"Bileşen seçeneği"
-"Bileşen yenileme"
-"Bileşen varsayılanlara sıfırlandı"
-"Bileşen ayarları kullanılamıyor"
-"Bileşenler"
-"Bileşenler boştayken ya da gizliyken zaten yavaşlar. Bileşen başına zamanlama Bileşenler sayfasında."
-"Genişlik · Ekran, en geniş ekrana uyar; Kaynak orijinal boyutu korur"
-"Rüzgar"
-"Rüzgar yönü"
-"Rüzgar gücü"
-"Windows 11 XAML dokunuşu"
-"Atölye bilgileri"
-"Atölye bilgileri kaydedildi"
-"İş İstasyonu Etiketi"
-"Dünya Şehirleri (virgülle ayrılmış)"
-"X px"
-"Y px"
-"Aşağıdaki ayarlarla kendi karışımın."
-"Bileşenlerin"
-"yağ gibi akıcı"
-"Ortala"
-"takılıyor, sınırı ya da bekleyen kareleri artır"
-"bu ekran örtüldü"
-"ekran kapalı"
-"örn. Ctrl+Alt+M"
-"örn. Ctrl+Alt+W"
-"ffmpeg başarısız (çıkış {status})"
-"ffmpeg başarısız (çıkış {status}): {tail}"
-"ffmpeg hazır"
-"ffmpeg bulunamadı ({e}). Kur ya da PATH'e ekle."
-"Doldur"
-"Sığdır"
-"bu ekranı örten odaklı uygulama"
-"bu ekranda tam ekran"
-"sağlıklı"
-"ağır"
-"ağır, Pil Tasarrufu'nu dene"
-"gizli"
-"konak kullanılamıyor"
-"kitaplık dosyası"
-"kitaplık dosyaları"
-"hafif"
-"kilitli"
-"düşük bellek"
-"macOS Kontrol Merkezi Parçası"
-"AV1 donanım çözme gerekir"
-"HEVC donanım çözme gerekir"
-"ekran yok"
-"yok"
-"çalışmıyor"
-"Kapalı"
-"Açık"
-"orijinal boyut"
-"uygulama kuralı duraklattı"
-"duraklatıldı"
-"her PC'de oynar"
-"Denetleniyor…"
-"uzak oturum"
-"ekran koruyucu"
-"ekran genişliği"
-"oturum kilitli"
-"gösteriliyor"
-"akıcı"
-"duruyor"
-"Gerdir"
-"studio.log uyarı ve hataları tutar ve 1 MB'ta döner, crash.log geri izlemeyle çökmeleri tutar, glass.log HyperGlass bağlanma ve yoklama satırlarını tutar. Bu PC'de RustyWallpaper klasöründe kalırlar."
-"sistem uykuya giriyor"
-"Sistem"
-"seçili duvar kağıdı"
-"bu video"
-"bir yol yaz, Enter'a bas"
-"kilit açık · masaüstünde sürükle"
-"evet ({c})"
-"{label} · {uid} · yerel {w}x{h} px"
-"{label}: {reason}"
-"{name} ({n} öğe)"
-"{name} için hafif kopya var. Onun yerine oynatmak için aç; özgün dosya asla değişmez."
-"{name} kendi yerleşimine sahip. Genel'deki düzenlemeler onu etkilemez."
-"{name} için henüz hafif kopya yok. Kopya daha küçüktür ve onun yerine oynar; özgün dosya asla değişmez."
-"{name} hafif kopyasını oynatıyor ({codec}, {width})."
-"{name} · bir ekrana sürükle ya da seçmek için tıkla"
-"{name} · {id}"
-"{name} · {subtitle}"
-"{name} · {target}"
-"{n} dakika"
-"{n} / {total} · ↑↓←→/jk · Enter ⏎ · Esc"
-"{n} ekran"
-"{n} {w}×{h} · {name}"
-"Bu PC işlemcisinin %{pc_cpu}'i · {priv_mb} MB RAM"
-"Tam boyutun %{pct}'i"
-"Yerel boyutun %{pct}'i."
-"Özgün {mb} MB dosyanın %{pct}'i"
-"%{pct} opak."
-"{query} · {n} gösteriliyor"
-"{state} · {lock} · @{x},{y}{label}"
-"{state} · %{scale} · @{x},{y}"
-"{summary} · Seçici: {selector}. Enter uygular. Bilinmeyen bileşim eskiyi korur."
-"{verdict} · {fps} fps · {mem} MB ({mem_word}) · son bir dakika"
-"{w}×{h} · {fps} fps · {time_txt} · {decode}"
-"{} artık kitaplıkta yok"
-"Kodlama ~{m} dk"
-"Kodlama ~{s} sn"
-"↑↓ gez · enter çalıştır · esc kapat"
+    " (birincil)",
+    " · Birincil",
+    " · etkin",
+    " · kilitli",
+    " · etkin değil",
+    " · {name}",
+    "+ Ekle",
+    "{name} için yeni",
+    "1 · Düşük",
+    "10 bit renk: daha yumuşak geçişler, daha az bantlanma. Donanımda 10 bit çözme gerekir.",
+    "15 FPS · %75 işleme · en az RAM",
+    "30 FPS · tam işleme · 2 bekleyen kare",
+    "30 FPS · yerel görüntü · 4 bekleyen kare",
+    "4 · Pürüzsüz",
+    "Bir pencere duvar kağıdını zaten örtüyor, bu yüzden çözmeyi durdur.",
+    "MASAÜSTÜNDE ETKİN · {n}",
+    "ANİMASYON",
+    "Hakkında",
+    "Vurgu rengi, arayüz yazı tipi ve metin boyutu.",
+    "Vurgu",
+    "Vurgu rengi",
+    "Akrilik",
+    "Bağdaştırıcı alanları",
+    "Uyarlanabilir FPS sınırı",
+    "Uyarlanabilir yöneti",
+    "Duvar kağıdı ekle",
+    "Ekle",
+    "Önce Yüklü sayfasından bir duvar kağıdı ekle; burada görünür ve ekrana sürüklenir.",
+    "Steam dışından aldığınız Wallpaper Engine duvar kâğıtlarının bulunduğu klasörü ekleyin. Her duvar kâğıdı için bir klasör, içinde project.json olmalı. WE kitaplığınız gibi taranır ve hiçbir dosya kopyalanmaz.",
+    "Öğe ekle",
+    "Klasör ekle…",
+    "Seçileni ekle",
+    "Başlangıç paketini ekle",
+    "Favorilere ekle",
+    "Favorilere eklendi",
+    "Ayarla",
+    "Gelişmiş ayarlar",
+    "Tüm bileşenler temizlendi",
+    "Tümü",
+    "Tüm monitörler",
+    "Zaten kitaplığında",
+    "Ortam rengi",
+    "Miktar",
+    "Genlik",
+    "Animasyon ayarı: çizgi filmlerde ve düz renkli sahnelerde daha temiz çizgiler ve geçişler.",
+    "Duvar kağıtları arasındaki animasyonlar ve geçişler.",
+    "Animasyonlar",
+    "Animasyonlar: Kapalı",
+    "Animasyonlar: Açık",
+    "Animasyonlar: Sistem",
+    "Animasyonlar: {name}",
+    "Anime Dikey Kanji Banner",
+    "Görünüm",
+    "Hemen uygulanır.",
+    "Duvar kağıdını uygula",
+    "Uygula",
+    "Seçili duvar kağıdını uygula",
+    "Uygulanıyor...",
+    "Uygulamalar (Ad=Yol|...)",
+    "Öndeyken duvar kağıdını duraklatan uygulamalar. Bir işlem adı yaz, sonra Enter ya da Ekle.",
+    "Ön plandayken duvar kağıdını duraklatan uygulamalar.",
+    "Duvar kağıdını duraklatan uygulamalar ve motorun kendini duraklattığı durumlar.",
+    "Bağımsız değişkenler (isteğe bağlı)",
+    "Kopya yapmadan önce sor",
+    "Motor sorgulanıyor…",
+    "Bir bakışta",
+    "İlgi gerekiyor",
+    "Sese duyarlı",
+    "Ses · Kaldır, kopyadan ses parçasını çıkarır",
+    "Aurora",
+    "Otomatik, yüzeyde okunan mürekkebi seçer.",
+    "Otomatik",
+    "Otomatik (bu PC)",
+    "Otomatik yazı rengi",
+    "Otomatik bu PC'nin havasını izler. Ya da bir şehir seç.",
+    "Otomatik, boyut ve kare hızını yalnızca GPU yüklenince düşürür. Kalite tam boyutu korur. Tasarruf pili önceler.",
+    "Otomatik duvar kağıdına uyar. Cam, Yok, Saydam ve Obsidyen arka planı belirler.",
+    "Otomasyon",
+    "Bileşenlerden kaçın",
+    "DAVRANIŞ",
+    "Arka plan rengi",
+    "Yedek",
+    "Rozet Notu",
+    "Dengeli",
+    "Banner Şehir Etiketi",
+    "Çubuk Etiketi",
+    "Çubuk Modu",
+    "Pil Tasarrufu",
+    "Pil şarj halkası ve Bluetooth seviyeleri",
+    "Davranış",
+    "Parlama",
+    "Bulanık",
+    "Alt Orta",
+    "Sol Alt",
+    "Alt sağ",
+    "Sağ Alt",
+    "Marka işareti, seçim ve Uygula hemen uyar.",
+    "Parlaklık",
+    "KATALOG · EKLEMEK İÇİN TIKLA",
+    "KÖŞE YARIÇAPI",
+    "CPU yükü",
+    "CPU birimi",
+    "CPU, RAM ve GPU dairesel çerçeve göstergeleri",
+    "Kamera paralaksı",
+    "Kamera sarsıntısı",
+    "Kamera yakınlaştırma",
+    "Vazgeç",
+    "Ortala",
+    "Şampanya",
+    "Daha yeni bir sürümü denetle.",
+    "Şimdi denetle",
+    "Denetleniyor…",
+    "Bir çalma listesi seç",
+    "Sinematik",
+    "Daire",
+    "Şehir {n}",
+    "Tümünü temizle",
+    "Temizle",
+    "ClearGlass Hap Saati + Tarih",
+    "Tık",
+    "Tümünü temizlemek için tekrar tıkla",
+    "Silmek için tekrar tıkla: {name}",
+    "Masaüstünde saat, hava durumu ve istatistik bileşenleri.",
+    "Klon",
+    "Küme Başlığı",
+    "Kodek · {codec_desc}",
+    "Örnekler toplanıyor. Eğilim birkaç saniye içinde görünür.",
+    "Renk",
+    "Topluluk sunucusu",
+    "Sık",
+    "Bağlı: Wallpaper Engine kitaplığınızdan ve klasörlerinizden {count} duvar kâğıdı kitaplıkta görünür ve olduğu yerde kalır.",
+    "Bağlandı: Wallpaper Engine kitaplığından {count} duvar kâğıdı kitaplıkta görünüyor ve Steam'in tuttuğu yerde kalıyor.",
+    "Karşıtlık",
+    "Yol kopyalandı",
+    "Dosyaları kitaplığa kopyalar ve poster yapar.",
+    "Kimliği kopyala",
+    "Yolu kopyala",
+    "Güncellemeler denetlenemedi: {error}",
+    "ffmpeg yüklenemedi: {e}",
+    "{name} yüklenemedi: {error}",
+    "Mağaza yüklenemedi: {error}",
+    "{path} okunamadı: {error}",
+    "{path} yazılamadı: {error}",
+    "Yeni hafif kopya kurulamadı ({}). Duvar kağıdı hâlâ onu oynatıyor mu?",
+    "Steam'e ulaşılamadı. Çevrimiçi olduğunda tekrar dene.",
+    "Kısayol okunamadı. Yine {key} kullanılıyor.",
+    "Kaydedilemedi: {names}. Başka bir uygulama kullanıyor.",
+    "Sayaçlar, tanıtıcılar ve yöneti iç yapısı.",
+    "Aşağıda bir çalma listesi oluştur, sonra duvar kağıtlarını ekle",
+    "Önce bir çalma listesi oluştur ya da seç",
+    "Oluşturan",
+    "Geçerli renk #{hex}. Bir ön ayar seç ya da altı haneli renk kodu yaz.",
+    "Özel yüzen cam uygulama başlatıcı yuvası",
+    "Özel",
+    "Özelleştirilebilir",
+    "BEKLEME SÜRESİ",
+    "Koyu Metin",
+    "Koyu",
+    "Gündüz {hour}",
+    "Gündüz",
+    "Gündüz duvar kağıdı",
+    "Gündüz / gece otomatik geçiş",
+    "Gündüz duvar kağıdı yolu",
+    "Çözme istekleri",
+    "Gösterilmeye hazır tutulan çözülmüş kareler. Fazlası daha pürüzsüz ve daha çok RAM ister; 1 tanesi takılabilir.",
+    "Çözülmüş örnekler",
+    "Çözücüler",
+    "Varsayılan Segoe UI Variable Text. Inal Sans yalnızca seçilince yüklenir.",
+    "Varsayılan",
+    "Sil: {del_name}",
+    "Öğeyi sil",
+    "Sil",
+    "Gürültü azaltma: kodlamadan önce greni yumuşatır. Hareketli görüntüde daha küçük dosyalar, ama ince ayrıntıyı yumuşatabilir.",
+    "Masaüstü bileşenleri",
+    "Masaüstü",
+    "Masaüstü simgeleri ve dosyalar",
+    "Masaüstü araçları",
+    "Cihaz Etiketi",
+    "Tanılama",
+    "Altyazıyı Çevir",
+    "Koyu ve açık alanlar arasındaki fark.",
+    "Kapalı",
+    "Ekran Hz ve Duvar Kağıdı FPS Rozeti",
+    "Ekran {n}",
+    "Ekranlar",
+    "Uzaklık sisi",
+    "Nokta vuruşlu Nothing OS dijital saat",
+    "İndirilen duvar kâğıtları",
+    "Yukarıdan bir duvar kağıdını ekrana sürükle; ya da aşağıdaki karttan ata.",
+    "Masaüstünde sürükle, ya da X ve Y yaz ve Enter'a bas.",
+    "Aşağıdaki bir ekrana sürükle, ya da seçmek için tıkla.",
+    "Sürücü birimi",
+    "Sürücü",
+    "Sürücü Harfleri (örn. C,D)",
+    "Sürücü harfleri, virgülle ayrılmış, örneğin C,D. Boş bırakılırsa tüm sürücüler görünür.",
+    "Bu pencereye video, GIF, resim, web sayfası ya da sahne klasörü bırak. Kitaplığa kopyalanır ve burada görünür.",
+    "İçe aktarmak için dosya ya da klasör bırak",
+    "Eski kareler atıldı",
+    "Dizüstü prizden çekilince ya da güç tasarrufundayken kare hızını düşürür.",
+    "Çift / Dünya Saat Dilimi Kartı",
+    "Bir bakışta ikili dünya şehri zaman dilimleri",
+    "Çoğalt",
+    "Bekleme",
+    "MOTOR DENETİMİ",
+    "Dünya",
+    "Tasarruf",
+    "Tüm duvar kağıtlarının kullandığı ortak düzeni düzenle, ya da buna kendi düzenini ver.",
+    "Düzenleniyor: {label} · kaydetmek için Enter",
+    "Boş. Yüklü sayfasından bir duvar kağıdı seç, sonra Seçileni ekle'ye bas.",
+    "Kodlama çabası · Hızlı daha çabuk, Küçük daha küçük dosya için daha çok zaman harcar",
+    "Bitiş yoğunluğu",
+    "Bitiş",
+    "Motor çalışma süresi",
+    "Motor",
+    "Motor belleği",
+    "Motor hatası",
+    "Motor belleği (özel)",
+    "Motor çalışmıyor. Başlayınca ekranlar burada görünür.",
+    "Motor durumu",
+    "Şu anki motor durumu, çözücüler ve sunumlar.",
+    "Motor açık, görüntü sunmuyor",
+    "Ad=Yol ya da Ad=URL girişleri, | ile ayrılır. Enter'da ya da dışarı tıklayınca kaydedilir.",
+    "Tahmini kopya: {size_txt}",
+    "Kopya boyutu tahmin ediliyor…",
+    "Her 15 dakikada",
+    "Her 30 sn",
+    "Her 5 dakikada",
+    "Her dakika",
+    "Her tercihi fabrika ayarına döndürür.",
+    "Her {n} dk",
+    "Ayar dosyasını dışa ya da içe aktar",
+    "Ayarı dışa aktar",
+    "Dışa aktarma ayarları, bileşen yerleşimlerini, çalma listelerini ve favorileri {path} konumuna yazar. İçe aktarma aynı dosyayı geri okur. Kitaplık medyası yerinde kalır.",
+    "YÜZEN KENAR",
+    "Duvar kağıtları arasında soluklaşma ya da daire açılması. Açılma süresi aşağıda.",
+    "Solma",
+    "Uzak Z",
+    "Daha hızlı",
+    "Favori",
+    "Favoriler",
+    "Yumuşatma",
+    "Atölye bilgilerini getir",
+    "Atölye bilgileri getiriliyor…",
+    "Görüş alanı",
+    "Dosyalar",
+    "Doldur",
+    "Sonuçları süz",
+    "İlk Gün (pazartesi / pazar)",
+    "Sığdır",
+    "Sığdırma: Ortala",
+    "Sığdırma: Doldur",
+    "Sığdırma: Sığdır",
+    "Sığdırma: Gerdir",
+    "Sığdırma: {fit_title}",
+    "Sığdırma: {name}",
+    "Bu bölmeye sığdırıldı. Taşımak için burada sürükle, ya da yerleştirmek için masaüstünde sürükle.",
+    "Yüzen çubuk",
+    "Yüzen düğme",
+    "Odaklanma Hedefi (dakika)",
+    "Sis",
+    "Sis rengi",
+    "Klasör kitaplığa eklendi",
+    "Çalanı izle",
+    "Ortak duvar kağıdını izle",
+    "Kare hızı · Kaynak, dosyanın hızını korur",
+    "Kare hızı",
+    "Pilde kare hızı",
+    "Kare hızı, boyut ve bellek",
+    "Çerçevesiz masaüstü fotoğraf ve slayt gösterisi çerçevesi",
+    "Buzlu sıvı cam hap saati",
+    "GDI nesneleri",
+    "GIF",
+    "CAM OPAKLIĞI",
+    "GPU belleği",
+    "GPU birimi",
+    "Genel",
+    "Duvar kağıtları al · {name}",
+    "Dev editoryal serif hafta içi ve saat",
+    "GitHub, Discord ve duvar kağıdı kaynakları.",
+    "Glass Drive Depolama Kasaları",
+    "Cam",
+    "Ekranlara git",
+    "Yüklü'ye git",
+    "Başarıma git",
+    "Çalma listelerine git",
+    "Tercihlere git",
+    "Bileşenlere git",
+    "Yöneti düzeyi",
+    "Yer çekimi yönü",
+    "Yer çekimi gücü",
+    "H.264 · her PC'de oynar, yine de orijinalden küçük.",
+    "HDR bloom",
+    "HDR gücü",
+    "HDR eşiği",
+    "HEVC · H.264 boyutunun yarısı kadar. HEVC çözen bir GPU gerekir.",
+    "HEVC, daha düşük kalite ve 30 fps · en küçük ön ayar, en yavaş kodlanır.",
+    "KISAYOL",
+    "HUD ayarları kullanılamıyor",
+    "HUD",
+    "Tanıtıcılar",
+    "Duvar kağıdı duraklayınca belleği hemen geri verir. Kapalıyken daha hızlı sürer.",
+    "Donanım CPU, GPU ve RAM teknik özellikler sayfası",
+    "Donanım Özellikleri ve Çalışma Süresi Kartı",
+    "Yükseklik sonu",
+    "Yükseklik sisi",
+    "Yükseklik sisi rengi",
+    "Yükseklik başlangıcı",
+    "Uyutuldu",
+    "Tüm uygulamaları gizle",
+    "Tümünü gizle",
+    "Çerçeveyi gizle",
+    "Altbilgiyi gizle",
+    "Tam ekranda gizle",
+    "Çakışınca gizle",
+    "Önerilenleri gizle",
+    "Aramayı gizle",
+    "Teknik ayrıntıları gizle",
+    "Yüksek daha keskin, düşük daha yumuşak görünür.",
+    "Kısayollar",
+    "Kısayollar: {hotkeys} · Gündüz: {day} · Gece: {night}",
+    "Üzerine gelme",
+    "Görüntünün parlaklığı.",
+    "Duvar kağıdının oynama hızı. 1× normal hızdır.",
+    "Duvar kağıdının her ekranı nasıl doldurduğu.",
+    "Renklerin canlılığı.",
+    "Ton",
+    "Kartın ping attığı IPv4 adresi, örneğin 1.1.1.1. Enter'da ya da dışarı tıklayınca kaydedilir.",
+    "ÖĞELER",
+    "Boş Merkez Etiketi",
+    "Boş Medya Metni",
+    "Işıklı 11x10 İngilizce kelime saati",
+    "Slayt gösterisi için resim dosyası ya da klasör yolu. Yaz, sonra kaydetmek için Enter'a bas ya da dışarı tıkla.",
+    "Resim",
+    "Görüntü Dosyası veya Klasörü",
+    "Ayarı içe aktar",
+    "İçe aktarıldı: {copied} duvar kağıdı",
+    "Yalnızca RustyWallpaper için yükleyin. Yaklaşık 120 MB.",
+    "Yükle",
+    "ffmpeg'i yükle",
+    "Yüklü",
+    "ffmpeg yükleniyor…",
+    "Yükleniyor…",
+    "Anında",
+    "Oklarla etkileşimli aylık takvim",
+    "Arka planda normalin altında öncelikle {threads} iş parçacığında kodlar ve bir dakika sürebilir. Çalışırken çalışmaya devam edebilirsin.",
+    "Öğe {n}",
+    "Yineleme",
+    "JaxCore Valli Bölünmüş Saat",
+    "Monitörünün bir köşesine ya da kenarına atla.",
+    "Çalışmaya devam et",
+    "Tut",
+    "Pozisyonu Koru",
+    "Oynamaya devam et",
+    "Her yerden oynatmayı yöneten tuşlar.",
+    "BAŞLATMA KİPİ",
+    "DÜZEN VE BÖLÜMLER",
+    "Etiket",
+    "Geç kareler",
+    "Düzen kipi",
+    "Düzen: Genel",
+    "Yerleşim: {name}",
+    "Sol",
+    "Kitaplık",
+    "Toplam sayaçlar",
+    "Açık Metin",
+    "Açık",
+    "Hafiflet",
+    "Hafif kopyalar açık. Hafif kopya oynatılıyor.",
+    "Hafif kopyalar",
+    "Hafif kopyalar yalnızca video dosyaları içindir",
+    "Hafif kopyalar için ffmpeg gerekir",
+    "Hafif kopyalar kapalı. Orijinal oynatılıyor.",
+    "Hafif kopya başarısız",
+    "Hafif kopya başarısız: {e}",
+    "Hafif kopya hazır",
+    "Hafif kopya kaydedildi (özgün boyutun %{pct}'i)",
+    "Kare hızını sınırlar. Sınırsız, videoyu izler.",
+    "Bağlantılar",
+    "Liquid-Glass Uygulama Bağlantı İstasyonu Kartı",
+    "Sıvı Cam Pil ve BT Halkası",
+    "Canlı 32 bantlı masaüstü ses spektrumu",
+    "Canlı İstatistikler (görev çubuğu HUD)",
+    "Canlı İstatistikler",
+    "Canlı pil gücü ve güç durumu hapı",
+    "Canlı maliyet",
+    "Canlı kripto ve hisse senedi fiyat göstergesi",
+    "Canlı nokta vuruşlu sıcaklık ve tahmin",
+    "Canlı indirme/yükleme hızı ve gecikme pingi",
+    "Canlı hareketli CPU/RAM/GPU geçmiş grafiği",
+    "Görev çubuğunda canlı istatistikler.",
+    "Canlı istatistikler",
+    "Canlı duvar kağıtları: video, resim, GIF, web sayfası ve Wallpaper Engine sahneleri. Solma ve daire açılma geçişleri, monitörler arasında paylaşılan tek çözücü.",
+    "Tüm bileşenleri kilitle",
+    "Günlük dosyaları",
+    "Günlük dosyaları, hata bildirimi ve fabrika ayarları.",
+    "Döngü",
+    "Döngüler",
+    "EKRANI DOLDURAN PENCERELER",
+    "ÖLÇÜMLER",
+    "Hafif kopya yap ve kullan",
+    "Hafif kopya yapılsın mı?",
+    "Kopya yap",
+    "Hafif kopya yap…",
+    "Hafif kopya yapılıyor",
+    "Hafif kopya yapılıyor. Bu bir dakika sürebilir…",
+    "El ile",
+    "En Yüksek Kalite",
+    "Medya tümleşimi",
+    "Bellek ve tanıtıcılar",
+    "Bellek",
+    "Metrik (cpu / gpu / ram / net)",
+    "Mini Yüzen Medya Hapı",
+    "Minimal Çevirmeli Saat Kartı",
+    "Minimal Sparkline Geçmiş Grafiği",
+    "Minimum yüzen ses dalgası kabarcığı",
+    "Minimalist İsviçre demiryolu analog saati",
+    "Kip",
+    "Mond Dev Serif Gündüz Saati",
+    "Pazartesi",
+    "Monitör {n} {w}x{h}{primary}",
+    "Monitör",
+    "Monitör çözünürlüğü, yenileme hızı ve FPS",
+    "Monitörler ve bileşenler",
+    "Monstercat / Horizon Ekolayzer",
+    "Daha çok eylem",
+    "Hareket",
+    "Dağlar",
+    "Fare etkisi",
+    "Sesleri kıs / aç",
+    "Sessize alma düğmesi",
+    "Duvar kağıdını sessize al",
+    "Duvar kağıdının kendi sesini kısar, başka seslerin altında alçaltır ya da tam ekranda sessize alır. Ses düzeyi sürgüyü izler.",
+    "Ad",
+    "Yakın Z",
+    "Net",
+    "Ağ birimi",
+    "Ağ",
+    "Ağ Hız Göstergesi ve Ping",
+    "Yeni",
+    "Sonraki duvar kağıdı",
+    "Sonraki",
+    "Kitaplıkta sonraki",
+    "Gece {hour}",
+    "Gece duvar kağıdı",
+    "Gece",
+    "Gece duvar kağıdı yolu",
+    "Kitaplığında Steam Atölyesi öğesi yok",
+    "Bu bilgisayarda Wallpaper Engine kitaplığı bulunamadı. Steam, Atölye duvar kâğıtlarını steamapps\\workshop\\content\\431960 altında tutar.",
+    "Henüz uygulama yok, bu yüzden duvar kağıdı hiçbiri için duraklamaz.",
+    "Uyan şehir yok",
+    "Henüz öğe yok. Aşağıdan bir tane ekle.",
+    "{selected_name} için henüz hafif kopya yok. Aşağıdan yap, ya da bir duvar kağıdına sağ tıkla.",
+    "Uyan komut ya da duvar kağıdı yok",
+    "Henüz monitör yok. Bir duvar kağıdı uygula, sonra Ekranlar'ı yeniden aç.",
+    "Henüz çalma listesi yok. Aşağıdan bir tane oluştur.",
+    "Poster yok",
+    "Duvar kağıdı seçilmedi",
+    "Klasörlerinizde henüz duvar kâğıdı bulunamadı. Her duvar kâğıdı için içinde project.json olan ayrı bir klasör gerekir.",
+    "Henüz bileşen yok. Aşağıdaki katalogdan bir tane ekle.",
+    "Normal",
+    "Ayar dosyası değil: {e}",
+    "Şimdi değil",
+    "Kayıtlı değil.",
+    "Çalan bir şey yok",
+    "Nothing",
+    "Nothing Nokta Vuruşlu Saat",
+    "Nothing Dot-Matrix Hava Durumu",
+    "Nothing Canlı Stok / Kripto Göstergesi",
+    "Nothing Hızlı Geçiş Çubuğu",
+    "Nothing İkiz Analog Kadranlar",
+    "Nothing Çalışma Süresi ve Odak Kadranı",
+    "Burada henüz bir şey yok",
+    "Uyan bir şey yok",
+    "Henüz bir şey yerleştirilmedi. Soldaki katalogdan bir bileşen ekle, ya da Başlangıç paketini ekle'ye bas.",
+    "Bildirimler gönderildi",
+    "Şu anda çalınan parça resmi ve medya kontrolleri",
+    "Sayılar, grafikler ve motorun şu anda ne harcadığı.",
+    "Obsidyen",
+    "Okyanus",
+    "Kapalı, masaüstündeki tüm simge ve dosyaları gizler.",
+    "Kapalı",
+    "Pilde / güç tasarrufunda",
+    "Açık",
+    "Açık: hafif kopyası olmayan bir videoyu seçtiğinde kopya açmadan önce onay istersin. Kapalı: duvar kağıdında karar kıldıktan sonra kendi kendine başlar.",
+    "Monitörlerinde tek çözücü",
+    "Her motor çıkışı için bir satır.",
+    "Tek tıklamayla Wi-Fi, Sessize Alma, Mikrofon ve Uyku çubuğu",
+    "Yalnızca ana ekran canlanır",
+    "Opaklık",
+    "Opak",
+    "Sürüm sayfasını aç",
+    "Aç",
+    "Ekranları aç",
+    "Başarımı aç",
+    "Bileşenleri aç",
+    "Dosya Gezgini'nde aç",
+    "Kitaplık klasörünü aç",
+    "Günlük klasörünü aç",
+    "Çarkı aç",
+    "GitHub hata formu tarayıcında açıldı",
+    "GitHub özellik formu tarayıcında açıldı",
+    "RustyWallpaper sürümün ve Windows ayrıntıların doldurulmuş olarak GitHub sorun formunu açar. Göndermeden önce her alanı görür ve değiştirebilirsin; günlük dosyaları senin yerine eklenmez.",
+    "Seçenek",
+    "Yörünge Halkası Telemetri Kümesi",
+    "Diğer ekranlar hiç video almaz, bu da belleklerini korur. Çözücü iki durumda da paylaşılır; bu yalnızca fazladan kopyaları atlar.",
+    "Dış savurma başlatma",
+    "Çıkışlar",
+    "Masaüstünde çizilen katmanlar.",
+    "ÇALMA LİSTESİ SEÇİMİ",
+    "Çalışırken duraklat",
+    "Duraklat",
+    "Duraklat / devam et",
+    "Duvar kağıdını duraklat",
+    "Tam ekran bir uygulama açıkken duraklat",
+    "Pencerelerle örtülünce duraklat",
+    "Bu monitör odağı kaybedince duraklat",
+    "Duraklatıldı · {reason_text}",
+    "Duraklatıldı",
+    "Duraklatıldı · {name}",
+    "Kullanmadığın monitörlerde duvar kağıdını duraklatır.",
+    "Ekran Başına her monitöre kendi duvar kağıdını verir. Klon aynısını her yere koyar. Yay birini tüm ekranlara yayar.",
+    "Ekran başına",
+    "Monitör başına duvar kağıtları uygulandı",
+    "Başarım",
+    "Fizik",
+    "Önce bir çalma listesi seç",
+    "Önce kitaplıktan bir video seç",
+    "Önce kitaplıktan bir duvar kağıdı seç",
+    "Düzenlemek için soldan bir bileşen seç. Önizlemesi ortada görünür.",
+    "Düzeni seç, sonra aşağıdan her ekranın duvar kağıdını ata.",
+    "En çok 3 şehir seç. YEREL her zaman başta gelir.",
+    "Ana Bilgisayar IPv4'e Ping Atma",
+    "Platin",
+    "Çalma listesini oynat",
+    "Oynatma hızı",
+    "Oynatma",
+    "Akıcı oynuyor",
+    "Oynatılıyor",
+    "Çalma listesi temizlendi",
+    "Çalma listesi silindi",
+    "Çalma listesi boş",
+    "Çalma listesi {n}",
+    "Çalma Listeleri",
+    "Her yerde oynar",
+    "Her PC'de oynar. Güvenli varsayılan.",
+    "Polaroid Cam Fotoğraf Çerçevesi",
+    "Motor yoklanıyor…",
+    "Konum",
+    "Güç Etiketi",
+    "Tercihler varsayılanlara sıfırlandı",
+    "Tercihler",
+    "Önek Etiketi",
+    "Sonraki duvar kağıdını önceden yükle",
+    "Boştayken sonraki duvar kağıdını hazırlar, böylece geçiş anında olur. Kapalı RAM tasarrufu sağlar.",
+    "Sunumlar",
+    "Ön ayar · kopyanın ne kadar küçük olacağı",
+    "Uygulamaları aramak ve matematik hesaplamak için basın",
+    "Önceki duvar kağıdı",
+    "Önceki",
+    "Kitaplıkta önceki",
+    "Birincil",
+    "Özel commit, GPU ve nesne sayıları.",
+    "Üreticiler",
+    "Profiller ve kaynaklar",
+    "Özellikler sıfırlandı",
+    "Özellikler",
+    "Özellik değeri",
+    "QoS geçişleri",
+    "Kalite · CRF {crf_cur} (düşük daha iyi görünür, daha büyük dosya yapar)",
+    "Kalite yönetisi",
+    "Kalite",
+    "Kalite yönetisi düzeyi ve sınırları.",
+    "Kalite ön ayarı",
+    "Kalite ön ayarı: {name}",
+    "Kalite ön ayarları, kare hızı, işleme boyutu, bekleyen kareler ve duraklatma kuralları Başarım'da, canlı sayıların yanında.",
+    "Hızlı ses seviyesi, parlaklık ve güç kaydırıcıları",
+    "RAM birimi",
+    "YENİLEME VE DÜZEN",
+    "Tekerlek",
+    "Dairesel ayarlar kullanılamıyor",
+    "Dairesel çark",
+    "Hafif kopyayı yeniden yap…",
+    "Son kullanılan",
+    "Bu PC için önerilen · {tier}",
+    "Bu PC için önerilen",
+    "Azalt",
+    "Atölye bilgilerini yenile",
+    "Kitaplığı yenile",
+    "Kaydedildi. Tepsi yardımcısı ve motor Windows ile başlar.",
+    "Duvar kağıdını serbest bırak",
+    "{name} kitaplıktan kaldırılsın mı",
+    "Kaldır",
+    "Favorilerden çıkar",
+    "Kaldırıldı",
+    "Favorilerden çıkarıldı",
+    "Atölyeden kaldırıldı",
+    "Kitaplıktan kaldırıldı",
+    "Çalma listesinden kaldırıldı",
+    "İşleme ölçeği",
+    "İşleme boyutu",
+    "Önizleme işleniyor…",
+    "GPU ve RAM tasarrufu için ekrandan küçük işler. %100 tam boyuttur.",
+    "Hata bildir",
+    "Sorun bildir",
+    "Tercih varsayılanlarını sıfırla",
+    "Özellikleri sıfırla",
+    "Ayarı sıfırla",
+    "Varsayılanları sıfırla",
+    "Süzgeçleri sıfırla",
+    "Varsayılanlara sıfırla",
+    "Sıfırla…",
+    "Geri yükle (istatistikler kapalı)",
+    "Geri yükle (duvar kağıdını durdur)",
+    "Windows Başlat'ı geri yükle",
+    "Windows görev çubuğunu geri yükle",
+    "Masaüstünü geri yükle",
+    "Duvar kağıdını oynatmaya devam et",
+    "Tutulan kareler",
+    "Retro bölünmüş kapaklı animasyonlu saat",
+    "Duraklayınca belleği geri ver",
+    "Sağ Arama (cpu / gpu / ram)",
+    "Sağ",
+    "Dönüş",
+    "H.264 boyutunun yaklaşık yarısı. HEVC çözen bir GPU gerekir (GTX 10 serisi ve yenisi, yeni Intel ve AMD).",
+    "Pürüzlülük",
+    "Çalışıyor",
+    "RustyWallpaper {app} · motor {engine}",
+    "Yalnızca RustyWallpaper motoru: {cores} çekirdekten birinin %{core_pct}'i (bu PC işlemcisinin %{pc_cpu}'i) ve {priv_mb} MB özel bellek, bu PC'nin {ram_gb} GB RAM'inin %{ram_pct}'i. Studio ve diğer uygulamalar sayılmaz.",
+    "Yalnızca RustyWallpaper motoru: {cores} çekirdekten birinin %{core_pct}'i (bu PC işlemcisinin %{pc_cpu}'i) ve {priv_mb} MB özel bellek. Studio ve diğer uygulamalar sayılmaz.",
+    "SEÇİLİ ÖĞE · KAYDETMEK İÇİN ENTER",
+    "BİÇİM",
+    "Adaçayı yeşili",
+    "Aynı",
+    "Örnekleniyor. İz ilk dakikada dolar.",
+    "Doygunluk",
+    "Bir kurulum dosyasını kaydet veya yükle.",
+    "Kaydet",
+    "Bu duvar kağıdının düzenine kaydedildi. Bu duvar kağıdı oynayınca canlanır.",
+    "Ölçek",
+    "Stüdyodaki her etiketi ölçekler.",
+    "Saçılma",
+    "Sahne özelliği kaydedildi",
+    "Sahne",
+    "Sahne seçenekleri",
+    "Sahne seçeneği kaydedildi",
+    "Sahne seçenekleri kaydedilemedi",
+    "Sahne özellikleri başarısız",
+    "Zamanlama",
+    "Ekran",
+    "Ekranlar",
+    "Duvar kağıdı ara · {key}",
+    "Ara",
+    "Yer Tutucuda Ara",
+    "Şehir ara…",
+    "Yazı tipi ara…",
+    "Aranıyor…",
+    "Ara…",
+    "Seçici kısayolu {eff} olarak ayarlandı",
+    "Sekoya Temiz Ay Takvimi",
+    "{label} üzerinde ata",
+    "Ayarlandı",
+    "Kare hızını, işleme boyutunu, bekleyen kareleri ve görüntüyü tek tıkla ayarlar.",
+    "Ayarlar uygulandı",
+    "Ayar dışa aktarıldı: {path}",
+    "Ayar içe aktarıldı",
+    "Kurulum içe aktarıldı. Yedekteki {missing} {noun} bu PC'de yok.",
+    "Shader",
+    "Paylaşılan",
+    "Keskinlik",
+    "Tüm renkleri renk çemberi boyunca kaydırır.",
+    "Tümünü göster",
+    "Masaüstünde göster",
+    "Yalnızca göster:",
+    "Teknik ayrıntıları göster",
+    "Bileşen listesinde görünür. Yaz, sonra kaydetmek için Enter'a bas ya da dışarı tıkla.",
+    "Bu PC'de zaten bulunan öğeler için herkese açık Atölye etiketlerini, oluşturanı ve güncelleme ya da kaldırılma durumunu gösterir. Hiçbir şey indirilmez.",
+    "Wallpaper Engine kitaplığındaki duvar kâğıtlarını (Steam Atölyesi ve WE projeleriniz) oldukları yerde kitaplıkta gösterir.",
+    "Karıştır",
+    "Gümüş",
+    "Motor başladığından beri.",
+    "Boyut",
+    "Boyutlar videoya göre değişir. İstediğin zaman kapat; orijinaller yeniden oynar.",
+    "Gökyüzü yansıma rengi",
+    "Küçük",
+    "Daha akıcı oynatma için videoların küçük kopyaları.",
+    "Daha küçük",
+    "Üçünün en küçüğü. AV1 çözen bir GPU gerekir (RTX 30 serisi, Arc, RX 7000 ve yenileri); yazılım çözme kare düşürür.",
+    "En küçük",
+    "Akıllı günlük karşılama, saat ve durum satırı",
+    "Pürüzsüz",
+    "Yakalama konumu",
+    "Çevik",
+    "Kaynak",
+    "Uzay",
+    "Tümüne yay",
+    "Hız",
+    "Bölünmüş ekran dikey saat ve tarih",
+    "Windows ile başlat",
+    "Başlat Menüsü",
+    "Başlangıç",
+    "Başlat Menüsü biçimi",
+    "Oturum açılışında RustyWallpaper'ı başlat",
+    "Başlat menüsü",
+    "Başlangıç yoğunluğu",
+    "Başlat menüsü ayarları kullanılamıyor",
+    "Biçimlendirmeyi başlat",
+    "Duvar kağıdını Windows ile başlat.",
+    "Başlangıç",
+    "Çelik",
+    "Durduruldu",
+    "Bileşenlerin masaüstünde sürüklenmesini engeller.",
+    "Depolama sürücüsü kapasitesi ve boş alan çubukları",
+    "Mağaza",
+    "Güç",
+    "Gerdir",
+    "Stüdyo zaten açık",
+    "Özellik öner",
+    "Özet Şehir (veya otomatik)",
+    "Pazar",
+    "Yüzey",
+    "Takas zinciri tahmini",
+    "Duvar kağıdını gündüz ve gece saatlerinde değiştirir ya da Windows temasını izler. Her yuva için kitaplıktan bir video seç ya da paylaşılan duvar kağıdında bırak.",
+    "İsviçre Demiryolu Analog Kadranı",
+    "Saatleri değiştir (adımlamak için dokun)",
+    "Sistem çalışma süresi ve tıkla-başlat odaklanma zamanlayıcısı",
+    "Sistem",
+    "Sistem, Windows'un Animasyon efektlerini izler.",
+    "TON OPAKLIĞI",
+    "Etiketler",
+    "Hedef",
+    "Görev çubuğu biçimi",
+    "Görev çubuğu",
+    "Görev çubuğu HUD istatistikleri",
+    "Görev çubuğu ayarları kullanılamıyor",
+    "Görev çubuğu istatistikleri",
+    "Teknik ayrıntılar",
+    "Metin mürekkebi",
+    "Metin boyutu",
+    "Bu dosya bir RustyWallpaper ayar dosyası değil",
+    "Bu bileşenin oturduğu ekran.",
+    "Motorun Başlat Menüsü görünümü.",
+    "Masaüstü görev çubuğu üzerinde motorun görev çubuğu görünümü.",
+    "Tüm duvar kağıtlarının kullandığı düzen. Birine kendi düzenini vermek için bir duvar kağıdı seç.",
+    "Her ekranda aynı duvar kağıdı tek çözücüyü paylaşır. Ekran başına farklı duvar kağıtları Ekranlar'da atanır.",
+    "Kısa sürüm. Tüm sayılar aşağıda.",
+    "Bir oyun ya da video oynatıcı tam ekranken duvar kağıdı duraklar.",
+    "Tema",
+    "Termal ve Güç Watt Hapı",
+    "Bu monitörler studio'dan geliyor çünkü motor şu anda video sunmuyor. Atamalar bir duvar kağıdı oynarken uygulanır.",
+    "Bu yapı {version} sürümü. Henüz güncelleme kanalı ayarlanmadı, bu yüzden denetlenecek bir şey yok.",
+    "Bu yapı {version} sürümü. Hiçbir şey kendiliğinden indirilmez ya da kurulmaz.",
+    "Bu shader gösterilemiyor: {problem}",
+    "Eşik",
+    "Hisse Senedi Sembolleri (2, virgül)",
+    "Düzey",
+    "Döşeme Başlığı",
+    "Zaman Formatı (24h / 12h)",
+    "Renk tonu",
+    "Üst Merkez",
+    "Sol Üst",
+    "Üst sağ",
+    "Sağ Üst",
+    "Geçiş",
+    "Yarı Saydam Spot Işığı Hapı",
+    "Saydam",
+    "Eğilim",
+    "Başka bir arama dene ya da süzgeci temizle.",
+    "Hafif kopyalar açılsın mı?",
+    "Aç",
+    "Tüm bileşenleri açar ya da kapatır.",
+    "İkiz analog saat + canlı CPU/GPU/RAM kadranı",
+    "İki piyasa simgesi, virgülle ayrılmış, örneğin BTC,NVDA. Enter'da ya da dışarı tıklayınca kaydedilir.",
+    "Bir komut yaz…",
+    "Tür",
+    "X ve Y yaz, sonra Enter'a bas. Masaüstünde sürüklemek için kilidini aç (listedeki kilit).",
+    "Yaz, sonra kaydetmek için Enter'a bas ya da dışarı tıkla. Varsayılan: {param_default}",
+    "Yaz, sonra kaydetmek için Enter'a bas ya da dışarı tıkla.",
+    "Tipografik Kelime Saati",
+    "Arayüz yazı tipi",
+    "BİRİMLER",
+    "USER nesneleri",
+    "Atanmadı",
+    "Sınırsız · artırılmış renk ve keskinlik",
+    "Sınırsız",
+    "Geri al",
+    "Geri alındı",
+    "Bilinmeyen oluşturan",
+    "Duvar kağıdının sesini aç",
+    "Güncelleme",
+    "Güncelleme var",
+    "Güncellendi: {date}",
+    "Güncellemeler",
+    "Çalışma süresi",
+    "Kitaplık klasörünü kullan",
+    "Hafif kopyayı kullan",
+    "Bunun yerine orijinali kullan",
+    "{preset} kullan · {blurb}",
+    "Kanalda en son sürüm {current}.",
+    "{latest} sürümü çıktı (bu yapı {current}). {notes}",
+    "{latest} sürümü çıktı. Bu yapı {current}.",
+    "Dikey Japon kanjisi ve şehir afişi",
+    "Video · {size}",
+    "Video",
+    "Kitaplık klasöründen ya da pencereye bırakılan videolar, resimler ve GIF'ler.",
+    "VisBubble Radyal Spektrum",
+    "VisionOS Akıllı Özet Başlığı",
+    "ÇARK YARIÇAPI",
+    "Bekleyen kareler (RAM)",
+    "Duvar kağıdı · {name}",
+    "Duvar kağıdı",
+    "Bu duvar kâğıdı Wallpaper Engine'de; silmek için oradan kaldırın.",
+    "Wallpaper Engine kitaplığı",
+    "Bu web duvar kağıdı için Wallpaper Engine kullanıcı özellikleri. Değişiklikler çalan duvar kağıdına gönderilir.",
+    "Duvar kağıdı sesi",
+    "Duvar kağıdı uygulandı",
+    "Duvar kağıdı sesi açık",
+    "Duvar kağıdı sessize alındı",
+    "Duvar kağıdı duraklatıldı",
+    "Duvar kağıdı geri yüklendi",
+    "Duvar kağıdı oynatılmaya devam ediyor",
+    "Duvar kağıdı seçici (Win+T her zaman çalışır)",
+    "Duvar kağıtları",
+    "Hava Durumu Şehri (veya otomatik)",
+    "Web özelliği kaydedildi",
+    "Web",
+    "Web özellikleri başarısız",
+    "Motorun pilde ya da güç tasarrufunda ne yaptığı.",
+    "Motorun şu an ne yaptığı ve arkasındaki denetimler.",
+    "Ne zaman durmalı",
+    "Duvar kağıtlarının geldiği yer.",
+    "Bileşen eklendi. Yerleştirmek için masaüstünde sürükle.",
+    "Bileşen silindi",
+    "Bileşen çoğaltıldı",
+    "Bileşen düzenleyici",
+    "Bileşen adı",
+    "Bileşen seçeneği kaydedildi",
+    "Bileşen seçeneği",
+    "Bileşen yenileme",
+    "Bileşen varsayılanlara sıfırlandı",
+    "Bileşen ayarları kullanılamıyor",
+    "Bileşenler",
+    "Bileşenler boştayken ya da gizliyken zaten yavaşlar. Bileşen başına zamanlama Bileşenler sayfasında.",
+    "Genişlik · Ekran, en geniş ekrana uyar; Kaynak orijinal boyutu korur",
+    "Rüzgar",
+    "Rüzgar yönü",
+    "Rüzgar gücü",
+    "Windows 11 XAML dokunuşu",
+    "Atölye bilgileri",
+    "Atölye bilgileri kaydedildi",
+    "İş İstasyonu Etiketi",
+    "Dünya Şehirleri (virgülle ayrılmış)",
+    "X px",
+    "Y px",
+    "Aşağıdaki ayarlarla kendi karışımın.",
+    "Bileşenlerin",
+    "yağ gibi akıcı",
+    "Ortala",
+    "takılıyor, sınırı ya da bekleyen kareleri artır",
+    "bu ekran örtüldü",
+    "ekran kapalı",
+    "örn. Ctrl+Alt+M",
+    "örn. Ctrl+Alt+W",
+    "ffmpeg başarısız (çıkış {status})",
+    "ffmpeg başarısız (çıkış {status}): {tail}",
+    "ffmpeg hazır",
+    "ffmpeg bulunamadı ({e}). Kur ya da PATH'e ekle.",
+    "Doldur",
+    "Sığdır",
+    "bu ekranı örten odaklı uygulama",
+    "bu ekranda tam ekran",
+    "sağlıklı",
+    "ağır",
+    "ağır, Pil Tasarrufu'nu dene",
+    "gizli",
+    "konak kullanılamıyor",
+    "kitaplık dosyası",
+    "kitaplık dosyaları",
+    "hafif",
+    "kilitli",
+    "düşük bellek",
+    "macOS Kontrol Merkezi Parçası",
+    "AV1 donanım çözme gerekir",
+    "HEVC donanım çözme gerekir",
+    "ekran yok",
+    "yok",
+    "çalışmıyor",
+    "Kapalı",
+    "Açık",
+    "orijinal boyut",
+    "uygulama kuralı duraklattı",
+    "duraklatıldı",
+    "her PC'de oynar",
+    "Denetleniyor…",
+    "uzak oturum",
+    "ekran koruyucu",
+    "ekran genişliği",
+    "oturum kilitli",
+    "gösteriliyor",
+    "akıcı",
+    "duruyor",
+    "Gerdir",
+    "studio.log uyarı ve hataları tutar ve 1 MB'ta döner, crash.log geri izlemeyle çökmeleri tutar, glass.log HyperGlass bağlanma ve yoklama satırlarını tutar. Bu PC'de RustyWallpaper klasöründe kalırlar.",
+    "sistem uykuya giriyor",
+    "Sistem",
+    "seçili duvar kağıdı",
+    "bu video",
+    "bir yol yaz, Enter'a bas",
+    "kilit açık · masaüstünde sürükle",
+    "evet ({c})",
+    "{label} · {uid} · yerel {w}x{h} px",
+    "{label}: {reason}",
+    "{name} ({n} öğe)",
+    "{name} için hafif kopya var. Onun yerine oynatmak için aç; özgün dosya asla değişmez.",
+    "{name} kendi yerleşimine sahip. Genel'deki düzenlemeler onu etkilemez.",
+    "{name} için henüz hafif kopya yok. Kopya daha küçüktür ve onun yerine oynar; özgün dosya asla değişmez.",
+    "{name} hafif kopyasını oynatıyor ({codec}, {width}).",
+    "{name} · bir ekrana sürükle ya da seçmek için tıkla",
+    "{name} · {id}",
+    "{name} · {subtitle}",
+    "{name} · {target}",
+    "{n} dakika",
+    "{n} / {total} · ↑↓←→/jk · Enter ⏎ · Esc",
+    "{n} ekran",
+    "{n} {w}×{h} · {name}",
+    "Bu PC işlemcisinin %{pc_cpu}'i · {priv_mb} MB RAM",
+    "Tam boyutun %{pct}'i",
+    "Yerel boyutun %{pct}'i.",
+    "Özgün {mb} MB dosyanın %{pct}'i",
+    "%{pct} opak.",
+    "{query} · {n} gösteriliyor",
+    "{state} · {lock} · @{x},{y}{label}",
+    "{state} · %{scale} · @{x},{y}",
+    "{summary} · Seçici: {selector}. Enter uygular. Bilinmeyen bileşim eskiyi korur.",
+    "{verdict} · {fps} fps · {mem} MB ({mem_word}) · son bir dakika",
+    "{w}×{h} · {fps} fps · {time_txt} · {decode}",
+    "{} artık kitaplıkta yok",
+    "Kodlama ~{m} dk",
+    "Kodlama ~{s} sn",
+    "↑↓ gez · enter çalıştır · esc kapat",
 ];
