@@ -9,6 +9,7 @@ pub mod pages_displays;
 pub mod pages_preferences;
 pub mod pages_playlists;
 pub mod pages_performance;
+pub mod pages_store;
 pub mod pages_widgets;
 pub mod palette;
 pub mod preferences_nav;
