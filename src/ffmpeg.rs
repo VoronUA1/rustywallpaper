@@ -8,6 +8,9 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 const BUILD_URL: &str = "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip";
+// gyan.dev publishes the digest beside the release zip and redirects this
+// sidecar to the versioned file, so the check follows new releases on its own.
+const SHA256_URL: &str = "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip.sha256";
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 pub fn dir() -> PathBuf {
@@ -98,6 +101,11 @@ pub fn install_to(base: &Path) -> Result<PathBuf, String> {
                 format!("download failed ({})", tail_line(&err))
             });
         }
+        let expected = published_sha256(&curl)?;
+        let actual = sha256_file(&zip)?;
+        if actual != expected {
+            return Err("the downloaded archive did not match its published SHA-256".into());
+        }
         let mut list = command(&tar);
         list.arg("-tf").arg(&zip);
         let listed = list
@@ -172,6 +180,57 @@ fn command(program: &Path) -> Command {
     cmd
 }
 
+/// The digest gyan.dev publishes for the archive: a bare hex string, or a
+/// `<hex>  <file>` line as sha256sum writes it.
+fn parse_digest(text: &str) -> Option<[u8; 32]> {
+    for word in text.split_whitespace() {
+        let word = word.trim_start_matches('*');
+        if word.len() != 64 || !word.bytes().all(|b| b.is_ascii_hexdigit()) {
+            continue;
+        }
+        let mut out = [0u8; 32];
+        for (i, byte) in out.iter_mut().enumerate() {
+            let hi = (word.as_bytes()[i * 2] as char).to_digit(16)?;
+            let lo = (word.as_bytes()[i * 2 + 1] as char).to_digit(16)?;
+            *byte = ((hi << 4) | lo) as u8;
+        }
+        return Some(out);
+    }
+    None
+}
+
+fn sha256_file(path: &Path) -> Result<[u8; 32], String> {
+    use sha2::{Digest, Sha256};
+    use std::io::Read;
+    let mut file = std::fs::File::open(path).map_err(|e| format!("cannot read the download ({e})"))?;
+    let mut hasher = Sha256::new();
+    let mut buf = vec![0u8; 64 * 1024];
+    loop {
+        let n = file
+            .read(&mut buf)
+            .map_err(|e| format!("cannot read the download ({e})"))?;
+        if n == 0 {
+            break;
+        }
+        hasher.update(&buf[..n]);
+    }
+    Ok(hasher.finalize().into())
+}
+
+fn published_sha256(curl: &Path) -> Result<[u8; 32], String> {
+    let mut req = command(curl);
+    req.args(["-L", "--fail", "--silent", "--show-error", "--retry", "2", "--max-time", "30"])
+        .arg(SHA256_URL);
+    let out = req
+        .output()
+        .map_err(|e| format!("cannot start curl ({e})"))?;
+    if !out.status.success() {
+        return Err("the published checksum for the download could not be read".into());
+    }
+    parse_digest(&String::from_utf8_lossy(&out.stdout))
+        .ok_or_else(|| "the published checksum for the download could not be read".into())
+}
+
 /// Last non-empty line of a tool's error text, capped so a toast stays readable.
 fn tail_line(text: &str) -> String {
     let line = text
@@ -230,6 +289,30 @@ mod tests {
         assert!(!have_tools(&dir));
         std::fs::write(dir.join("ffprobe.exe"), b"x").unwrap();
         assert!(have_tools(&dir));
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn digest_is_read_from_either_sidecar_shape() {
+        let hex = "b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd";
+        assert!(parse_digest(hex).is_some());
+        assert!(parse_digest(&format!("{}\n", hex.to_uppercase())).is_some());
+        assert!(parse_digest(&format!("{hex}  ffmpeg-9.1-essentials_build.zip\n")).is_some());
+        assert_eq!(parse_digest(hex), parse_digest(&format!("{hex}  file.zip")));
+        assert!(parse_digest("").is_none());
+        assert!(parse_digest("not a digest").is_none());
+        assert!(parse_digest(&hex[..63]).is_none());
+    }
+
+    #[test]
+    fn file_digest_matches_the_known_sha256_of_abc() {
+        let base = std::env::temp_dir().join(format!("rw-ffmpeg-sha-{}", std::process::id()));
+        std::fs::create_dir_all(&base).unwrap();
+        let path = base.join("abc.txt");
+        std::fs::write(&path, b"abc").unwrap();
+        let got = sha256_file(&path).unwrap();
+        let known = parse_digest("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad").unwrap();
+        assert_eq!(got, known);
         let _ = std::fs::remove_dir_all(&base);
     }
 }

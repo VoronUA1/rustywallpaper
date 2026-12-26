@@ -6615,6 +6615,7 @@ dependencies = [
  "rf-glass",
  "serde",
  "serde_json",
+ "sha2",
  "windows 0.62.2",
 ]
 
