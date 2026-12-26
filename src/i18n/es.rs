@@ -1,899 +1,943 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 895] = [
-    " (principal)",
-    " · Principal",
-    " · activo",
-    " · bloqueado",
-    " · inactivo",
-    " · {name}",
-    "+ Añadir",
-    "+ Nuevo para {name}",
-    "1 · Bajo",
-    "Color de 10 bits: degradados más suaves y menos bandas. Requiere decodificación de 10 bits en el hardware.",
-    "15 FPS · 75% render · menos RAM",
-    "30 FPS · render completo · 2 fotogramas en espera",
-    "30 FPS · imagen nativa · 4 fotogramas en espera",
-    "4 · Fluido",
-    "Una ventana ya oculta el fondo, así que deja de decodificarlo.",
-    "ACTIVO EN EL ESCRITORIO · {n}",
-    "Acerca de",
-    "Acento",
-    "Color de acento",
-    "Color de acento, fuente de la interfaz y tamaño del texto.",
-    "Acrílico",
-    "Dominios de adaptador",
-    "Límite de FPS adaptativo",
-    "Regulador adaptativo",
-    "Añadir",
-    "Añade primero un fondo en Instalado; aparecerá aquí para arrastrarlo a una pantalla.",
-    "Añade cualquier carpeta con fondos de Wallpaper Engine que hayas conseguido fuera de Steam. Una carpeta por fondo, con un project.json dentro. Se escanea como tu biblioteca de WE y no se copia nada.",
-    "Añadir carpeta…",
-    "Añadir seleccionado",
-    "Añadir paquete inicial",
-    "Añadir a Favoritos",
-    "Añadir fondo",
-    "Añadido a Favoritos",
-    "Ajustar",
-    "Ajustes avanzados",
-    "Todos",
-    "Todos los monitores",
-    "Todos los widgets borrados",
-    "Ya está en tu biblioteca",
-    "Color ambiental",
-    "Cantidad",
-    "Amplitud",
-    "Ajuste de animación: líneas y degradados más limpios en dibujos y escenas de color plano.",
-    "Animaciones",
-    "Animaciones y transiciones entre fondos.",
-    "Animaciones: Desactivadas",
-    "Animaciones: Activadas",
-    "Animaciones: Sistema",
-    "Animaciones: {name}",
-    "Banner Kanji vertical de anime",
-    "Apariencia",
-    "Se aplica al instante.",
-    "Aplicar",
-    "Aplicar fondo seleccionado",
-    "Aplicar fondo",
-    "Aplicando...",
-    "Aplicaciones (Nombre=Ruta|...)",
-    "Apps que mantienen el fondo en pausa mientras están al frente. Escribe el nombre del proceso y pulsa Intro o Añadir.",
-    "Aplicaciones que pausan el fondo mientras están en primer plano.",
-    "Aplicaciones que pausan el fondo y cuándo se pausa el motor por su cuenta.",
-    "Argumentos (opcional)",
-    "Preguntar antes de crear una copia",
-    "Preguntando al motor…",
-    "De un vistazo",
-    "Requiere atención",
-    "Reactivo al audio",
-    "Audio · Quitar elimina la pista de sonido de la copia",
-    "Aurora",
-    "Automático",
-    "Automático (este PC)",
-    "Color de texto automático",
-    "Automático sigue el clima de este PC. O elige una ciudad.",
-    "Automático reduce tamaño y tasa de fotogramas solo cuando la GPU está cargada. Calidad mantiene el tamaño completo. Eco favorece la batería.",
-    "Automático coincide con el fondo. Cristal, Nada, Claro y Obsidiana fijan la base.",
-    "Automático elige tinta legible sobre la superficie.",
-    "Automatización",
-    "Evitar widgets",
-    "COMPORTAMIENTO",
-    "Color de fondo",
-    "Copia de seguridad",
-    "Nota de la insignia",
-    "Equilibrado",
-    "Etiqueta de ciudad de banner",
-    "Etiqueta de barra",
-    "Modo barra",
-    "Ahorro de batería",
-    "Anillo de carga de batería y niveles Bluetooth",
-    "Comportamiento",
-    "Resplandor",
-    "Desenfoque",
-    "Centro inferior",
-    "Abajo a la izquierda",
-    "Abajo a la derecha",
-    "La marca, la selección y Aplicar siguen al instante.",
-    "Brillo",
-    "CATÁLOGO · CLIC PARA AÑADIR",
-    "RADIO DE ESQUINA",
-    "Carga de CPU",
-    "Unidad de CPU",
-    "Medidores de bisel circular CPU, RAM y GPU",
-    "Paralaje de cámara",
-    "Vibración de cámara",
-    "Zoom de cámara",
-    "Cancelar",
-    "Centrar",
-    "Champagne",
-    "Buscar una versión más reciente.",
-    "Comprobar ahora",
-    "Comprobando…",
-    "Elegir una lista de reproducción",
-    "Círculo",
-    "Ciudad {n}",
-    "Limpiar",
-    "Limpiar todo",
-    "ClearGlass Pastillero + Fecha",
-    "Pulsa de nuevo para limpiar todo",
-    "Pulsa de nuevo para eliminar {name}",
-    "Relojes, clima y estadísticas en el escritorio.",
-    "Clonar",
-    "Título del grupo",
-    "Códec · {codec_desc}",
-    "Recogiendo muestras. La tendencia aparece en unos segundos.",
-    "Color",
-    "Servidor comunitario",
-    "Compacto",
-    "Conectados: {count} fondos de tu biblioteca de Wallpaper Engine y tus carpetas se muestran en la biblioteca y se quedan donde están.",
-    "Conectada: {count} fondos de tu biblioteca de Wallpaper Engine aparecen en la biblioteca y se quedan donde Steam los guarda.",
-    "Contraste",
-    "Ruta copiada",
-    "Copia los archivos a la biblioteca y crea pósteres.",
-    "Copiar ID",
-    "Copiar ruta",
-    "No se pudieron comprobar las actualizaciones: {error}",
-    "No se pudo instalar ffmpeg: {e}",
-    "No se pudo instalar {name}: {error}",
-    "No se pudo cargar la tienda: {error}",
-    "No se pudo leer {path}: {error}",
-    "No se pudo escribir {path}: {error}",
-    "No se pudo instalar la nueva copia ligera ({}). ¿El fondo aún la está reproduciendo?",
-    "No se pudo leer ese atajo. Se sigue usando {key}.",
-    "No se pudo registrar {names}. Otra app lo está usando.",
-    "Contadores, identificadores e interior del regulador.",
-    "Crea una lista abajo y añade fondos",
-    "Crea o elige primero una lista",
-    "Color actual #{hex}. Elige un preajuste o escribe un código hex.",
-    "Personalizado",
-    "Muelle de inicio de aplicaciones de vidrio flotante personalizado",
-    "Personalizable",
-    "Oscuro",
-    "Texto oscuro",
-    "Día",
-    "Cambio automático día / noche",
-    "Fondo de día",
-    "Ruta del fondo de día",
-    "Día {hour}",
-    "Solicitudes de decodificación",
-    "Fotogramas decodificados listos para mostrar. Más es más fluido y gasta más RAM; 1 puede dar tirones.",
-    "Muestras decodificadas",
-    "Decodificadores",
-    "Predeterminado",
-    "Por defecto es Segoe UI Variable Text. Inal Sans solo se carga al elegirla.",
-    "Eliminar",
-    "Eliminar {del_name}",
-    "Reducción de ruido: suaviza el grano antes de codificar. Archivos más pequeños en acción viva ruidosa, pero puede suavizar detalles finos.",
-    "Escritorio",
-    "Iconos y archivos del escritorio",
-    "Herramientas de escritorio",
-    "Widgets de escritorio",
-    "Etiqueta del dispositivo",
-    "Diagnóstico",
-    "Marcar subtítulo",
-    "Diferencia entre zonas oscuras y claras.",
-    "Desactivado",
-    "Insignia de pantalla Hz y fondo de pantalla FPS",
-    "Pantalla {n}",
-    "Pantallas",
-    "Niebla por distancia",
-    "Reloj digital de matriz de puntos Nothing OS",
-    "Fondos descargados",
-    "Arrastra un fondo desde arriba a una pantalla o fíjalo en la tarjeta de abajo.",
-    "Arrástralo en el escritorio o escribe X e Y y pulsa Intro.",
-    "Arrastra uno abajo a una pantalla o haz clic para elegirlo.",
-    "Unidad",
-    "Letras de unidad (por ejemplo, C,D)",
-    "Letras de unidad, separadas por coma, como C,D. Vacío muestra todas las unidades.",
-    "Unidad de disco",
-    "Suelta un vídeo, GIF, imagen, página web o carpeta de escena en esta ventana. Se copia a la biblioteca y aparece aquí.",
-    "Suelta archivos o carpetas para importar",
-    "Obsoletos descartados",
-    "Baja la tasa de fotogramas cuando el portátil está desenchufado o ahorra energía.",
-    "Tarjeta de zona horaria dual/mundial",
-    "Zonas horarias duales de ciudades del mundo de un vistazo",
-    "Duplicar",
-    "CONTROL DEL MOTOR",
-    "Tierra",
-    "Eco",
-    "Edita el diseño compartido de todos los fondos o dale uno propio a este.",
-    "Editando {label} · pulsa Intro para guardar",
-    "Vacío. Elige un fondo en Instalado y pulsa Añadir seleccionado.",
-    "Esfuerzo de codificación · Más rápido es más rápido, Más pequeño dedica más tiempo a un archivo menor",
-    "Fin",
-    "Densidad final",
-    "Motor",
-    "Error del motor",
-    "Memoria del motor",
-    "Memoria del motor (privada)",
-    "Motor detenido. Las pantallas aparecen aquí cuando arranca.",
-    "Estado del motor",
-    "Estado del motor, decodificadores y presentaciones ahora.",
-    "Motor activo, sin presentar",
-    "Tiempo activo del motor",
-    "Entradas como Nombre=Ruta o Nombre=URL, separadas por |. Se guarda con Intro o al hacer clic fuera.",
-    "Copia estimada: {size_txt}",
-    "Estimando tamaño de la copia…",
-    "Cada 15 min",
-    "Cada 30s",
-    "Cada 5 min",
-    "Cada minuto",
-    "Todas las preferencias a fábrica.",
-    "Cada {n} min",
-    "Exportar o importar una configuración",
-    "Exportar configuración",
-    "Exportar escribe ajustes, diseños de widgets, listas y favoritos en {path}. Importar lee ese mismo archivo. Los archivos multimedia de la biblioteca se quedan donde están.",
-    "Fundido",
-    "Fundido o revelado circular entre fondos. La duración está abajo.",
-    "Z lejano",
-    "Más rápido",
-    "Favorito",
-    "Favoritos",
-    "Campo de visión",
-    "Archivos",
-    "Rellenar",
-    "Filtrar resultados",
-    "Primer día (lun/dom)",
-    "Ajuste",
-    "Ajuste: Centrar",
-    "Ajuste: Rellenar",
-    "Ajuste: Ajustar",
-    "Ajuste: Estirar",
-    "Ajuste: {fit_title}",
-    "Ajuste: {name}",
-    "Ajustado a este panel. Arrastra aquí para moverlo o en el escritorio para colocarlo.",
-    "Barra flotante",
-    "Objetivo de enfoque (minutos)",
-    "Color de la niebla",
-    "Carpeta añadida a la biblioteca",
-    "Seguir reproducción",
-    "Seguir fondo compartido",
-    "Tasa de fotogramas",
-    "Tasa de fotogramas con batería",
-    "Tasa de fotogramas · Fuente mantiene la tasa del archivo",
-    "Tasa de fotogramas, tamaño y memoria",
-    "Marco de presentación de diapositivas y fotografías de escritorio sin marco",
-    "Reloj de pastillas de vidrio líquido esmerilado",
-    "Objetos GDI",
-    "GIF",
-    "Memoria de GPU",
-    "Unidad de GPU",
-    "General",
-    "Obtener fondos · {name}",
-    "Serif editorial gigante entre semana y reloj",
-    "GitHub, Discord y sitios para conseguir fondos.",
-    "Vidrio",
-    "Bóvedas de almacenamiento de unidades de vidrio",
-    "Ir a Pantallas",
-    "Ir a Instalado",
-    "Ir a Rendimiento",
-    "Ir a Listas de reproducción",
-    "Ir a Preferencias",
-    "Ir a Widgets",
-    "Nivel del regulador",
-    "H.264 · se reproduce en cualquier PC y es más pequeño que el original.",
-    "HEVC · aproximadamente la mitad del tamaño de H.264. Requiere una GPU que decodifique HEVC.",
-    "HEVC, menor calidad y 30 fps · preajuste más pequeño, codificación más lenta.",
-    "ATAJO",
-    "HUD",
-    "Ajustes de HUD no disponibles",
-    "Identificadores",
-    "Devuelve memoria en cuanto el fondo se pausa. Desactivado reanuda más rápido.",
-    "Hoja de especificaciones de hardware CPU, GPU y RAM",
-    "Tarjeta de especificaciones de hardware y tiempo de actividad",
-    "Hibernado",
-    "Ocultar todo",
-    "Ocultar todas las apps",
-    "Ocultar borde",
-    "Ocultar pie",
-    "Ocultar recomendados",
-    "Ocultar búsqueda",
-    "Ocultar detalles técnicos",
-    "Más alto se ve más nítido, más bajo más suave.",
-    "Atajos",
-    "Atajos: {hotkeys} · Día: {day} · Noche: {night}",
-    "Lo iluminada que es la imagen.",
-    "Velocidad del fondo. 1× es velocidad normal.",
-    "Cómo llena el fondo cada pantalla.",
-    "Lo vivas que son los colores.",
-    "Tono",
-    "Dirección IPv4 que sondea la tarjeta, por ejemplo 1.1.1.1. Se guarda con Intro o al hacer clic fuera.",
-    "ELEMENTOS",
-    "Etiqueta de centro inactivo",
-    "Texto multimedia inactivo",
-    "Reloj de palabras en inglés iluminado de 11x10",
-    "Imagen",
-    "Archivo o carpeta de imagen",
-    "Ruta de archivo o carpeta de imagen para la presentación. Escribe y pulsa Intro o haz clic fuera para guardar.",
-    "Importar configuración",
-    "{copied} fondo{plural} importado",
-    "Instalar",
-    "Instalar ffmpeg",
-    "Se instala solo para RustyWallpaper. Unos 120 MB.",
-    "Instalado",
-    "Instalando ffmpeg…",
-    "Instalando…",
-    "Calendario mensual interactivo con flechas.",
-    "Se codifica en segundo plano con prioridad inferior a la normal en {threads} hilos y puede tardar un minuto. Puedes seguir trabajando mientras.",
-    "JaxCore Valli Reloj dividido",
-    "Saltar a una esquina o borde de su monitor.",
-    "Mantener",
-    "Mantener posición",
-    "Seguir reproduciendo",
-    "Seguir en ejecución",
-    "Teclas que controlan la reproducción desde cualquier lugar.",
-    "DISEÑO Y SECCIONES",
-    "Etiqueta",
-    "Fotogramas tardíos",
-    "Modo de diseño",
-    "Diseño: General",
-    "Diseño: {name}",
-    "Izquierda",
-    "Biblioteca",
-    "Contadores de por vida",
-    "Claro",
-    "Texto claro",
-    "Aligerar",
-    "Copias ligeras",
-    "Las copias ligeras son solo para archivos de vídeo",
-    "Las copias ligeras necesitan ffmpeg",
-    "Copias ligeras desactivadas. Reproduciendo el original.",
-    "Copias ligeras activadas. Reproduciendo la copia ligera.",
-    "Error en la copia ligera",
-    "Error en la copia ligera: {e}",
-    "Copia ligera lista",
-    "Copia ligera guardada ({pct}% del tamaño original)",
-    "Limita la tasa de fotogramas. Sin límite sigue al vídeo.",
-    "Enlaces",
-    "Tarjeta Dock para aplicaciones de vidrio líquido",
-    "Batería de vidrio líquido y anillo BT",
-    "Espectro de audio de escritorio de 32 bandas en vivo",
-    "Estadísticas en vivo",
-    "Estadísticas en vivo (HUD de barra de tareas)",
-    "Potencia de batería activa y píldora de estado de energía",
-    "Coste en vivo",
-    "Ticker de precios de acciones y criptomonedas en vivo",
-    "Pronóstico y temperatura de matriz de puntos en vivo",
-    "Velocidad de carga/descarga en vivo y ping de latencia",
-    "Gráfico histórico en vivo de CPU/RAM/GPU",
-    "Estadísticas en vivo",
-    "Estadísticas en vivo en la barra de tareas.",
-    "Fondos en vivo: vídeos, imágenes, GIF, páginas web y escenas de Wallpaper Engine. Transiciones de fundido y revelado circular, un decodificador compartido entre monitores.",
-    "Bloquear todos los widgets",
-    "Archivos de registro",
-    "Archivos de registro, informe de errores y restablecimiento de fábrica.",
-    "Bucle",
-    "Bucles",
-    "VENTANAS MAXIMIZADAS",
-    "MÉTRICAS",
-    "Crear y usar copia ligera",
-    "¿Crear una copia ligera?",
-    "Crear copia",
-    "Crear copia ligera…",
-    "Creando una copia ligera",
-    "Creando una copia ligera. Puede tardar un minuto…",
-    "Manual",
-    "Calidad máxima",
-    "Integración multimedia",
-    "Memoria",
-    "Memoria e identificadores",
-    "Métrica (cpu/gpu/ram/net)",
-    "Mini píldora de medios flotantes",
-    "Tarjeta Flip-Clock mínima",
-    "Gráfico histórico mínimo de Sparkline",
-    "Burbuja de onda sonora flotante mínima",
-    "Reloj analógico minimalista del ferrocarril suizo.",
-    "Modo",
-    "Mond Reloj de día con serifa gigante",
-    "Lunes",
-    "Monitor",
-    "Resolución del monitor, frecuencia de actualización y FPS",
-    "Monitor {n} {w}x{h}{primary}",
-    "Monitores y widgets",
-    "Ecualizador Monstercat / Horizon",
-    "Más acciones",
-    "Movimiento",
-    "Montañas",
-    "Influencia del ratón",
-    "Silenciar / activar sonidos",
-    "Alternar silencio",
-    "Silenciar fondo",
-    "Silencia el sonido propio del fondo, lo baja bajo otro audio o lo silencia a pantalla completa. El volumen sigue al deslizador.",
-    "Nombre",
-    "Z cercano",
-    "Red",
-    "Red",
-    "Velocímetro de red y ping",
-    "Unidad de red",
-    "Nuevo",
-    "Siguiente",
-    "Siguiente en la biblioteca",
-    "Siguiente fondo",
-    "Noche",
-    "Fondo de noche",
-    "Ruta del fondo de noche",
-    "Noche {hour}",
-    "No se encontró ninguna biblioteca de Wallpaper Engine en este PC. Steam guarda los fondos del Workshop en steamapps\\workshop\\content\\431960.",
-    "Aún no hay apps, así que el fondo nunca se pausa por una.",
-    "Ninguna ciudad coincide",
-    "Aún no hay copia ligera para {selected_name}. Crea una abajo o haz clic derecho en cualquier fondo.",
-    "Ningún comando o fondo coincide",
-    "Aún no hay monitores. Aplica un fondo y vuelve a abrir Pantallas.",
-    "Aún no hay listas. Crea una abajo.",
-    "Sin póster",
-    "Ningún fondo seleccionado",
-    "Todavía no se encontró ningún fondo en tus carpetas. Cada fondo necesita su propia carpeta con un project.json dentro.",
-    "Aún no hay widgets. Añade uno del catálogo abajo.",
-    "Normal",
-    "No es un archivo de configuración: {e}",
-    "Ahora no",
-    "No registrado.",
-    "Nothing",
-    "Reloj matricial Nothing",
-    "Tiempo de matriz de puntos Nothing",
-    "Nothing Acciones en vivo / Ticker criptográfico",
-    "Barra de conmutación rápida Nothing",
-    "Nothing diales analógicos gemelos",
-    "Nothing Dial de tiempo de actividad y enfoque",
-    "Aún no hay nada",
-    "Nada coincide",
-    "Aún no hay nada colocado. Añade un widget del catálogo de la izquierda o pulsa Añadir paquete inicial.",
-    "Nada en reproducción",
-    "Notificaciones enviadas",
-    "Controles multimedia y artístico de la pista en reproducción",
-    "Números, gráficos y lo que cuesta el motor ahora mismo.",
-    "Obsidiana",
-    "Océano",
-    "Desactivado",
-    "Desactivado oculta todos los iconos y archivos del escritorio.",
-    "Activado",
-    "Con batería / ahorro de energía",
-    "Activado: confirmas antes de que un vídeo sin copia ligera obtenga una al elegirlo. Desactivado: empieza solo tras quedarte en el fondo.",
-    "Un decodificador para todos tus monitores",
-    "Una fila por salida del motor.",
-    "Barra Wi-Fi, silencio, micrófono y suspensión con un clic",
-    "Solo la pantalla principal se anima",
-    "Opacidad",
-    "Opaco",
-    "Abrir",
-    "Abrir Pantallas",
-    "Abrir Rendimiento",
-    "Abrir Widgets",
-    "Abrir en el Explorador de archivos",
-    "Abrir carpeta de la biblioteca",
-    "Abrir carpeta de registros",
-    "Abrir página de la versión",
-    "Se abrió el formulario de error de GitHub en el navegador",
-    "Se abrió el formulario de función de GitHub en el navegador",
-    "Abre el formulario de problema de GitHub con tu versión de RustyWallpaper y datos de Windows. Ves y puedes cambiar cada campo antes de enviar; los registros no se adjuntan solos.",
-    "Opción",
-    "Clúster de telemetría de anillo orbital",
-    "Las demás pantallas no reciben vídeo, lo que ahorra su memoria. El decodificador se comparte igualmente; esto evita las copias extra.",
-    "Salidas",
-    "Capas que se dibujan sobre el escritorio.",
-    "SELECCIÓN DE LISTA",
-    "Pausar",
-    "Pausar / reanudar",
-    "Pausar fondo",
-    "Pausar cuando hay una app a pantalla completa abierta",
-    "Pausar cuando lo cubren ventanas",
-    "Pausar cuando este monitor pierde el foco",
-    "Pausar mientras está en ejecución",
-    "En pausa",
-    "En pausa · {name}",
-    "En pausa · {reason_text}",
-    "Pausa el fondo en los monitores que no estás usando.",
-    "Por pantalla",
-    "Por pantalla da a cada monitor su propio fondo. Clonar pone el mismo en todas. Abarcar reparte uno por todas las pantallas.",
-    "Fondos aplicados por monitor",
-    "Rendimiento",
-    "Elige primero una lista de reproducción",
-    "Elige primero un vídeo de la biblioteca",
-    "Elige primero un fondo en la biblioteca",
-    "Elige un widget a la izquierda para editarlo aquí. La vista previa sale en el centro.",
-    "Elige el diseño y luego fija el fondo de cada pantalla abajo.",
-    "Elige hasta 3 ciudades. LOCAL siempre va primero.",
-    "Hacer ping al host IPv4",
-    "Platino",
-    "Reproducir lista",
-    "Reproducción",
-    "Velocidad de reproducción",
-    "Reproduciendo",
-    "Reproduciendo con fluidez",
-    "Lista vaciada",
-    "Lista eliminada",
-    "La lista está vacía",
-    "Lista {n}",
-    "Listas de reproducción",
-    "Se reproduce en cualquier sitio",
-    "Se reproduce en cualquier PC. La opción segura por defecto.",
-    "Marco de fotos de vidrio Polaroid",
-    "Consultando al motor…",
-    "Posición",
-    "Etiqueta de energía",
-    "Preferencias",
-    "Preferencias restablecidas",
-    "Etiqueta de prefijo",
-    "Precargar el siguiente fondo",
-    "Prepara el siguiente fondo cuando está inactivo para que el cambio sea instantáneo. Desactivado ahorra RAM.",
-    "Presentaciones",
-    "Preajuste · cuán pequeña debe ser la copia",
-    "Presione para buscar aplicaciones y calcular matemáticas",
-    "Anterior",
-    "Anterior en la biblioteca",
-    "Fondo anterior",
-    "Principal",
-    "Contadores privados de confirmaciones, GPU y objetos.",
-    "Productores",
-    "Perfiles y fuentes",
-    "Propiedades",
-    "Propiedades restablecidas",
-    "Valor de propiedad",
-    "Transiciones de QoS",
-    "Calidad",
-    "Regulador de calidad",
-    "Nivel y límites del regulador de calidad.",
-    "Preajuste de calidad",
-    "Preajuste de calidad: {name}",
-    "Los preajustes de calidad, la tasa de fotogramas, el tamaño de renderizado, los fotogramas en espera y las reglas de pausa están en Rendimiento, junto a las cifras en vivo.",
-    "Calidad · CRF {crf_cur} (más bajo se ve mejor y crea un archivo más grande)",
-    "Controles deslizantes rápidos de volumen, brillo y encendido",
-    "Unidad de RAM",
-    "ACTUALIZACIÓN Y DISEÑO",
-    "Rehacer copia ligera…",
-    "Recientes",
-    "Recomendado para este PC",
-    "Recomendado para este PC · {tier}",
-    "Reducir",
-    "Actualizar biblioteca",
-    "Registrado. El stub de la bandeja y el motor arrancan con Windows.",
-    "Liberar fondo",
-    "Quitar",
-    "Quitar de Favoritos",
-    "Quitar {name} de la biblioteca",
-    "Quitado de Favoritos",
-    "Quitado de la biblioteca",
-    "Quitado de la lista",
-    "Escala de renderizado",
-    "Tamaño de renderizado",
-    "Renderizando vista previa…",
-    "Renderiza más pequeño que la pantalla para ahorrar GPU y RAM. 100% es tamaño completo.",
-    "Informar de un error",
-    "Informar de un problema",
-    "Restablecer Preferencias",
-    "Restablecer Propiedades",
-    "Restablecer ajuste",
-    "Restablecer valores predeterminados",
-    "Restablecer filtros",
-    "Restablecer a valores predeterminados",
-    "Restablecer…",
-    "Restaurar (estadísticas desactivadas)",
-    "Restaurar (detener fondo)",
-    "Restaurar Inicio de Windows",
-    "Restaurar barra de tareas de Windows",
-    "Restaurar escritorio",
-    "Reanudar fondo",
-    "Fotogramas retenidos",
-    "Reloj animado retro con solapa dividida.",
-    "Devolver memoria en pausa",
-    "Derecha",
-    "Dial derecho (cpu/gpu/ram)",
-    "Rotación",
-    "Aproximadamente la mitad del tamaño de H.264. Requiere una GPU que decodifique HEVC (GTX serie 10 y posteriores, Intel y AMD recientes).",
-    "Rugosidad",
-    "En ejecución",
-    "RustyWallpaper {app} · motor {engine}",
-    "Solo el motor de RustyWallpaper: {core_pct}% de un núcleo de {cores} núcleos ({pc_cpu}% de la CPU de este PC) y {priv_mb} MB de memoria privada, {ram_pct}% de los {ram_gb} GB de RAM de este PC. El estudio y otras apps no cuentan.",
-    "Solo el motor de RustyWallpaper: {core_pct}% de un núcleo de {cores} núcleos ({pc_cpu}% de la CPU de este PC) y {priv_mb} MB de memoria privada. El estudio y otras apps no cuentan.",
-    "ESTILO",
-    "Salvia",
-    "Igual",
-    "Muestreando. La traza se completa en el primer minuto.",
-    "Saturación",
-    "Guardar",
-    "Guardar o cargar un archivo de configuración.",
-    "Guardado en el diseño de este fondo. Entra en vivo cuando se reproduce este fondo.",
-    "Escala",
-    "Escala todas las etiquetas del estudio.",
-    "Escena",
-    "Opción de escena guardada",
-    "Opciones de escena",
-    "No se pudieron guardar las opciones de escena",
-    "Error en propiedades de escena",
-    "Propiedad de escena guardada",
-    "Programa",
-    "Pantalla",
-    "Pantallas",
-    "Buscar",
-    "Marcador de posición de búsqueda",
-    "Buscar ciudad…",
-    "Buscar fuente…",
-    "Buscar fondos · {key}",
-    "Buscando…",
-    "Buscar…",
-    "Atajo de selector fijado en {eff}",
-    "Calendario del mes limpio de Sequoia",
-    "Fijar",
-    "Fijar en {label}",
-    "Fija tasa de fotogramas, tamaño de renderizado, fotogramas en espera e imagen con un clic.",
-    "Ajustes aplicados",
-    "Configuración exportada a {path}",
-    "Configuración importada",
-    "Configuración importada. {missing} {noun} de la copia de seguridad {verb} no están en este PC.",
-    "Shader",
-    "Compartido",
-    "Nitidez",
-    "Desplaza todos los colores por la rueda.",
-    "Mostrar todo",
-    "Mostrar en el escritorio",
-    "Mostrar solo:",
-    "Mostrar detalles técnicos",
-    "Mostrado en la lista de widgets. Escribe y pulsa Intro o haz clic fuera para guardar.",
-    "Muestra los fondos de tu biblioteca de Wallpaper Engine (Steam Workshop y tus proyectos de WE) en la biblioteca, sin moverlos.",
-    "Aleatorio",
-    "Plata",
-    "Desde que arrancó el motor.",
-    "Tamaño",
-    "Los tamaños varían según el vídeo. Desactívalo cuando quieras; los originales vuelven a reproducirse.",
-    "Color de reflejo del cielo",
-    "Pequeño",
-    "Más pequeño",
-    "Copias más pequeñas de vídeos para una reproducción más fluida.",
-    "Mínimo",
-    "El más pequeño de los tres. Requiere una GPU que decodifique AV1 (RTX serie 30, Arc, RX 7000 y posteriores); la decodificación por software pierde fotogramas.",
-    "Saludo diario inteligente, reloj y línea de estado",
-    "Fluido",
-    "Posición de ajuste",
-    "Origen",
-    "Espacio",
-    "Todas las pantallas",
-    "Velocidad",
-    "Fecha y hora vertical en pantalla dividida",
-    "Inicio",
-    "Menú Inicio",
-    "Estilo del menú Inicio",
-    "Iniciar RustyWallpaper al iniciar sesión",
-    "Densidad inicial",
-    "Menú Inicio",
-    "Ajustes del menú Inicio no disponibles",
-    "Estilo de inicio",
-    "Iniciar el fondo con Windows.",
-    "Iniciar con Windows",
-    "Inicio",
-    "Acero",
-    "Detenido",
-    "Impide arrastrar widgets en el escritorio.",
-    "Capacidad de la unidad de almacenamiento y barras espaciadoras libres",
-    "Tienda",
-    "Intensidad",
-    "Estirar",
-    "El estudio ya está abierto",
-    "Sugerir una función",
-    "Resumen Ciudad (o auto)",
-    "Domingo",
-    "Superficie",
-    "Swapchain estimada",
-    "Cambia el fondo a tus horas de día y noche o sigue el tema de Windows. Elige un vídeo de la biblioteca para cada franja o déjalo en el fondo compartido.",
-    "Esfera analógica del ferrocarril suizo",
-    "Horas de cambio (toca para avanzar)",
-    "Sistema",
-    "El sistema sigue los efectos de animación de Windows.",
-    "Tiempo de actividad del sistema y temporizador de enfoque con un clic para iniciar",
-    "OPACIDAD DEL TINTE",
-    "Destino",
-    "Barra de tareas",
-    "Estadísticas HUD de la barra de tareas",
-    "Ajustes de la barra de tareas no disponibles",
-    "Estadísticas de la barra de tareas",
-    "Estilo de la barra de tareas",
-    "Detalles técnicos",
-    "Tinta del texto",
-    "Tamaño de texto",
-    "Ese archivo no es una configuración de RustyWallpaper",
-    "La pantalla en la que está este widget.",
-    "El aspecto del menú Inicio del motor.",
-    "El aspecto de la barra de tareas del motor sobre la barra de Windows.",
-    "El diseño que usan todos los fondos. Elige un fondo para darle uno propio.",
-    "El mismo fondo en todas las pantallas comparte un decodificador. Los fondos distintos por pantalla se fijan en Pantallas.",
-    "La versión corta. Las cifras completas están abajo.",
-    "El fondo se pausa mientras un juego o reproductor de vídeo está a pantalla completa.",
-    "Tema",
-    "Píldora de potencia térmica y eléctrica",
-    "Estos monitores vienen del estudio porque el motor no aloja vídeo ahora mismo. Las asignaciones se aplican cuando se reproduce un fondo.",
-    "Esta versión es {version}. Aún no hay canal de actualizaciones configurado, así que no hay nada que comprobar.",
-    "Esta versión es {version}. Nada se descarga ni se instala por su cuenta.",
-    "Este shader no se puede mostrar: {problem}",
-    "Umbral",
-    "Símbolos de teletipo (2, coma)",
-    "Nivel",
-    "Encabezado de mosaico",
-    "Formato de hora (24h / 12h)",
-    "Tinte",
-    "Centro superior",
-    "Arriba a la izquierda",
-    "Arriba a la derecha",
-    "Transición",
-    "Píldora de foco translúcida",
-    "Transparente",
-    "Tendencia",
-    "Prueba otra búsqueda o limpia el filtro.",
-    "Activar",
-    "¿Activar copias ligeras?",
-    "Activa o desactiva todos los widgets.",
-    "Reloj analógico doble + dial en vivo CPU/GPU/RAM",
-    "Dos símbolos de mercado, separados por coma, como BTC,NVDA. Se guarda con Intro o al hacer clic fuera.",
-    "Tipo",
-    "Escribe X e Y y pulsa Intro. Desbloquéalo (candado en la lista) para arrastrarlo en el escritorio.",
-    "Escribe un comando…",
-    "Escribe y pulsa Intro o haz clic fuera para guardar.",
-    "Escribe y pulsa Intro o haz clic fuera para guardar. Predeterminado: {param_default}",
-    "Reloj de palabras tipográfico",
-    "Fuente de la interfaz",
-    "UNIDADES",
-    "Objetos USER",
-    "Sin asignar",
-    "Sin límite",
-    "Sin límite · color y nitidez mejorados",
-    "Deshacer",
-    "Deshecho",
-    "Activar sonido del fondo",
-    "Actualizaciones",
-    "Tiempo activo",
-    "Usar carpeta de la biblioteca",
-    "Usar copia ligera",
-    "Usar el original",
-    "Usar {preset} · {blurb}",
-    "La versión {current} es la última del canal.",
-    "La versión {latest} ya está disponible (esta compilación es {current}). {notes}",
-    "La versión {latest} ya está disponible. Esta compilación es {current}.",
-    "Kanji japonés vertical y banner de ciudad",
-    "Video",
-    "Vídeo · {size}",
-    "Vídeos, imágenes y GIF de la carpeta de la biblioteca o soltados en la ventana.",
-    "Espectro radial VisBubble",
-    "Encabezado de resumen inteligente VisionOS",
-    "Fotogramas en espera (RAM)",
-    "Fondo",
-    "Este fondo pertenece a Wallpaper Engine; quítalo desde allí.",
-    "Biblioteca de Wallpaper Engine",
-    "Propiedades de usuario de Wallpaper Engine para este fondo web. Los cambios se envían al fondo en ejecución.",
-    "Fondo aplicado",
-    "Audio del fondo",
-    "Audio del fondo activado",
-    "Fondo silenciado",
-    "Fondo pausado",
-    "Fondo restaurado",
-    "Fondo reanudado",
-    "Selector de fondo (Win+T siempre funciona)",
-    "Fondo · {name}",
-    "Fondos",
-    "Tiempo Ciudad (o auto)",
-    "Web",
-    "Error en propiedades web",
-    "Propiedad web guardada",
-    "Lo que hace el motor con batería o ahorro de energía.",
-    "Lo que hace el motor ahora y los controles que hay detrás.",
-    "Cuándo detener",
-    "De dónde vienen los fondos.",
-    "Widget añadido. Arrástralo en el escritorio para colocarlo.",
-    "Widget eliminado",
-    "Widget duplicado",
-    "Editor de widgets",
-    "Nombre del widget",
-    "Opción del widget",
-    "Opción del widget guardada",
-    "Actualización del widget",
-    "Widget restablecido a valores predeterminados",
-    "Widgets",
-    "Los widgets ya se ralentizan cuando están inactivos u ocultos. El tiempo por widget está en la página Widgets.",
-    "Ajustes de widgets no disponibles",
-    "Anchura · Pantalla coincide con la pantalla más ancha; Origen mantiene el tamaño original",
-    "Toque XAML de Windows 11",
-    "Etiqueta de estación de trabajo",
-    "Ciudades del mundo (separadas por comas)",
-    "X px",
-    "Y px",
-    "Tu mezcla propia con los ajustes de abajo.",
-    "Tus widgets",
-    "suave",
-    "centrar",
-    "entrecortado, sube el límite o los fotogramas en espera",
-    "cubierto en esta pantalla",
-    "pantalla apagada",
-    "p. ej. Ctrl+Alt+M",
-    "p. ej. Ctrl+Alt+W",
-    "ffmpeg falló (código {status})",
-    "ffmpeg falló (código {status}): {tail}",
-    "ffmpeg está listo",
-    "ffmpeg no encontrado ({e}). Instálalo o añádelo al PATH.",
-    "rellenar",
-    "ajustar",
-    "app enfocada cubriendo esta pantalla",
-    "pantalla completa en esta pantalla",
-    "sano",
-    "pesado",
-    "pesado, prueba Ahorro de batería",
-    "oculto",
-    "host no disponible",
-    "archivo de biblioteca",
-    "archivos de biblioteca",
-    "ligero",
-    "bloqueado",
-    "poca memoria",
-    "Azulejo del centro de control macOS",
-    "requiere decodificación AV1 por hardware",
-    "requiere decodificación HEVC por hardware",
-    "sin pantallas",
-    "ninguno",
-    "no está en ejecución",
-    "desactivado",
-    "activado",
-    "tamaño original",
-    "en pausa",
-    "pausado por regla de app",
-    "se reproduce en cualquier PC",
-    "Comprobando…",
-    "sesión remota",
-    "salvapantallas",
-    "ancho de pantalla",
-    "sesión bloqueada",
-    "mostrado",
-    "fluido",
-    "deteniendo",
-    "estirar",
-    "studio.log guarda avisos y errores y rota a 1 MB, crash.log guarda fallos con seguimiento y glass.log guarda líneas de conexión y sondeo de HyperGlass. Se quedan en la carpeta RustyWallpaper de este PC.",
-    "sistema",
-    "el sistema se suspende",
-    "el fondo seleccionado",
-    "este vídeo",
-    "escribe una ruta, pulsa Intro",
-    "desbloqueado · arrastra en el escritorio",
-    "sí ({c})",
-    "{label} · {uid} · nativo {w}x{h} px",
-    "{label}: {reason}",
-    "{name} ({n} elementos)",
-    "{name} tiene una copia ligera. Actívalo para reproducirla en su lugar; el archivo original nunca se modifica.",
-    "{name} tiene su propio diseño. Los cambios en General no le afectan.",
-    "{name} aún no tiene copia ligera. Una copia es más pequeña y se reproduce en su lugar; el archivo original nunca se modifica.",
-    "{name} reproduce su copia ligera ({codec}, {width}).",
-    "{name} · arrastra a una pantalla o haz clic para elegirlo",
-    "{name} · {subtitle}",
-    "{name} · {target}",
-    "{n} minutos",
-    "{n} de {total} · ↑↓←→/jk · Intro ⏎ · Esc",
-    "{n} pantalla{plural}",
-    "{n} {w}×{h} · {name}",
-    "{pc_cpu}% de la CPU de este PC · {priv_mb} MB RAM",
-    "{pct}% del tamaño completo",
-    "{pct}% del tamaño nativo.",
-    "{pct}% del original de {mb} MB",
-    "{pct}% opaco.",
-    "{query} · {n} mostrados",
-    "{state} · {lock} · @{x},{y}{label}",
-    "{state} · {scale}% · @{x},{y}",
-    "{summary} · Selector: {selector}. Intro aplica. Una combinación desconocida mantiene la anterior.",
-    "{verdict} · {fps} fps · {mem} MB ({mem_word}) · último minuto",
-    "{w}×{h} · {fps} fps · {time_txt} · {decode}",
-    "{} ya no está en la biblioteca",
-    "~{m} min para codificar",
-    "~{s} s para codificar",
-    "↑↓ navegar · Intro ejecutar · Esc cerrar",
-    "Suavizado",
-    "Niebla",
-    "Dirección de la gravedad",
-    "Intensidad de la gravedad",
-    "Bloom HDR",
-    "Intensidad HDR",
-    "Umbral HDR",
-    "Fin de altura",
-    "Niebla por altura",
-    "Color de niebla por altura",
-    "Inicio de altura",
-    "Iteraciones",
-    "Física",
-    "Dispersión",
-    "Viento",
-    "Dirección del viento",
-    "Intensidad del viento",
+pub static TEXT: [&str; 939] = [
+" (principal)"
+" · Principal"
+" · activo"
+" · bloqueado"
+" · inactivo"
+" · {name}"
+"+ Añadir"
+"+ Nuevo para {name}"
+"1 · Bajo"
+"Color de 10 bits: degradados más suaves y menos bandas. Requiere decodificación de 10 bits en el hardware."
+"15 FPS · 75% render · menos RAM"
+"30 FPS · render completo · 2 fotogramas en espera"
+"30 FPS · imagen nativa · 4 fotogramas en espera"
+"4 · Fluido"
+"Una ventana ya oculta el fondo, así que deja de decodificarlo."
+"ACTIVO EN EL ESCRITORIO · {n}"
+"ANIMACIÓN"
+"Acerca de"
+"Color de acento, fuente de la interfaz y tamaño del texto."
+"Acento"
+"Color de acento"
+"Acrílico"
+"Dominios de adaptador"
+"Límite de FPS adaptativo"
+"Regulador adaptativo"
+"Añadir fondo"
+"Añadir"
+"Añade primero un fondo en Instalado; aparecerá aquí para arrastrarlo a una pantalla."
+"Añade cualquier carpeta con fondos de Wallpaper Engine que hayas conseguido fuera de Steam. Una carpeta por fondo, con un project.json dentro. Se escanea como tu biblioteca de WE y no se copia nada."
+"Añadir elemento"
+"Añadir carpeta…"
+"Añadir seleccionado"
+"Añadir paquete inicial"
+"Añadir a Favoritos"
+"Añadido a Favoritos"
+"Ajustar"
+"Ajustes avanzados"
+"Todos los widgets borrados"
+"Todos"
+"Todos los monitores"
+"Ya está en tu biblioteca"
+"Color ambiental"
+"Cantidad"
+"Amplitud"
+"Ajuste de animación: líneas y degradados más limpios en dibujos y escenas de color plano."
+"Animaciones y transiciones entre fondos."
+"Animaciones"
+"Animaciones: Desactivadas"
+"Animaciones: Activadas"
+"Animaciones: Sistema"
+"Animaciones: {name}"
+"Banner Kanji vertical de anime"
+"Apariencia"
+"Se aplica al instante."
+"Aplicar fondo"
+"Aplicar"
+"Aplicar fondo seleccionado"
+"Aplicando..."
+"Aplicaciones (Nombre=Ruta|...)"
+"Apps que mantienen el fondo en pausa mientras están al frente. Escribe el nombre del proceso y pulsa Intro o Añadir."
+"Aplicaciones que pausan el fondo mientras están en primer plano."
+"Aplicaciones que pausan el fondo y cuándo se pausa el motor por su cuenta."
+"Argumentos (opcional)"
+"Preguntar antes de crear una copia"
+"Preguntando al motor…"
+"De un vistazo"
+"Requiere atención"
+"Reactivo al audio"
+"Audio · Quitar elimina la pista de sonido de la copia"
+"Aurora"
+"Automático elige tinta legible sobre la superficie."
+"Automático"
+"Automático (este PC)"
+"Color de texto automático"
+"Automático sigue el clima de este PC. O elige una ciudad."
+"Automático reduce tamaño y tasa de fotogramas solo cuando la GPU está cargada. Calidad mantiene el tamaño completo. Eco favorece la batería."
+"Automático coincide con el fondo. Cristal, Nada, Claro y Obsidiana fijan la base."
+"Automatización"
+"Evitar widgets"
+"COMPORTAMIENTO"
+"Color de fondo"
+"Copia de seguridad"
+"Nota de la insignia"
+"Equilibrado"
+"Etiqueta de ciudad de banner"
+"Etiqueta de barra"
+"Modo barra"
+"Ahorro de batería"
+"Anillo de carga de batería y niveles Bluetooth"
+"Comportamiento"
+"Resplandor"
+"Desenfoque"
+"Centro inferior"
+"Abajo a la izquierda"
+"Abajo derecha"
+"Abajo a la derecha"
+"La marca, la selección y Aplicar siguen al instante."
+"Brillo"
+"CATÁLOGO · CLIC PARA AÑADIR"
+"RADIO DE ESQUINA"
+"Carga de CPU"
+"Unidad de CPU"
+"Medidores de bisel circular CPU, RAM y GPU"
+"Paralaje de cámara"
+"Vibración de cámara"
+"Zoom de cámara"
+"Cancelar"
+"Centrar"
+"Champagne"
+"Buscar una versión más reciente."
+"Comprobar ahora"
+"Comprobando…"
+"Elegir una lista de reproducción"
+"Cinemático"
+"Círculo"
+"Ciudad {n}"
+"Limpiar todo"
+"Limpiar"
+"ClearGlass Pastillero + Fecha"
+"Clic"
+"Pulsa de nuevo para limpiar todo"
+"Pulsa de nuevo para eliminar {name}"
+"Relojes, clima y estadísticas en el escritorio."
+"Clonar"
+"Título del grupo"
+"Códec · {codec_desc}"
+"Recogiendo muestras. La tendencia aparece en unos segundos."
+"Color"
+"Servidor comunitario"
+"Compacto"
+"Conectados: {count} fondos de tu biblioteca de Wallpaper Engine y tus carpetas se muestran en la biblioteca y se quedan donde están."
+"Conectada: {count} fondos de tu biblioteca de Wallpaper Engine aparecen en la biblioteca y se quedan donde Steam los guarda."
+"Contraste"
+"Ruta copiada"
+"Copia los archivos a la biblioteca y crea pósteres."
+"Copiar ID"
+"Copiar ruta"
+"No se pudieron comprobar las actualizaciones: {error}"
+"No se pudo instalar ffmpeg: {e}"
+"No se pudo instalar {name}: {error}"
+"No se pudo cargar la tienda: {error}"
+"No se pudo leer {path}: {error}"
+"No se pudo escribir {path}: {error}"
+"No se pudo instalar la nueva copia ligera ({}). ¿El fondo aún la está reproduciendo?"
+"No se pudo conectar con Steam. Inténtalo de nuevo cuando estés en línea."
+"No se pudo leer ese atajo. Se sigue usando {key}."
+"No se pudo registrar {names}. Otra app lo está usando."
+"Contadores, identificadores e interior del regulador."
+"Crea una lista abajo y añade fondos"
+"Crea o elige primero una lista"
+"Creador"
+"Color actual #{hex}. Elige un preajuste o escribe un código hex."
+"Muelle de inicio de aplicaciones de vidrio flotante personalizado"
+"Personalizado"
+"Personalizable"
+"TIEMPO DE PERMANENCIA"
+"Texto oscuro"
+"Oscuro"
+"Día {hour}"
+"Día"
+"Fondo de día"
+"Cambio automático día / noche"
+"Ruta del fondo de día"
+"Solicitudes de decodificación"
+"Fotogramas decodificados listos para mostrar. Más es más fluido y gasta más RAM; 1 puede dar tirones."
+"Muestras decodificadas"
+"Decodificadores"
+"Por defecto es Segoe UI Variable Text. Inal Sans solo se carga al elegirla."
+"Predeterminado"
+"Eliminar {del_name}"
+"Eliminar elemento"
+"Eliminar"
+"Reducción de ruido: suaviza el grano antes de codificar. Archivos más pequeños en acción viva ruidosa, pero puede suavizar detalles finos."
+"Widgets de escritorio"
+"Escritorio"
+"Iconos y archivos del escritorio"
+"Herramientas de escritorio"
+"Etiqueta del dispositivo"
+"Diagnóstico"
+"Marcar subtítulo"
+"Diferencia entre zonas oscuras y claras."
+"Desactivado"
+"Insignia de pantalla Hz y fondo de pantalla FPS"
+"Pantalla {n}"
+"Pantallas"
+"Niebla por distancia"
+"Reloj digital de matriz de puntos Nothing OS"
+"Fondos descargados"
+"Arrastra un fondo desde arriba a una pantalla o fíjalo en la tarjeta de abajo."
+"Arrástralo en el escritorio o escribe X e Y y pulsa Intro."
+"Arrastra uno abajo a una pantalla o haz clic para elegirlo."
+"Unidad de disco"
+"Unidad"
+"Letras de unidad (por ejemplo, C,D)"
+"Letras de unidad, separadas por coma, como C,D. Vacío muestra todas las unidades."
+"Suelta un vídeo, GIF, imagen, página web o carpeta de escena en esta ventana. Se copia a la biblioteca y aparece aquí."
+"Suelta archivos o carpetas para importar"
+"Obsoletos descartados"
+"Baja la tasa de fotogramas cuando el portátil está desenchufado o ahorra energía."
+"Tarjeta de zona horaria dual/mundial"
+"Zonas horarias duales de ciudades del mundo de un vistazo"
+"Duplicar"
+"Permanencia"
+"CONTROL DEL MOTOR"
+"Tierra"
+"Eco"
+"Edita el diseño compartido de todos los fondos o dale uno propio a este."
+"Editando {label} · pulsa Intro para guardar"
+"Vacío. Elige un fondo en Instalado y pulsa Añadir seleccionado."
+"Esfuerzo de codificación · Más rápido es más rápido, Más pequeño dedica más tiempo a un archivo menor"
+"Densidad final"
+"Fin"
+"Tiempo activo del motor"
+"Motor"
+"Memoria del motor"
+"Error del motor"
+"Memoria del motor (privada)"
+"Motor detenido. Las pantallas aparecen aquí cuando arranca."
+"Estado del motor"
+"Estado del motor, decodificadores y presentaciones ahora."
+"Motor activo, sin presentar"
+"Entradas como Nombre=Ruta o Nombre=URL, separadas por |. Se guarda con Intro o al hacer clic fuera."
+"Copia estimada: {size_txt}"
+"Estimando tamaño de la copia…"
+"Cada 15 min"
+"Cada 30s"
+"Cada 5 min"
+"Cada minuto"
+"Todas las preferencias a fábrica."
+"Cada {n} min"
+"Exportar o importar una configuración"
+"Exportar configuración"
+"Exportar escribe ajustes, diseños de widgets, listas y favoritos en {path}. Importar lee ese mismo archivo. Los archivos multimedia de la biblioteca se quedan donde están."
+"BORDE FLOTANTE"
+"Fundido o revelado circular entre fondos. La duración está abajo."
+"Fundido"
+"Z lejano"
+"Más rápido"
+"Favorito"
+"Favoritos"
+"Suavizado"
+"Obtener datos del Workshop"
+"Obteniendo datos del Workshop…"
+"Campo de visión"
+"Archivos"
+"Rellenar"
+"Filtrar resultados"
+"Primer día (lun/dom)"
+"Ajuste"
+"Ajuste: Centrar"
+"Ajuste: Rellenar"
+"Ajuste: Ajustar"
+"Ajuste: Estirar"
+"Ajuste: {fit_title}"
+"Ajuste: {name}"
+"Ajustado a este panel. Arrastra aquí para moverlo o en el escritorio para colocarlo."
+"Barra flotante"
+"Botón flotante"
+"Objetivo de enfoque (minutos)"
+"Niebla"
+"Color de la niebla"
+"Carpeta añadida a la biblioteca"
+"Seguir reproducción"
+"Seguir fondo compartido"
+"Tasa de fotogramas · Fuente mantiene la tasa del archivo"
+"Tasa de fotogramas"
+"Tasa de fotogramas con batería"
+"Tasa de fotogramas, tamaño y memoria"
+"Marco de presentación de diapositivas y fotografías de escritorio sin marco"
+"Reloj de pastillas de vidrio líquido esmerilado"
+"Objetos GDI"
+"GIF"
+"OPACIDAD DEL CRISTAL"
+"Memoria de GPU"
+"Unidad de GPU"
+"General"
+"Obtener fondos · {name}"
+"Serif editorial gigante entre semana y reloj"
+"GitHub, Discord y sitios para conseguir fondos."
+"Bóvedas de almacenamiento de unidades de vidrio"
+"Vidrio"
+"Ir a Pantallas"
+"Ir a Instalado"
+"Ir a Rendimiento"
+"Ir a Listas de reproducción"
+"Ir a Preferencias"
+"Ir a Widgets"
+"Nivel del regulador"
+"Dirección de la gravedad"
+"Intensidad de la gravedad"
+"H.264 · se reproduce en cualquier PC y es más pequeño que el original."
+"Bloom HDR"
+"Intensidad HDR"
+"Umbral HDR"
+"HEVC · aproximadamente la mitad del tamaño de H.264. Requiere una GPU que decodifique HEVC."
+"HEVC, menor calidad y 30 fps · preajuste más pequeño, codificación más lenta."
+"ATAJO"
+"Ajustes de HUD no disponibles"
+"HUD"
+"Identificadores"
+"Devuelve memoria en cuanto el fondo se pausa. Desactivado reanuda más rápido."
+"Hoja de especificaciones de hardware CPU, GPU y RAM"
+"Tarjeta de especificaciones de hardware y tiempo de actividad"
+"Fin de altura"
+"Niebla por altura"
+"Color de niebla por altura"
+"Inicio de altura"
+"Hibernado"
+"Ocultar todas las apps"
+"Ocultar todo"
+"Ocultar borde"
+"Ocultar pie"
+"Ocultar a pantalla completa"
+"Ocultar al superponerse"
+"Ocultar recomendados"
+"Ocultar búsqueda"
+"Ocultar detalles técnicos"
+"Más alto se ve más nítido, más bajo más suave."
+"Atajos"
+"Atajos: {hotkeys} · Día: {day} · Noche: {night}"
+"Al pasar"
+"Lo iluminada que es la imagen."
+"Velocidad del fondo. 1× es velocidad normal."
+"Cómo llena el fondo cada pantalla."
+"Lo vivas que son los colores."
+"Tono"
+"Dirección IPv4 que sondea la tarjeta, por ejemplo 1.1.1.1. Se guarda con Intro o al hacer clic fuera."
+"ELEMENTOS"
+"Etiqueta de centro inactivo"
+"Texto multimedia inactivo"
+"Reloj de palabras en inglés iluminado de 11x10"
+"Ruta de archivo o carpeta de imagen para la presentación. Escribe y pulsa Intro o haz clic fuera para guardar."
+"Imagen"
+"Archivo o carpeta de imagen"
+"Importar configuración"
+"{copied} fondo{plural} importado"
+"Se instala solo para RustyWallpaper. Unos 120 MB."
+"Instalar"
+"Instalar ffmpeg"
+"Instalado"
+"Instalando ffmpeg…"
+"Instalando…"
+"Instantáneo"
+"Calendario mensual interactivo con flechas."
+"Se codifica en segundo plano con prioridad inferior a la normal en {threads} hilos y puede tardar un minuto. Puedes seguir trabajando mientras."
+"Elemento {n}"
+"Iteraciones"
+"JaxCore Valli Reloj dividido"
+"Saltar a una esquina o borde de su monitor."
+"Seguir en ejecución"
+"Mantener"
+"Mantener posición"
+"Seguir reproduciendo"
+"Teclas que controlan la reproducción desde cualquier lugar."
+"MODO DE INICIO"
+"DISEÑO Y SECCIONES"
+"Etiqueta"
+"Fotogramas tardíos"
+"Modo de diseño"
+"Diseño: General"
+"Diseño: {name}"
+"Izquierda"
+"Biblioteca"
+"Contadores de por vida"
+"Texto claro"
+"Claro"
+"Aligerar"
+"Copias ligeras activadas. Reproduciendo la copia ligera."
+"Copias ligeras"
+"Las copias ligeras son solo para archivos de vídeo"
+"Las copias ligeras necesitan ffmpeg"
+"Copias ligeras desactivadas. Reproduciendo el original."
+"Error en la copia ligera"
+"Error en la copia ligera: {e}"
+"Copia ligera lista"
+"Copia ligera guardada ({pct}% del tamaño original)"
+"Limita la tasa de fotogramas. Sin límite sigue al vídeo."
+"Enlaces"
+"Tarjeta Dock para aplicaciones de vidrio líquido"
+"Batería de vidrio líquido y anillo BT"
+"Espectro de audio de escritorio de 32 bandas en vivo"
+"Estadísticas en vivo (HUD de barra de tareas)"
+"Estadísticas en vivo"
+"Potencia de batería activa y píldora de estado de energía"
+"Coste en vivo"
+"Ticker de precios de acciones y criptomonedas en vivo"
+"Pronóstico y temperatura de matriz de puntos en vivo"
+"Velocidad de carga/descarga en vivo y ping de latencia"
+"Gráfico histórico en vivo de CPU/RAM/GPU"
+"Estadísticas en vivo en la barra de tareas."
+"Estadísticas en vivo"
+"Fondos en vivo: vídeos, imágenes, GIF, páginas web y escenas de Wallpaper Engine. Transiciones de fundido y revelado circular, un decodificador compartido entre monitores."
+"Bloquear todos los widgets"
+"Archivos de registro"
+"Archivos de registro, informe de errores y restablecimiento de fábrica."
+"Bucle"
+"Bucles"
+"VENTANAS MAXIMIZADAS"
+"MÉTRICAS"
+"Crear y usar copia ligera"
+"¿Crear una copia ligera?"
+"Crear copia"
+"Crear copia ligera…"
+"Creando una copia ligera"
+"Creando una copia ligera. Puede tardar un minuto…"
+"Manual"
+"Calidad máxima"
+"Integración multimedia"
+"Memoria e identificadores"
+"Memoria"
+"Métrica (cpu/gpu/ram/net)"
+"Mini píldora de medios flotantes"
+"Tarjeta Flip-Clock mínima"
+"Gráfico histórico mínimo de Sparkline"
+"Burbuja de onda sonora flotante mínima"
+"Reloj analógico minimalista del ferrocarril suizo."
+"Modo"
+"Mond Reloj de día con serifa gigante"
+"Lunes"
+"Monitor {n} {w}x{h}{primary}"
+"Monitor"
+"Resolución del monitor, frecuencia de actualización y FPS"
+"Monitores y widgets"
+"Ecualizador Monstercat / Horizon"
+"Más acciones"
+"Movimiento"
+"Montañas"
+"Influencia del ratón"
+"Silenciar / activar sonidos"
+"Alternar silencio"
+"Silenciar fondo"
+"Silencia el sonido propio del fondo, lo baja bajo otro audio o lo silencia a pantalla completa. El volumen sigue al deslizador."
+"Nombre"
+"Z cercano"
+"Red"
+"Unidad de red"
+"Red"
+"Velocímetro de red y ping"
+"Nuevo"
+"Siguiente fondo"
+"Siguiente"
+"Siguiente en la biblioteca"
+"Noche {hour}"
+"Fondo de noche"
+"Noche"
+"Ruta del fondo de noche"
+"No hay elementos del Workshop de Steam en tu biblioteca"
+"No se encontró ninguna biblioteca de Wallpaper Engine en este PC. Steam guarda los fondos del Workshop en steamapps\\workshop\\content\\431960."
+"Aún no hay apps, así que el fondo nunca se pausa por una."
+"Ninguna ciudad coincide"
+"Aún no hay elementos. Añade uno abajo."
+"Aún no hay copia ligera para {selected_name}. Crea una abajo o haz clic derecho en cualquier fondo."
+"Ningún comando o fondo coincide"
+"Aún no hay monitores. Aplica un fondo y vuelve a abrir Pantallas."
+"Aún no hay listas. Crea una abajo."
+"Sin póster"
+"Ningún fondo seleccionado"
+"Todavía no se encontró ningún fondo en tus carpetas. Cada fondo necesita su propia carpeta con un project.json dentro."
+"Aún no hay widgets. Añade uno del catálogo abajo."
+"Normal"
+"No es un archivo de configuración: {e}"
+"Ahora no"
+"No registrado."
+"Nada en reproducción"
+"Nothing"
+"Reloj matricial Nothing"
+"Tiempo de matriz de puntos Nothing"
+"Nothing Acciones en vivo / Ticker criptográfico"
+"Barra de conmutación rápida Nothing"
+"Nothing diales analógicos gemelos"
+"Nothing Dial de tiempo de actividad y enfoque"
+"Aún no hay nada"
+"Nada coincide"
+"Aún no hay nada colocado. Añade un widget del catálogo de la izquierda o pulsa Añadir paquete inicial."
+"Notificaciones enviadas"
+"Controles multimedia y artístico de la pista en reproducción"
+"Números, gráficos y lo que cuesta el motor ahora mismo."
+"Obsidiana"
+"Océano"
+"Desactivado oculta todos los iconos y archivos del escritorio."
+"Desactivado"
+"Con batería / ahorro de energía"
+"Activado"
+"Activado: confirmas antes de que un vídeo sin copia ligera obtenga una al elegirlo. Desactivado: empieza solo tras quedarte en el fondo."
+"Un decodificador para todos tus monitores"
+"Una fila por salida del motor."
+"Barra Wi-Fi, silencio, micrófono y suspensión con un clic"
+"Solo la pantalla principal se anima"
+"Opacidad"
+"Opaco"
+"Abrir página de la versión"
+"Abrir"
+"Abrir Pantallas"
+"Abrir Rendimiento"
+"Abrir Widgets"
+"Abrir en el Explorador de archivos"
+"Abrir carpeta de la biblioteca"
+"Abrir carpeta de registros"
+"Abrir rueda"
+"Se abrió el formulario de error de GitHub en el navegador"
+"Se abrió el formulario de función de GitHub en el navegador"
+"Abre el formulario de problema de GitHub con tu versión de RustyWallpaper y datos de Windows. Ves y puedes cambiar cada campo antes de enviar; los registros no se adjuntan solos."
+"Opción"
+"Clúster de telemetría de anillo orbital"
+"Las demás pantallas no reciben vídeo, lo que ahorra su memoria. El decodificador se comparte igualmente; esto evita las copias extra."
+"Inicio con gesto exterior"
+"Salidas"
+"Capas que se dibujan sobre el escritorio."
+"SELECCIÓN DE LISTA"
+"Pausar mientras está en ejecución"
+"Pausar"
+"Pausar / reanudar"
+"Pausar fondo"
+"Pausar cuando hay una app a pantalla completa abierta"
+"Pausar cuando lo cubren ventanas"
+"Pausar cuando este monitor pierde el foco"
+"En pausa · {reason_text}"
+"En pausa"
+"En pausa · {name}"
+"Pausa el fondo en los monitores que no estás usando."
+"Por pantalla da a cada monitor su propio fondo. Clonar pone el mismo en todas. Abarcar reparte uno por todas las pantallas."
+"Por pantalla"
+"Fondos aplicados por monitor"
+"Rendimiento"
+"Física"
+"Elige primero una lista de reproducción"
+"Elige primero un vídeo de la biblioteca"
+"Elige primero un fondo en la biblioteca"
+"Elige un widget a la izquierda para editarlo aquí. La vista previa sale en el centro."
+"Elige el diseño y luego fija el fondo de cada pantalla abajo."
+"Elige hasta 3 ciudades. LOCAL siempre va primero."
+"Hacer ping al host IPv4"
+"Platino"
+"Reproducir lista"
+"Velocidad de reproducción"
+"Reproducción"
+"Reproduciendo con fluidez"
+"Reproduciendo"
+"Lista vaciada"
+"Lista eliminada"
+"La lista está vacía"
+"Lista {n}"
+"Listas de reproducción"
+"Se reproduce en cualquier sitio"
+"Se reproduce en cualquier PC. La opción segura por defecto."
+"Marco de fotos de vidrio Polaroid"
+"Consultando al motor…"
+"Posición"
+"Etiqueta de energía"
+"Preferencias restablecidas"
+"Preferencias"
+"Etiqueta de prefijo"
+"Precargar el siguiente fondo"
+"Prepara el siguiente fondo cuando está inactivo para que el cambio sea instantáneo. Desactivado ahorra RAM."
+"Presentaciones"
+"Preajuste · cuán pequeña debe ser la copia"
+"Presione para buscar aplicaciones y calcular matemáticas"
+"Fondo anterior"
+"Anterior"
+"Anterior en la biblioteca"
+"Principal"
+"Contadores privados de confirmaciones, GPU y objetos."
+"Productores"
+"Perfiles y fuentes"
+"Propiedades restablecidas"
+"Propiedades"
+"Valor de propiedad"
+"Transiciones de QoS"
+"Calidad · CRF {crf_cur} (más bajo se ve mejor y crea un archivo más grande)"
+"Regulador de calidad"
+"Calidad"
+"Nivel y límites del regulador de calidad."
+"Preajuste de calidad"
+"Preajuste de calidad: {name}"
+"Los preajustes de calidad, la tasa de fotogramas, el tamaño de renderizado, los fotogramas en espera y las reglas de pausa están en Rendimiento, junto a las cifras en vivo."
+"Controles deslizantes rápidos de volumen, brillo y encendido"
+"Unidad de RAM"
+"ACTUALIZACIÓN Y DISEÑO"
+"Radial"
+"Ajustes de rueda no disponibles"
+"Rueda radial"
+"Rehacer copia ligera…"
+"Recientes"
+"Recomendado para este PC · {tier}"
+"Recomendado para este PC"
+"Reducir"
+"Actualizar datos del Workshop"
+"Actualizar biblioteca"
+"Registrado. El stub de la bandeja y el motor arrancan con Windows."
+"Liberar fondo"
+"Quitar {name} de la biblioteca"
+"Quitar"
+"Quitar de Favoritos"
+"Eliminado"
+"Quitado de Favoritos"
+"Eliminado del Workshop"
+"Quitado de la biblioteca"
+"Quitado de la lista"
+"Escala de renderizado"
+"Tamaño de renderizado"
+"Renderizando vista previa…"
+"Renderiza más pequeño que la pantalla para ahorrar GPU y RAM. 100% es tamaño completo."
+"Informar de un error"
+"Informar de un problema"
+"Restablecer Preferencias"
+"Restablecer Propiedades"
+"Restablecer ajuste"
+"Restablecer valores predeterminados"
+"Restablecer filtros"
+"Restablecer a valores predeterminados"
+"Restablecer…"
+"Restaurar (estadísticas desactivadas)"
+"Restaurar (detener fondo)"
+"Restaurar Inicio de Windows"
+"Restaurar barra de tareas de Windows"
+"Restaurar escritorio"
+"Reanudar fondo"
+"Fotogramas retenidos"
+"Reloj animado retro con solapa dividida."
+"Devolver memoria en pausa"
+"Dial derecho (cpu/gpu/ram)"
+"Derecha"
+"Rotación"
+"Aproximadamente la mitad del tamaño de H.264. Requiere una GPU que decodifique HEVC (GTX serie 10 y posteriores, Intel y AMD recientes)."
+"Rugosidad"
+"En ejecución"
+"RustyWallpaper {app} · motor {engine}"
+"Solo el motor de RustyWallpaper: {core_pct}% de un núcleo de {cores} núcleos ({pc_cpu}% de la CPU de este PC) y {priv_mb} MB de memoria privada, {ram_pct}% de los {ram_gb} GB de RAM de este PC. El estudio y otras apps no cuentan."
+"Solo el motor de RustyWallpaper: {core_pct}% de un núcleo de {cores} núcleos ({pc_cpu}% de la CPU de este PC) y {priv_mb} MB de memoria privada. El estudio y otras apps no cuentan."
+"ELEMENTO SELECCIONADO · INTRO PARA GUARDAR"
+"ESTILO"
+"Salvia"
+"Igual"
+"Muestreando. La traza se completa en el primer minuto."
+"Saturación"
+"Guardar o cargar un archivo de configuración."
+"Guardar"
+"Guardado en el diseño de este fondo. Entra en vivo cuando se reproduce este fondo."
+"Escala"
+"Escala todas las etiquetas del estudio."
+"Dispersión"
+"Propiedad de escena guardada"
+"Escena"
+"Opciones de escena"
+"Opción de escena guardada"
+"No se pudieron guardar las opciones de escena"
+"Error en propiedades de escena"
+"Programa"
+"Pantalla"
+"Pantallas"
+"Buscar fondos · {key}"
+"Buscar"
+"Marcador de posición de búsqueda"
+"Buscar ciudad…"
+"Buscar fuente…"
+"Buscando…"
+"Buscar…"
+"Atajo de selector fijado en {eff}"
+"Calendario del mes limpio de Sequoia"
+"Fijar en {label}"
+"Fijar"
+"Fija tasa de fotogramas, tamaño de renderizado, fotogramas en espera e imagen con un clic."
+"Ajustes aplicados"
+"Configuración exportada a {path}"
+"Configuración importada"
+"Configuración importada. {missing} {noun} de la copia de seguridad {verb} no están en este PC."
+"Shader"
+"Compartido"
+"Nitidez"
+"Desplaza todos los colores por la rueda."
+"Mostrar todo"
+"Mostrar en el escritorio"
+"Mostrar solo:"
+"Mostrar detalles técnicos"
+"Mostrado en la lista de widgets. Escribe y pulsa Intro o haz clic fuera para guardar."
+"Muestra las etiquetas públicas del Workshop, el creador y el estado de actualización y eliminación de los elementos que ya están en este PC. No se descarga nada."
+"Muestra los fondos de tu biblioteca de Wallpaper Engine (Steam Workshop y tus proyectos de WE) en la biblioteca, sin moverlos."
+"Aleatorio"
+"Plata"
+"Desde que arrancó el motor."
+"Tamaño"
+"Los tamaños varían según el vídeo. Desactívalo cuando quieras; los originales vuelven a reproducirse."
+"Color de reflejo del cielo"
+"Pequeño"
+"Copias más pequeñas de vídeos para una reproducción más fluida."
+"Más pequeño"
+"El más pequeño de los tres. Requiere una GPU que decodifique AV1 (RTX serie 30, Arc, RX 7000 y posteriores); la decodificación por software pierde fotogramas."
+"Mínimo"
+"Saludo diario inteligente, reloj y línea de estado"
+"Fluido"
+"Posición de ajuste"
+"Ágil"
+"Origen"
+"Espacio"
+"Todas las pantallas"
+"Velocidad"
+"Fecha y hora vertical en pantalla dividida"
+"Iniciar con Windows"
+"Menú Inicio"
+"Inicio"
+"Estilo del menú Inicio"
+"Iniciar RustyWallpaper al iniciar sesión"
+"Menú Inicio"
+"Densidad inicial"
+"Ajustes del menú Inicio no disponibles"
+"Estilo de inicio"
+"Iniciar el fondo con Windows."
+"Inicio"
+"Acero"
+"Detenido"
+"Impide arrastrar widgets en el escritorio."
+"Capacidad de la unidad de almacenamiento y barras espaciadoras libres"
+"Tienda"
+"Intensidad"
+"Estirar"
+"El estudio ya está abierto"
+"Sugerir una función"
+"Resumen Ciudad (o auto)"
+"Domingo"
+"Superficie"
+"Swapchain estimada"
+"Cambia el fondo a tus horas de día y noche o sigue el tema de Windows. Elige un vídeo de la biblioteca para cada franja o déjalo en el fondo compartido."
+"Esfera analógica del ferrocarril suizo"
+"Horas de cambio (toca para avanzar)"
+"Tiempo de actividad del sistema y temporizador de enfoque con un clic para iniciar"
+"Sistema"
+"El sistema sigue los efectos de animación de Windows."
+"OPACIDAD DEL TINTE"
+"Etiquetas"
+"Destino"
+"Estilo de la barra de tareas"
+"Barra de tareas"
+"Estadísticas HUD de la barra de tareas"
+"Ajustes de la barra de tareas no disponibles"
+"Estadísticas de la barra de tareas"
+"Detalles técnicos"
+"Tinta del texto"
+"Tamaño de texto"
+"Ese archivo no es una configuración de RustyWallpaper"
+"La pantalla en la que está este widget."
+"El aspecto del menú Inicio del motor."
+"El aspecto de la barra de tareas del motor sobre la barra de Windows."
+"El diseño que usan todos los fondos. Elige un fondo para darle uno propio."
+"El mismo fondo en todas las pantallas comparte un decodificador. Los fondos distintos por pantalla se fijan en Pantallas."
+"La versión corta. Las cifras completas están abajo."
+"El fondo se pausa mientras un juego o reproductor de vídeo está a pantalla completa."
+"Tema"
+"Píldora de potencia térmica y eléctrica"
+"Estos monitores vienen del estudio porque el motor no aloja vídeo ahora mismo. Las asignaciones se aplican cuando se reproduce un fondo."
+"Esta versión es {version}. Aún no hay canal de actualizaciones configurado, así que no hay nada que comprobar."
+"Esta versión es {version}. Nada se descarga ni se instala por su cuenta."
+"Este shader no se puede mostrar: {problem}"
+"Umbral"
+"Símbolos de teletipo (2, coma)"
+"Nivel"
+"Encabezado de mosaico"
+"Formato de hora (24h / 12h)"
+"Tinte"
+"Centro superior"
+"Arriba a la izquierda"
+"Arriba derecha"
+"Arriba a la derecha"
+"Transición"
+"Píldora de foco translúcida"
+"Transparente"
+"Tendencia"
+"Prueba otra búsqueda o limpia el filtro."
+"¿Activar copias ligeras?"
+"Activar"
+"Activa o desactiva todos los widgets."
+"Reloj analógico doble + dial en vivo CPU/GPU/RAM"
+"Dos símbolos de mercado, separados por coma, como BTC,NVDA. Se guarda con Intro o al hacer clic fuera."
+"Escribe un comando…"
+"Tipo"
+"Escribe X e Y y pulsa Intro. Desbloquéalo (candado en la lista) para arrastrarlo en el escritorio."
+"Escribe y pulsa Intro o haz clic fuera para guardar. Predeterminado: {param_default}"
+"Escribe y pulsa Intro o haz clic fuera para guardar."
+"Reloj de palabras tipográfico"
+"Fuente de la interfaz"
+"UNIDADES"
+"Objetos USER"
+"Sin asignar"
+"Sin límite · color y nitidez mejorados"
+"Sin límite"
+"Deshacer"
+"Deshecho"
+"Creador desconocido"
+"Activar sonido del fondo"
+"Actualización"
+"Actualización disponible"
+"Actualizado {date}"
+"Actualizaciones"
+"Tiempo activo"
+"Usar carpeta de la biblioteca"
+"Usar copia ligera"
+"Usar el original"
+"Usar {preset} · {blurb}"
+"La versión {current} es la última del canal."
+"La versión {latest} ya está disponible (esta compilación es {current}). {notes}"
+"La versión {latest} ya está disponible. Esta compilación es {current}."
+"Kanji japonés vertical y banner de ciudad"
+"Vídeo · {size}"
+"Video"
+"Vídeos, imágenes y GIF de la carpeta de la biblioteca o soltados en la ventana."
+"Espectro radial VisBubble"
+"Encabezado de resumen inteligente VisionOS"
+"RADIO"
+"Fotogramas en espera (RAM)"
+"Fondo · {name}"
+"Fondo"
+"Este fondo pertenece a Wallpaper Engine; quítalo desde allí."
+"Biblioteca de Wallpaper Engine"
+"Propiedades de usuario de Wallpaper Engine para este fondo web. Los cambios se envían al fondo en ejecución."
+"Audio del fondo"
+"Fondo aplicado"
+"Audio del fondo activado"
+"Fondo silenciado"
+"Fondo pausado"
+"Fondo restaurado"
+"Fondo reanudado"
+"Selector de fondo (Win+T siempre funciona)"
+"Fondos"
+"Tiempo Ciudad (o auto)"
+"Propiedad web guardada"
+"Web"
+"Error en propiedades web"
+"Lo que hace el motor con batería o ahorro de energía."
+"Lo que hace el motor ahora y los controles que hay detrás."
+"Cuándo detener"
+"De dónde vienen los fondos."
+"Widget añadido. Arrástralo en el escritorio para colocarlo."
+"Widget eliminado"
+"Widget duplicado"
+"Editor de widgets"
+"Nombre del widget"
+"Opción del widget guardada"
+"Opción del widget"
+"Actualización del widget"
+"Widget restablecido a valores predeterminados"
+"Ajustes de widgets no disponibles"
+"Widgets"
+"Los widgets ya se ralentizan cuando están inactivos u ocultos. El tiempo por widget está en la página Widgets."
+"Anchura · Pantalla coincide con la pantalla más ancha; Origen mantiene el tamaño original"
+"Viento"
+"Dirección del viento"
+"Intensidad del viento"
+"Toque XAML de Windows 11"
+"Datos del Workshop"
+"Datos del Workshop guardados"
+"Etiqueta de estación de trabajo"
+"Ciudades del mundo (separadas por comas)"
+"X px"
+"Y px"
+"Tu mezcla propia con los ajustes de abajo."
+"Tus widgets"
+"suave"
+"centrar"
+"entrecortado, sube el límite o los fotogramas en espera"
+"cubierto en esta pantalla"
+"pantalla apagada"
+"p. ej. Ctrl+Alt+M"
+"p. ej. Ctrl+Alt+W"
+"ffmpeg falló (código {status})"
+"ffmpeg falló (código {status}): {tail}"
+"ffmpeg está listo"
+"ffmpeg no encontrado ({e}). Instálalo o añádelo al PATH."
+"rellenar"
+"ajustar"
+"app enfocada cubriendo esta pantalla"
+"pantalla completa en esta pantalla"
+"sano"
+"pesado"
+"pesado, prueba Ahorro de batería"
+"oculto"
+"host no disponible"
+"archivo de biblioteca"
+"archivos de biblioteca"
+"ligero"
+"bloqueado"
+"poca memoria"
+"Azulejo del centro de control macOS"
+"requiere decodificación AV1 por hardware"
+"requiere decodificación HEVC por hardware"
+"sin pantallas"
+"ninguno"
+"no está en ejecución"
+"desactivado"
+"activado"
+"tamaño original"
+"pausado por regla de app"
+"en pausa"
+"se reproduce en cualquier PC"
+"Comprobando…"
+"sesión remota"
+"salvapantallas"
+"ancho de pantalla"
+"sesión bloqueada"
+"mostrado"
+"fluido"
+"deteniendo"
+"estirar"
+"studio.log guarda avisos y errores y rota a 1 MB, crash.log guarda fallos con seguimiento y glass.log guarda líneas de conexión y sondeo de HyperGlass. Se quedan en la carpeta RustyWallpaper de este PC."
+"el sistema se suspende"
+"sistema"
+"el fondo seleccionado"
+"este vídeo"
+"escribe una ruta, pulsa Intro"
+"desbloqueado · arrastra en el escritorio"
+"sí ({c})"
+"{label} · {uid} · nativo {w}x{h} px"
+"{label}: {reason}"
+"{name} ({n} elementos)"
+"{name} tiene una copia ligera. Actívalo para reproducirla en su lugar; el archivo original nunca se modifica."
+"{name} tiene su propio diseño. Los cambios en General no le afectan."
+"{name} aún no tiene copia ligera. Una copia es más pequeña y se reproduce en su lugar; el archivo original nunca se modifica."
+"{name} reproduce su copia ligera ({codec}, {width})."
+"{name} · arrastra a una pantalla o haz clic para elegirlo"
+"{name} · {id}"
+"{name} · {subtitle}"
+"{name} · {target}"
+"{n} minutos"
+"{n} de {total} · ↑↓←→/jk · Intro ⏎ · Esc"
+"{n} pantalla{plural}"
+"{n} {w}×{h} · {name}"
+"{pc_cpu}% de la CPU de este PC · {priv_mb} MB RAM"
+"{pct}% del tamaño completo"
+"{pct}% del tamaño nativo."
+"{pct}% del original de {mb} MB"
+"{pct}% opaco."
+"{query} · {n} mostrados"
+"{state} · {lock} · @{x},{y}{label}"
+"{state} · {scale}% · @{x},{y}"
+"{summary} · Selector: {selector}. Intro aplica. Una combinación desconocida mantiene la anterior."
+"{verdict} · {fps} fps · {mem} MB ({mem_word}) · último minuto"
+"{w}×{h} · {fps} fps · {time_txt} · {decode}"
+"{} ya no está en la biblioteca"
+"~{m} min para codificar"
+"~{s} s para codificar"
+"↑↓ navegar · Intro ejecutar · Esc cerrar"
 ];

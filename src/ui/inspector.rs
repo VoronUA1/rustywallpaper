@@ -257,6 +257,152 @@ pub(crate) fn inspector_cards(&self, p: &Palette, cx: &mut Context<Self>) -> Vec
         if let Some(card) = self.scene_options_card(p, cx) {
             out.push(card);
         }
+        // ---- Workshop details (Steam Workshop items already on this PC) ----
+        if let Some(path) = self.selected.and_then(|i| self.videos.get(i)).cloned()
+            && let Some(id) = crate::workshop_meta::workshop_id_for_path(&path)
+        {
+            let meta = self.workshop_meta.items.get(&id);
+            let mut body = v_flex().w_full().gap_2();
+            if let Some(item) = meta {
+                let mut chips = h_flex().w_full().flex_wrap().gap_1().items_center();
+                if item.is_removed() {
+                    chips = chips.child(
+                        div()
+                            .px(px(7.))
+                            .py(px(2.))
+                            .rounded(px(4.))
+                            .border_1()
+                            .border_color(Hsla {
+                                h: 0.0,
+                                s: 0.78,
+                                l: 0.62,
+                                a: 0.55,
+                            })
+                            .text_xs()
+                            .text_color(Hsla {
+                                h: 0.0,
+                                s: 0.78,
+                                l: 0.64,
+                                a: 1.0,
+                            })
+                            .child(crate::i18n::t("Removed from Workshop").to_string()),
+                    );
+                } else if item.has_update() {
+                    chips = chips.child(
+                        div()
+                            .px(px(7.))
+                            .py(px(2.))
+                            .rounded(px(4.))
+                            .border_1()
+                            .border_color(Hsla {
+                                a: 0.45,
+                                ..p.accent
+                            })
+                            .text_xs()
+                            .text_color(p.accent)
+                            .child(crate::i18n::t("Update available").to_string()),
+                    );
+                }
+                body = body.child(chips);
+
+                let creator = item
+                    .creator_id
+                    .as_deref()
+                    .and_then(|creator_id| self.workshop_meta.creator_name(creator_id))
+                    .map(str::to_string)
+                    .unwrap_or_else(|| crate::i18n::t("Unknown creator").to_string());
+                body = body.child(
+                    h_flex()
+                        .w_full()
+                        .gap_2()
+                        .items_start()
+                        .child(
+                            div()
+                                .w(px(56.))
+                                .flex_none()
+                                .text_xs()
+                                .text_color(p.text_secondary)
+                                .child(crate::i18n::t("Creator").to_string()),
+                        )
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w_0()
+                                .text_xs()
+                                .text_color(p.text)
+                                .child(creator),
+                        ),
+                );
+                if let Some(updated) = item.time_updated {
+                    body = body.child(
+                        div()
+                            .w_full()
+                            .text_xs()
+                            .text_color(p.text_secondary)
+                            .child(crate::i18n::tf(
+                                "Updated {date}",
+                                &[("date", crate::workshop_meta::format_date(updated))],
+                            )),
+                    );
+                }
+                if !item.tags.is_empty() {
+                    body = body.child(
+                        div()
+                            .w_full()
+                            .text_xs()
+                            .text_color(p.text_secondary)
+                            .child(crate::i18n::t("Tags").to_string()),
+                    );
+                    let mut tag_rows = h_flex().w_full().flex_wrap().gap_1();
+                    for tag in &item.tags {
+                        tag_rows = tag_rows.child(
+                            div()
+                                .px(px(6.))
+                                .py(px(1.))
+                                .rounded(px(4.))
+                                .border_1()
+                                .border_color(p.border)
+                                .bg(p.hover)
+                                .text_xs()
+                                .text_color(p.text)
+                                .child(tag.clone()),
+                        );
+                    }
+                    body = body.child(tag_rows);
+                }
+            }
+            let label = if self.workshop_fetching {
+                crate::i18n::t("Fetching Workshop details…").to_string()
+            } else if meta.is_some() {
+                crate::i18n::t("Refresh Workshop details").to_string()
+            } else {
+                crate::i18n::t("Fetch Workshop details").to_string()
+            };
+            let button = if self.workshop_fetching {
+                div()
+                    .h(px(32.))
+                    .px_4()
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded(px(6.))
+                    .bg(p.hover)
+                    .text_sm()
+                    .text_color(p.text_secondary)
+                    .child(label)
+                    .into_any_element()
+            } else {
+                Self::card_button(&p, "insp-workshop-fetch", label, cx, |this, cx| {
+                    this.fetch_workshop_details(true, cx);
+                })
+            };
+            out.push(Self::settings_card(
+                p,
+                "Workshop details",
+                crate::i18n::t("Shows public Workshop tags, creator, update and removal status for items already on this PC. Nothing is downloaded."),
+                v_flex().w_full().gap_2().child(body).child(button).into_any_element(),
+            ));
+        }
         // ---- Motion ----
         out.push(Self::settings_section(p, "Motion"));
         out.push(Self::settings_card(

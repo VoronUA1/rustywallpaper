@@ -38,6 +38,7 @@ mod ui;
 mod ui_font;
 mod updater;
 mod we_library;
+mod workshop_meta;
 
 /// frame-rust single-instance guard, set once in `main()` before the GPUI
 /// run; the Studio constructor's watcher waits on its activation event.
@@ -540,6 +541,11 @@ pub(crate) struct Studio {
         String,
         serde_json::Map<String, serde_json::Value>,
     >,
+    /// Cached public Steam Workshop details (workshop-meta.json) keyed by
+    /// Workshop ID, for the subscribed items already in the library.
+    pub(crate) workshop_meta: crate::workshop_meta::WorkshopStore,
+    /// One public-metadata refresh at a time.
+    pub(crate) workshop_fetching: bool,
     /// Inspector > Properties: the single inline value field and the
     /// property name it is editing.
     pub(crate) web_prop_state: Entity<InputState>,
@@ -1537,6 +1543,8 @@ impl Studio {
             widget_preview_bounds: Default::default(),
             widget_accent_state,
             web_props: crate::state::load_web_props(),
+            workshop_meta: crate::state::load_workshop_meta(),
+            workshop_fetching: false,
             web_prop_state,
             web_prop_editing: None,
             scene_options: crate::state::load_scene_options(),
@@ -3713,6 +3721,71 @@ impl Studio {
         .detach();
     }
 
+    /// The Steam Workshop item IDs currently visible in the library, mapped
+    /// to the folder/file they live at. Local projects and custom folders
+    /// have no `431960` path and are skipped.
+    pub(crate) fn workshop_path_map(&self) -> std::collections::BTreeMap<String, PathBuf> {
+        let mut map = std::collections::BTreeMap::new();
+        for video in &self.videos {
+            if let Some(id) = crate::workshop_meta::workshop_id_for_path(video) {
+                map.entry(id).or_insert_with(|| video.clone());
+            }
+        }
+        map
+    }
+
+    /// Fetches public Steam Workshop details (tags, creator, update and
+    /// removed state) for the selected item or the whole library. Runs off
+    /// the UI thread; no item files are requested or downloaded.
+    pub(crate) fn fetch_workshop_details(&mut self, selected_only: bool, cx: &mut Context<Self>) {
+        if self.workshop_fetching {
+            return;
+        }
+        let paths = if selected_only {
+            let mut map = std::collections::BTreeMap::new();
+            if let Some(path) = self.selected.and_then(|index| self.videos.get(index).cloned())
+                && let Some(id) = crate::workshop_meta::workshop_id_for_path(&path)
+            {
+                map.insert(id, path);
+            }
+            map
+        } else {
+            self.workshop_path_map()
+        };
+        if paths.is_empty() {
+            self.toast(crate::i18n::t("No Steam Workshop items in your library"), cx);
+            return;
+        }
+        self.workshop_fetching = true;
+        cx.notify();
+        let ids: Vec<String> = paths.keys().cloned().collect();
+        let cached = self.workshop_meta.clone();
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_executor()
+                .spawn(async move { crate::workshop_meta::refresh(&cached, &ids, &paths) })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                this.workshop_fetching = false;
+                match result {
+                    Ok(store) => {
+                        this.workshop_meta = store;
+                        crate::state::save_workshop_meta(&this.workshop_meta);
+                        this.toast(crate::i18n::t("Workshop details saved"), cx);
+                    }
+                    Err(_) => {
+                        this.toast(
+                            crate::i18n::t("Couldn't reach Steam. Try again when you're online."),
+                            cx,
+                        );
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
     /// Shell integration for a seamless logon (issue #5): the first Apply turns
     /// autostart on, so after a reboot the wallpaper comes up on its own instead
     /// of a plain desktop until the studio is opened. A switch-off in the
@@ -5482,6 +5555,25 @@ impl Render for Studio {
                         .as_ref()
                         .map(|pl| pl.paused)
                         .unwrap_or(false);
+                    let workshop_badge = crate::workshop_meta::workshop_id_for_path(video)
+                        .and_then(|id| self.workshop_meta.items.get(&id))
+                        .and_then(|item| {
+                            if item.is_removed() {
+                                Some((
+                                    "Removed",
+                                    Hsla {
+                                        h: 0.0,
+                                        s: 0.78,
+                                        l: 0.62,
+                                        a: 1.0,
+                                    },
+                                ))
+                            } else if item.has_update() {
+                                Some(("Update", accent))
+                            } else {
+                                None
+                            }
+                        });
                     let group_name =
                         gpui::SharedString::from(format!("libtile-{i}"));
                     let tile = div()
@@ -5559,6 +5651,25 @@ impl Render for Studio {
                                     format!("{} · {size}", crate::i18n::t(state::kind_badge(video))),
                                 )),
                         )
+                        .when(workshop_badge.is_some(), |tile| {
+                            let (label, color) = workshop_badge.unwrap();
+                            tile.child(
+                                div()
+                                    .id(("tile-workshop", i))
+                                    .absolute()
+                                    .top(px(26.))
+                                    .left(px(6.))
+                                    .px(px(6.))
+                                    .py(px(1.))
+                                    .rounded(px(4.))
+                                    .bg(Hsla { h: 0.0, s: 0.0, l: 0.0, a: 0.74 })
+                                    .border_1()
+                                    .border_color(Hsla { a: 0.55, h: color.h, s: color.s, l: color.l })
+                                    .text_size(px(10.))
+                                    .text_color(color)
+                                    .child(crate::i18n::t(label).to_string()),
+                            )
+                        })
                         .child(
                             // bottom scrim + live dot + name (frame-rust footer)
                             div()
@@ -5729,6 +5840,25 @@ impl Render for Studio {
                         );
                     return tile.into_any_element();
                 }
+                let workshop_badge = crate::workshop_meta::workshop_id_for_path(video)
+                    .and_then(|id| self.workshop_meta.items.get(&id))
+                    .and_then(|item| {
+                        if item.is_removed() {
+                            Some((
+                                "Removed",
+                                Hsla {
+                                    h: 0.0,
+                                    s: 0.78,
+                                    l: 0.62,
+                                    a: 1.0,
+                                },
+                            ))
+                        } else if item.has_update() {
+                            Some(("Update", accent))
+                        } else {
+                            None
+                        }
+                    });
                 let row = h_flex()
                     .id(("librow", i))
                     .relative()
@@ -5777,6 +5907,21 @@ impl Render for Studio {
                                     }),
                             ),
                     )
+                    .when(workshop_badge.is_some(), |row| {
+                        let (label, color) = workshop_badge.unwrap();
+                        row.child(
+                            div()
+                                .flex_none()
+                                .px_2()
+                                .py(px(1.))
+                                .rounded(px(4.))
+                                .border_1()
+                                .border_color(Hsla { a: 0.55, h: color.h, s: color.s, l: color.l })
+                                .text_xs()
+                                .text_color(color)
+                                .child(crate::i18n::t(label).to_string()),
+                        )
+                    })
                     .on_click(cx.listener(move |this, ev: &ClickEvent, _, cx| {
                         this.selected = Some(i);
                         if ev.click_count() >= 2 {
