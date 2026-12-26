@@ -2142,37 +2142,14 @@ pub fn save_web_props(
 /// `properties` in project.json, sorted by their `order` field (or name),
 /// returned as (name, definition object).
 pub fn web_property_defs(project_dir: &Path) -> Vec<(String, serde_json::Value)> {
-    if !project_dir.is_dir() {
-        return Vec::new();
-    }
-    let Ok(text) = std::fs::read_to_string(project_dir.join("project.json")) else {
-        return Vec::new();
-    };
-    let Ok(doc) = serde_json::from_str::<serde_json::Value>(&text) else {
-        return Vec::new();
-    };
-    let Some(props) = doc.get("properties").and_then(|p| p.as_object()) else {
-        return Vec::new();
-    };
-    let mut list: Vec<(i64, String, serde_json::Value)> = props
-        .iter()
-        .map(|(name, def)| {
-            let order = def.get("order").and_then(|o| o.as_i64()).unwrap_or(0);
-            (order, name.clone(), def.clone())
-        })
-        .collect();
-    list.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
-    list.into_iter().map(|(_, name, def)| (name, def)).collect()
+    crate::we_props::property_defs(project_dir)
 }
 
 /// A WE project file's user properties as string keys for the engine
 /// (`web-properties` for web pages, `scene-properties` for scenes): the map
 /// is the value-only shape the shim puts straight into `applyUserProperties`.
 pub fn web_property_defaults(project_dir: &Path) -> serde_json::Map<String, serde_json::Value> {
-    web_property_defs(project_dir)
-        .into_iter()
-        .filter_map(|(name, def)| def.get("value").cloned().map(|v| (name, v)))
-        .collect()
+    crate::we_props::property_defaults(project_dir)
 }
 
 /// The best available preview image for a web project folder: the names
