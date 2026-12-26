@@ -254,6 +254,9 @@ pub(crate) fn inspector_cards(&self, p: &Palette, cx: &mut Context<Self>) -> Vec
         if let Some(card) = self.wallpaper_properties_card(p, cx) {
             out.push(card);
         }
+        if let Some(card) = self.scene_options_card(p, cx) {
+            out.push(card);
+        }
         // ---- Motion ----
         out.push(Self::settings_section(p, "Motion"));
         out.push(Self::settings_card(

@@ -544,6 +544,24 @@ pub(crate) struct Studio {
     /// property name it is editing.
     pub(crate) web_prop_state: Entity<InputState>,
     pub(crate) web_prop_editing: Option<String>,
+    /// Scene options (scene.json general overrides) saved by the inspector,
+    /// keyed by canonical project folder path (scene-options.json).
+    pub(crate) scene_options: std::collections::BTreeMap<
+        String,
+        serde_json::Map<String, serde_json::Value>,
+    >,
+    /// Inspector > Scene options inline colour field and the key it edits.
+    pub(crate) scene_opt_state: Entity<InputState>,
+    pub(crate) scene_opt_editing: Option<String>,
+    /// Sliders made on demand for a scene's options, keyed by canonical
+    /// project folder and option key.
+    pub(crate) scene_opt_sliders:
+        std::collections::HashMap<(String, String), Entity<SliderState>>,
+    /// Debounced scene-option send, separate from user-property sends so a
+    /// slider does not rebuild the scene twice or send another project's map.
+    pub(crate) scene_opt_send_later: Option<PathBuf>,
+    pub(crate) scene_opt_send_gen: u64,
+    _scene_opt_sub: Subscription,
     /// Web property changed via a segment pick (whose pick closure has no
     /// context); render sends it to the engine on the next frame.
     pub(crate) web_prop_send: Option<PathBuf>,
@@ -1007,6 +1025,16 @@ impl Studio {
             cx.new(|cx| InputState::new(window, cx).placeholder(crate::i18n::t("Property value")));
         let web_prop_sub = cx.subscribe(
             &web_prop_state,
+            |this, input, ev: &InputEvent, cx| {
+                if matches!(ev, InputEvent::PressEnter { .. } | InputEvent::Blur) {
+                    this.commit_state(&input, cx);
+                }
+            },
+        );
+        let scene_opt_state =
+            cx.new(|cx| InputState::new(window, cx).placeholder(crate::i18n::t("Property value")));
+        let scene_opt_sub = cx.subscribe(
+            &scene_opt_state,
             |this, input, ev: &InputEvent, cx| {
                 if matches!(ev, InputEvent::PressEnter { .. } | InputEvent::Blur) {
                     this.commit_state(&input, cx);
@@ -1511,6 +1539,13 @@ impl Studio {
             web_props: crate::state::load_web_props(),
             web_prop_state,
             web_prop_editing: None,
+            scene_options: crate::state::load_scene_options(),
+            scene_opt_state,
+            scene_opt_editing: None,
+            scene_opt_sliders: std::collections::HashMap::new(),
+            scene_opt_send_later: None,
+            scene_opt_send_gen: 0,
+            _scene_opt_sub: scene_opt_sub,
             web_prop_send: None,
             web_prop_sliders: std::collections::HashMap::new(),
             web_prop_groups_open: std::collections::HashSet::new(),
@@ -1998,6 +2033,10 @@ impl Studio {
             }
             return;
         }
+        if id == self.scene_opt_state.entity_id() {
+            self.commit_scene_option_color(&typed, cx);
+            return;
+        }
         if id == self.web_prop_state.entity_id() {
             self.commit_web_prop(&typed, cx);
             return;
@@ -2145,6 +2184,51 @@ impl Studio {
                     }
                     Ok::<(), String>(())
                 })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                if let Err(e) = res {
+                    this.note = Some(format!("{fail_text}: {e}"));
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// Sends the selected scene's `scene.json` general overrides to the live
+    /// scene renderer. Only while that scene is the one playing, so editing a
+    /// selected wallpaper that has not been applied cannot change another.
+    pub(crate) fn send_scene_options(&self, dir: &Path, cx: &mut Context<Self>) {
+        if crate::state::media_kind(dir) != "scene" || !dir.is_dir() {
+            return;
+        }
+        let canonical = |path: &Path| {
+            std::fs::canonicalize(path)
+                .unwrap_or_else(|_| path.to_path_buf())
+                .to_string_lossy()
+                .trim_start_matches("\\\\?\\")
+                .to_ascii_lowercase()
+        };
+        let target = canonical(dir);
+        let playing = self
+            .playing
+            .as_ref()
+            .map(|now| canonical(Path::new(&now.path)))
+            .unwrap_or_default();
+        if playing != target {
+            return;
+        }
+        let key = std::fs::canonicalize(dir)
+            .map(|p| p.to_string_lossy().into_owned())
+            .unwrap_or_else(|_| dir.to_string_lossy().into_owned());
+        let payload = serde_json::Value::Object(
+            self.scene_options.get(&key).cloned().unwrap_or_default(),
+        );
+        let fail_text = crate::i18n::t("Scene options failed");
+        cx.spawn(async move |this, cx| {
+            let res = cx
+                .background_executor()
+                .spawn(async move { engine::send_config("scene-options", Some(&payload)) })
                 .await;
             let _ = this.update(cx, |this, cx| {
                 if let Err(e) = res {
@@ -3968,6 +4052,7 @@ impl Studio {
                 this.sync_monitor_assignments(cx);
                 if let Some(dir) = &web_dir {
                     this.send_web_props(dir, cx);
+                    this.send_scene_options(dir, cx);
                 }
             });
         })
@@ -5154,6 +5239,7 @@ impl Render for Studio {
             }
         }
         self.ensure_web_prop_sliders(cx);
+        self.ensure_scene_option_sliders(cx);
         if let Some((ox, oy, nx, ny)) = self.widget_field_sync.take() {
             // Only overwrite a field the user is not mid-typing in: its
             // text still equals the value adoption replaced.

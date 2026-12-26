@@ -80,7 +80,7 @@ fn rgb_hsla(r: f32, g: f32, b: f32, alpha: f32) -> Hsla {
     color
 }
 
-fn we_color(value: &serde_json::Value, alpha: f32) -> Hsla {
+pub(crate) fn we_color(value: &serde_json::Value, alpha: f32) -> Hsla {
     let (r, g, b) = we_props::color_rgb(value).unwrap_or((0.0, 0.0, 0.0));
     rgb_hsla(r, g, b, alpha)
 }
