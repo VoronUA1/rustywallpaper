@@ -199,6 +199,7 @@ pub(crate) struct SceneSession {
     paths: Vec<PathBuf>,
     viewport: (u32, u32),
     overrides: BTreeMap<String, serde_json::Value>,
+    scene_options: BTreeMap<String, serde_json::Value>,
     media_rev: u64,
     period: Duration,
     /// Seconds shown so far. An `f32` would stand still after a week.
@@ -317,6 +318,7 @@ fn build_renderer(
     format: wgpu::TextureFormat,
     viewport: (u32, u32),
     overrides: &BTreeMap<String, serde_json::Value>,
+    scene_options: &BTreeMap<String, serde_json::Value>,
 ) -> Result<Painter> {
     if is_shader_path(&path.to_string_lossy()) {
         // The file may have changed since it was chosen.
@@ -327,7 +329,8 @@ fn build_renderer(
     }
     let assets = SceneAssetSource::open(path, None)
         .map_err(|e| Error::new(format!("scene wallpaper: {e}")))?
-        .with_user_property_overrides(overrides.clone());
+        .with_user_property_overrides(overrides.clone())
+        .with_scene_option_overrides(scene_options.clone());
     SceneRenderer::load_for_viewport_with_quality(
         gpu,
         &assets,
@@ -411,7 +414,14 @@ impl SceneSession {
         };
         let mut renderers = Vec::new();
         for path in &paths {
-            let renderer = build_renderer(&gpu, path, format, (max_w, max_h), &BTreeMap::new())?;
+            let renderer = build_renderer(
+                &gpu,
+                path,
+                format,
+                (max_w, max_h),
+                &BTreeMap::new(),
+                &BTreeMap::new(),
+            )?;
             if let Painter::Shader(shader) = &renderer {
                 for target in scene_targets.iter().filter(|t| path == Path::new(&t.assignment.path)) {
                     let (width, height) = size_of(target);
@@ -457,6 +467,7 @@ impl SceneSession {
             paths,
             viewport: (max_w, max_h),
             overrides: BTreeMap::new(),
+            scene_options: BTreeMap::new(),
             media_rev: 0,
             period: Duration::from_micros(1_000_000 / u64::from(fps.max(1))),
             elapsed: 0.0,
@@ -542,6 +553,18 @@ impl SceneSession {
     /// (frame-render reads user properties at load time).
     pub(crate) fn apply_user_properties(&mut self, props: BTreeMap<String, serde_json::Value>) {
         self.overrides = props;
+        self.rebuild_renderers();
+    }
+
+    /// Rebuilds the renderers with new Scene options (bloom, fog, camera).
+    pub(crate) fn apply_scene_options(&mut self, options: BTreeMap<String, serde_json::Value>) {
+        self.scene_options = options;
+        self.rebuild_renderers();
+    }
+
+    fn rebuild_renderers(&mut self) {
+        let overrides = self.overrides.clone();
+        let scene_options = self.scene_options.clone();
         for index in 0..self.paths.len() {
             if matches!(self.renderers[index], Painter::Shader(_)) {
                 continue;
@@ -552,7 +575,8 @@ impl SceneSession {
                 &path,
                 self.format,
                 self.viewport,
-                &self.overrides,
+                &overrides,
+                &scene_options,
             ) {
                 self.renderers[index] = renderer;
             }

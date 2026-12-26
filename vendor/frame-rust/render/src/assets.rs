@@ -19,6 +19,7 @@ pub struct SceneAssetSource {
     scene_dir: Option<PathBuf>,
     we_assets_dir: Option<PathBuf>,
     property_overrides: std::collections::BTreeMap<String, serde_json::Value>,
+    scene_options: std::collections::BTreeMap<String, serde_json::Value>,
 }
 
 impl SceneAssetSource {
@@ -55,6 +56,7 @@ impl SceneAssetSource {
             scene_dir,
             we_assets_dir,
             property_overrides: std::collections::BTreeMap::new(),
+            scene_options: std::collections::BTreeMap::new(),
         })
     }
 
@@ -70,6 +72,7 @@ impl SceneAssetSource {
             scene_dir,
             we_assets_dir,
             property_overrides: std::collections::BTreeMap::new(),
+            scene_options: std::collections::BTreeMap::new(),
         }
     }
 
@@ -81,6 +84,23 @@ impl SceneAssetSource {
     ) -> Self {
         self.property_overrides = overrides;
         self
+    }
+
+    /// Applies the inspector's Scene options (bloom, fog, camera) on top of
+    /// the project's own `scene.json` general block.
+    #[must_use]
+    pub fn with_scene_option_overrides(
+        mut self,
+        overrides: std::collections::BTreeMap<String, serde_json::Value>,
+    ) -> Self {
+        self.scene_options = overrides;
+        self
+    }
+
+    /// Scene-option overrides to merge into the parsed `scene.json`.
+    #[must_use]
+    pub fn scene_options(&self) -> &std::collections::BTreeMap<String, serde_json::Value> {
+        &self.scene_options
     }
 
     /// Returns the resolved user Wallpaper Engine `assets/` directory, if found.

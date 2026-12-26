@@ -3,6 +3,7 @@
 
 pub mod animated_color;
 pub mod assets;
+pub mod bone_physics;
 pub mod compare;
 pub mod context;
 pub mod error;

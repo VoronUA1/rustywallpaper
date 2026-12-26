@@ -31,6 +31,7 @@ use crate::assets::SceneAssetSource;
 use crate::context::GpuContext;
 use crate::error::{RenderError, Result, SurfaceAcquireFailure};
 use crate::particles::{ParticleFrameContext, ParticleLayer};
+use crate::bone_physics::{PhysicsFrame, PhysicsSettings};
 use crate::puppet::PuppetRig;
 use crate::text::TextQuadRenderer;
 use crate::texture::GpuTexture;
@@ -256,6 +257,10 @@ struct BloomParams {
     threshold: f32,
     strength: f32,
     tint: vec4<f32>,
+    feather: f32,
+    scatter: f32,
+    iterations: f32,
+    _pad: f32,
 };
 
 @group(0) @binding(0) var src_tex: texture_2d<f32>;
@@ -284,15 +289,27 @@ fn vs_main(@builtin(vertex_index) idx: u32) -> VsOut {
 fn bright_sample(uv: vec2<f32>, thresh: f32) -> vec3<f32> {
     let c = textureSample(src_tex, src_smp, uv).rgb;
     let lum = dot(c, vec3<f32>(0.2126, 0.7152, 0.0722));
-    let knee = 0.25;
+    let knee = max(params.feather, 0.0001);
     let soft = clamp((lum - thresh + knee) / (2.0 * knee), 0.0, 1.0);
     let contrib = max(lum - thresh, soft * soft * knee) / max(lum, 1e-4);
     return c * contrib;
 }
 
+fn blur_sample(uv: vec2<f32>, step: vec2<f32>) -> vec3<f32> {
+    let spread = 1.0 + 0.12 * (clamp(params.iterations, 1.0, 8.0) - 1.0) * max(params.scatter, 0.25);
+    let s = step * spread;
+    var acc = textureSample(src_tex, src_smp, uv).rgb * 0.227027;
+    acc += (textureSample(src_tex, src_smp, uv + s * 1.384615).rgb
+          + textureSample(src_tex, src_smp, uv - s * 1.384615).rgb) * 0.316216;
+    acc += (textureSample(src_tex, src_smp, uv + s * 3.230769).rgb
+          + textureSample(src_tex, src_smp, uv - s * 3.230769).rgb) * 0.070270;
+    return acc;
+}
+
 @fragment
 fn fs_extract_h(in: VsOut) -> @location(0) vec4<f32> {
-    let step = params.dir_step;
+    let spread = 1.0 + 0.12 * (clamp(params.iterations, 1.0, 8.0) - 1.0) * max(params.scatter, 0.25);
+    let step = params.dir_step * spread;
     let th = params.threshold;
     var acc = bright_sample(in.uv, th) * 0.227027;
     acc += (bright_sample(in.uv + step * 1.384615, th) + bright_sample(in.uv - step * 1.384615, th)) * 0.316216;
@@ -301,14 +318,80 @@ fn fs_extract_h(in: VsOut) -> @location(0) vec4<f32> {
 }
 
 @fragment
+fn fs_blur_dir(in: VsOut) -> @location(0) vec4<f32> {
+    return vec4<f32>(blur_sample(in.uv, params.dir_step), 1.0);
+}
+
+@fragment
 fn fs_blur_v_add(in: VsOut) -> @location(0) vec4<f32> {
-    let step = params.dir_step;
-    var acc = textureSample(src_tex, src_smp, in.uv).rgb * 0.227027;
-    acc += (textureSample(src_tex, src_smp, in.uv + step * 1.384615).rgb
-          + textureSample(src_tex, src_smp, in.uv - step * 1.384615).rgb) * 0.316216;
-    acc += (textureSample(src_tex, src_smp, in.uv + step * 3.230769).rgb
-          + textureSample(src_tex, src_smp, in.uv - step * 3.230769).rgb) * 0.070270;
+    let acc = blur_sample(in.uv, params.dir_step);
     return vec4<f32>(acc * params.tint.rgb * params.strength, 0.0);
+}
+"#;
+
+/// Full-screen 3D fog composite: applies Wallpaper Engine distance and height fog
+/// to the depth-bearing scene colour before the final output.
+const SCENE_FOG_WGSL: &str = r#"
+struct FogUniforms {
+    inv_vp: mat4x4<f32>,
+    eye: vec4<f32>,
+    dist_color: vec4<f32>,
+    dist_params: vec4<f32>,
+    height_color: vec4<f32>,
+    height_params: vec4<f32>,
+};
+
+@group(0) @binding(0) var scene_tex: texture_2d<f32>;
+@group(0) @binding(1) var scene_smp: sampler;
+@group(0) @binding(2) var depth_tex: texture_depth_2d;
+@group(0) @binding(3) var<uniform> fog: FogUniforms;
+
+struct VsOut {
+    @builtin(position) pos: vec4<f32>,
+    @location(0) uv: vec2<f32>,
+};
+
+@vertex
+fn vs_main(@builtin(vertex_index) idx: u32) -> VsOut {
+    var positions = array<vec2<f32>, 3>(
+        vec2<f32>(-1.0, -3.0),
+        vec2<f32>(-1.0,  1.0),
+        vec2<f32>( 3.0,  1.0),
+    );
+    let p = positions[idx];
+    var out: VsOut;
+    out.pos = vec4<f32>(p, 0.0, 1.0);
+    out.uv = vec2<f32>(p.x * 0.5 + 0.5, 0.5 - p.y * 0.5);
+    return out;
+}
+
+@fragment
+fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
+    let colour = textureSample(scene_tex, scene_smp, in.uv);
+    let depth = textureLoad(depth_tex, vec2<i32>(in.pos.xy), 0);
+    if (depth >= 0.99999) {
+        return colour;
+    }
+    let ndc = vec4<f32>(in.uv.x * 2.0 - 1.0, 1.0 - in.uv.y * 2.0, depth, 1.0);
+    let world = fog.inv_vp * ndc;
+    let pos = world.xyz / max(world.w, 1e-6);
+    var rgb = colour.rgb;
+    if (fog.dist_color.w > 0.5) {
+        let span = max(fog.dist_params.y - fog.dist_params.x, 1e-4);
+        let t = clamp((length(pos - fog.eye.xyz) - fog.dist_params.x) / span, 0.0, 1.0);
+        let density = clamp(mix(fog.dist_params.z, fog.dist_params.w, t), 0.0, 1.0);
+        rgb = mix(rgb, fog.dist_color.rgb, density);
+    }
+    if (fog.height_color.w > 0.5) {
+        let span = fog.height_params.y - fog.height_params.x;
+        var t = 1.0;
+        if (abs(span) > 1e-4) {
+            t = clamp((pos.y - fog.height_params.x) / span, 0.0, 1.0);
+        }
+        let density = clamp(mix(fog.height_params.z, fog.height_params.w, t), 0.0, 1.0);
+        rgb = mix(rgb, fog.height_color.rgb, density);
+    }
+    return vec4<f32>(rgb, colour.a);
 }
 "#;
 
@@ -883,6 +966,32 @@ enum PassTarget {
     SceneOutput,
     /// Draw directly into the final presentation `target_view` (eliminates `scene_blit`).
     FinalSwapchain,
+}
+
+/// `general.camerashake*`: a small deterministic camera pan per frame.
+#[derive(Debug, Clone, Copy)]
+struct CameraShake {
+    speed: f32,
+    amplitude: f32,
+    roughness: f32,
+}
+
+impl CameraShake {
+    /// Two independent noise channels for X/Y at `time_sec`.
+    fn offset(self, time_sec: f32) -> (f32, f32) {
+        let t = time_sec * self.speed.max(0.01);
+        let rough = self.roughness.clamp(0.0, 2.0);
+        let sample = |phase: f32, seed: f32| {
+            let smooth = (t * 7.0 + phase).sin() * 0.65 + (t * 13.3 + phase * 1.7).sin() * 0.35;
+            let grain = (t * 41.0 + seed).sin() * 0.14 * rough
+                + (t * 67.0 + seed * 0.7).sin() * 0.06 * rough;
+            (smooth + grain) / (1.0 + 0.1 * rough)
+        };
+        (
+            sample(0.0, 1.37) * self.amplitude * 0.02,
+            sample(2.1, 4.11) * self.amplitude * 0.02,
+        )
+    }
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -1598,6 +1707,15 @@ struct SceneBlitPass {
     bind_group: wgpu::BindGroup,
 }
 
+struct SceneFogPass {
+    pipeline: wgpu::RenderPipeline,
+    layout: wgpu::BindGroupLayout,
+    sampler: wgpu::Sampler,
+    ubo: wgpu::Buffer,
+    height_color: [f32; 4],
+    height_params: [f32; 4],
+}
+
 struct SceneBloomPass {
     bloom_rt: Arc<GpuTexture>,
     extract_h_pipeline: wgpu::RenderPipeline,
@@ -1864,10 +1982,12 @@ pub struct SceneRenderer {
     skylight_color: [f32; 3],
     fog_distance_color: [f32; 3],
     fog_distance_params: [f32; 4],
+    physics: PhysicsSettings,
     lights: Vec<SceneLight>,
     parallax_enabled: bool,
     parallax_amount: f32,
     parallax_mouse_influence: f32,
+    camera_shake: Option<CameraShake>,
     target_format: wgpu::TextureFormat,
     has_depth: bool,
     depth_target: RefCell<Option<DepthTarget>>,
@@ -1879,6 +1999,7 @@ pub struct SceneRenderer {
     scene_rt: Option<Arc<GpuTexture>>,
     refract_bg_rt: Option<Arc<GpuTexture>>,
     scene_blit: Option<SceneBlitPass>,
+    scene_fog: Option<SceneFogPass>,
     scene_bloom: Option<SceneBloomPass>,
     nodes: Vec<SceneNode>,
     node_doc_indices: Vec<usize>,
@@ -1982,8 +2103,12 @@ impl SceneRenderer {
         let scene_text = assets
             .read_scene_json()
             .ok_or_else(|| RenderError::SceneAsset("scene.json not found".to_string()))?;
-        let doc = SceneDocument::parse_str(&scene_text)
+        let mut doc = SceneDocument::parse_str(&scene_text)
             .map_err(|e| RenderError::SceneAsset(format!("parse scene.json: {e}")))?;
+        // The studio's Scene options arrive as an override map keyed by
+        // Wallpaper Engine's scene.json general names; merge before reading
+        // any camera/bloom/fog values so every pass sees the same document.
+        doc.general.apply_option_overrides(assets.scene_options());
         let user_props = assets.load_user_property_defaults();
 
         let ortho_w = doc
@@ -2140,6 +2265,36 @@ impl SceneRenderer {
             .as_ref()
             .and_then(|d| dynamic_to_f32(d, &user_props))
             .unwrap_or(0.5);
+        let camera_shake = doc
+            .general
+            .camerashake
+            .as_ref()
+            .and_then(|d| dynamic_to_bool(d, &user_props))
+            .unwrap_or(false)
+            .then(|| CameraShake {
+                speed: doc
+                    .general
+                    .camerashakespeed
+                    .as_ref()
+                    .and_then(|d| dynamic_to_f32(d, &user_props))
+                    .unwrap_or(1.0)
+                    .clamp(0.0, 5.0),
+                amplitude: doc
+                    .general
+                    .camerashakeamplitude
+                    .as_ref()
+                    .and_then(|d| dynamic_to_f32(d, &user_props))
+                    .unwrap_or(0.5)
+                    .clamp(0.0, 1.0),
+                roughness: doc
+                    .general
+                    .camerashakeroughness
+                    .as_ref()
+                    .and_then(|d| dynamic_to_f32(d, &user_props))
+                    .unwrap_or(1.0)
+                    .clamp(0.0, 2.0),
+            })
+            .filter(|shake| shake.amplitude > 0.0 && shake.speed > 0.0);
 
         let ndc_verts = build_ndc_quad();
         let ndc_quad_vb = gpu.device().create_buffer(&wgpu::BufferDescriptor {
@@ -2162,22 +2317,119 @@ impl SceneRenderer {
             .bloomstrength
             .as_ref()
             .and_then(|d| dynamic_to_f32(d, &user_props))
-            .unwrap_or(0.0)
-            .clamp(0.0, 4.0);
+            .unwrap_or(2.0)
+            .clamp(0.0, 10.0);
         let bloom_threshold = doc
             .general
             .bloomthreshold
             .as_ref()
             .and_then(|d| dynamic_to_f32(d, &user_props))
             .unwrap_or(0.65)
-            .clamp(0.0, 2.0);
+            .clamp(0.0, 1.0);
         let bloom_tint = doc
             .general
             .bloomtint
             .as_ref()
             .and_then(|d| dynamic_to_vec3(d, &user_props))
             .unwrap_or([1.0, 1.0, 1.0]);
-        let active_bloom = quality.bloom_enabled && bloom_enabled && bloom_strength > 0.01;
+        let hdr_enabled = doc.general.hdr == Some(true);
+        let hdr_threshold = doc
+            .general
+            .bloomhdrthreshold
+            .as_ref()
+            .and_then(|d| dynamic_to_f32(d, &user_props))
+            .unwrap_or(1.0)
+            .clamp(0.0, 4.0);
+        let hdr_strength = doc
+            .general
+            .bloomhdrstrength
+            .as_ref()
+            .and_then(|d| dynamic_to_f32(d, &user_props))
+            .unwrap_or(2.0)
+            .clamp(0.0, 10.0);
+        let hdr_feather = doc
+            .general
+            .bloomhdrfeather
+            .as_ref()
+            .and_then(|d| dynamic_to_f32(d, &user_props))
+            .unwrap_or(0.1)
+            .clamp(0.0, 1.0);
+        let hdr_scatter = doc
+            .general
+            .bloomhdrscatter
+            .as_ref()
+            .and_then(|d| dynamic_to_f32(d, &user_props))
+            .unwrap_or(1.619)
+            .clamp(0.0, 2.0);
+        let hdr_iterations = doc
+            .general
+            .bloomhdriterations
+            .as_ref()
+            .and_then(|d| dynamic_to_f32(d, &user_props))
+            .unwrap_or(8.0)
+            .round()
+            .clamp(1.0, 8.0);
+        let active_hdr_bloom = quality.bloom_enabled && bloom_enabled && hdr_enabled;
+        let active_bloom = active_hdr_bloom
+            || (quality.bloom_enabled && bloom_enabled && !hdr_enabled && bloom_strength > 0.01);
+
+        let fog_height_enabled = doc.general.fogheight == Some(true);
+        let fog_height_color = doc
+            .general
+            .fogheightcolor
+            .as_ref()
+            .and_then(|d| dynamic_to_vec3(d, &user_props))
+            .unwrap_or([0.0, 0.0, 0.0]);
+        let fh_start = doc.general.fogheightstart.unwrap_or(1.0);
+        let fh_end = doc.general.fogheightend.unwrap_or(-3.0);
+        let fh_start_density = doc.general.fogheightstartdensity.unwrap_or(0.0);
+        let fh_end_density = doc.general.fogheightenddensity.unwrap_or(1.0);
+        let fog_height_params = [
+            fh_start,
+            fh_end - fh_start,
+            fh_start_density,
+            fh_end_density - fh_start_density,
+        ];
+        let active_fog = fog_height_enabled && has_depth;
+        let gravity_direction = doc
+            .general
+            .gravitydirection
+            .as_ref()
+            .and_then(|d| dynamic_to_vec3(d, &user_props))
+            .unwrap_or([0.0, -1.0, 0.0]);
+        let gravity_strength = doc
+            .general
+            .gravitystrength
+            .as_ref()
+            .and_then(|d| dynamic_to_f32(d, &user_props))
+            .unwrap_or(1.0);
+        let wind_direction = doc
+            .general
+            .winddirection
+            .as_ref()
+            .and_then(|d| dynamic_to_vec3(d, &user_props))
+            .unwrap_or([0.707, 0.707, 0.0]);
+        let wind_strength = doc
+            .general
+            .windstrength
+            .as_ref()
+            .and_then(|d| dynamic_to_f32(d, &user_props))
+            .unwrap_or(1.0);
+        let wind_enabled = doc
+            .general
+            .windenabled
+            .as_ref()
+            .is_some_and(|enabled| *enabled);
+        let physics = PhysicsSettings {
+            gravity: [
+                gravity_direction[0] * gravity_strength,
+                gravity_direction[1] * gravity_strength,
+                gravity_direction[2] * gravity_strength,
+            ],
+            wind_enabled,
+            wind_direction,
+            wind_strength,
+        };
 
         let needs_reflection = quality.reflections_enabled
             && doc
@@ -2217,6 +2469,7 @@ impl SceneRenderer {
 
         // Determine if any visible fullscreen composition layer (or scene bloom / planar reflection / refractive particle) requires `scene_rt`.
         let needs_scene_rt = active_bloom
+            || active_fog
             || needs_reflection
             || needs_refract_particles
             || doc.objects.iter().any(|obj| {
@@ -3681,6 +3934,7 @@ impl SceneRenderer {
             // be toggled invisible at runtime via dynamic layer scripts!
             let direct_swapchain_final = scene_rt.is_some()
                 && !active_bloom
+                && !active_fog
                 && initial_visible
                 && !has_dynamic_layer_scripts
                 && last_drawable_idx == Some(idx)
@@ -4381,14 +4635,39 @@ impl SceneRenderer {
         } else {
             None
         };
+        let scene_fog = if active_fog && let Some(rt) = &scene_rt {
+            Some(create_scene_fog_pass(
+                gpu,
+                rt,
+                target_format,
+                fog_height_color,
+                fog_height_params,
+            ))
+        } else {
+            None
+        };
+        let (b_threshold, b_strength, b_feather, b_scatter, b_iterations) = if active_hdr_bloom {
+            (
+                hdr_threshold,
+                hdr_strength,
+                hdr_feather,
+                hdr_scatter,
+                hdr_iterations,
+            )
+        } else {
+            (bloom_threshold, bloom_strength, 0.05, 1.0, 1.0)
+        };
         let scene_bloom = if active_bloom && let Some(rt) = &scene_rt {
             Some(create_scene_bloom_pass(
                 gpu,
                 rt,
                 target_format,
-                bloom_threshold,
-                bloom_strength,
+                b_threshold,
+                b_strength,
                 bloom_tint,
+                b_feather,
+                b_scatter,
+                b_iterations,
             ))
         } else {
             None
@@ -4503,10 +4782,12 @@ impl SceneRenderer {
             skylight_color,
             fog_distance_color,
             fog_distance_params,
+            physics,
             lights,
             parallax_enabled,
             parallax_amount,
             parallax_mouse_influence,
+            camera_shake,
             target_format,
             has_depth,
             depth_target: RefCell::new(None),
@@ -4518,6 +4799,7 @@ impl SceneRenderer {
             scene_rt,
             refract_bg_rt,
             scene_blit,
+            scene_fog,
             scene_bloom,
             nodes,
             node_doc_indices,
@@ -4603,6 +4885,7 @@ impl SceneRenderer {
             || !self.dynamic_nodes.borrow().is_empty()
             || self.parallax_enabled
             || self.camera_path.is_some()
+            || self.camera_shake.is_some()
             || self.uses_audio
             || self.uses_media
             || self.uses_pointer_buttons
@@ -5249,8 +5532,12 @@ impl SceneRenderer {
         vis_w /= self.zoom;
         vis_h /= self.zoom;
 
-        let cx = self.ortho_width * 0.5;
-        let cy = self.ortho_height * 0.5;
+        let shake = self
+            .camera_shake
+            .map(|shake| shake.offset(time_sec))
+            .unwrap_or((0.0, 0.0));
+        let cx = self.ortho_width * (0.5 + shake.0);
+        let cy = self.ortho_height * (0.5 + shake.1);
         let parallax_dx = if self.parallax_enabled {
             (mouse_x - 0.5)
                 * self.parallax_amount
@@ -5291,10 +5578,52 @@ impl SceneRenderer {
                 near_z,
                 far_z,
             } => {
-                let (act_eye, act_center, act_up) = self
+                let (mut act_eye, mut act_center, act_up) = self
                     .camera_path
                     .as_ref()
                     .map_or((eye, center, up), |path| path.evaluate(time_sec));
+                if let Some(shake) = self.camera_shake {
+                    // Pan both eye and target by the same small offset so the
+                    // view rotates slightly instead of changing perspective.
+                    let (sx, sy) = shake.offset(time_sec);
+                    let f_raw = [
+                        act_center[0] - act_eye[0],
+                        act_center[1] - act_eye[1],
+                        act_center[2] - act_eye[2],
+                    ];
+                    let dist = (f_raw[0] * f_raw[0]
+                        + f_raw[1] * f_raw[1]
+                        + f_raw[2] * f_raw[2])
+                        .sqrt()
+                        .max(1e-3);
+                    let f = [f_raw[0] / dist, f_raw[1] / dist, f_raw[2] / dist];
+                    let r_raw = [
+                        f[1] * act_up[2] - f[2] * act_up[1],
+                        f[2] * act_up[0] - f[0] * act_up[2],
+                        f[0] * act_up[1] - f[1] * act_up[0],
+                    ];
+                    let r_len = (r_raw[0] * r_raw[0] + r_raw[1] * r_raw[1] + r_raw[2] * r_raw[2])
+                        .sqrt()
+                        .max(1e-3);
+                    let right = [r_raw[0] / r_len, r_raw[1] / r_len, r_raw[2] / r_len];
+                    let up2 = [
+                        right[1] * f[2] - right[2] * f[1],
+                        right[2] * f[0] - right[0] * f[2],
+                        right[0] * f[1] - right[1] * f[0],
+                    ];
+                    let scale = dist * 0.02;
+                    let dx = sx * scale;
+                    let dy = sy * scale;
+                    let shift = |p: [f32; 3]| {
+                        [
+                            p[0] + right[0] * dx + up2[0] * dy,
+                            p[1] + right[1] * dx + up2[1] * dy,
+                            p[2] + right[2] * dx + up2[2] * dy,
+                        ]
+                    };
+                    act_eye = shift(act_eye);
+                    act_center = shift(act_center);
+                }
                 let eff_fov = (fov_deg / self.zoom).clamp(5.0, 160.0).to_radians();
                 let proj = Mat4::perspective_wgpu_rh(eff_fov, view_aspect, near_z, far_z);
                 let view = Mat4::look_at_rh(act_eye, act_center, act_up);
@@ -5769,7 +6098,8 @@ impl SceneRenderer {
                     sample_count: 1,
                     dimension: wgpu::TextureDimension::D2,
                     format: DEPTH_FORMAT,
-                    usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
+                    usage: wgpu::TextureUsages::RENDER_ATTACHMENT
+                        | wgpu::TextureUsages::TEXTURE_BINDING,
                     view_formats: &[],
                     texture_binding_view_dimension: None,
                 });
@@ -6318,9 +6648,21 @@ impl SceneRenderer {
                     };
 
                     if let Some(rig) = &m3d.puppet_rig {
-                        rig.evaluate_bones_std140_into(time_sec, &rig_blends, |bones| {
-                            upload_submeshes(Some(bones));
-                        });
+                        let physics_frame = PhysicsFrame {
+                            delta: if advancing { frametime } else { 0.0 },
+                            time: time_sec,
+                            object_world: model.0,
+                            projection_width: self.ortho_width,
+                            settings: self.physics,
+                        };
+                        rig.evaluate_bones_std140_with_physics_into(
+                            time_sec,
+                            &rig_blends,
+                            Some(&physics_frame),
+                            |bones| {
+                                upload_submeshes(Some(bones));
+                            },
+                        );
                     } else {
                         upload_submeshes(None);
                     }
@@ -6941,9 +7283,21 @@ impl SceneRenderer {
                 }
                 let alphas_opt =
                     (!bone_alphas_buf.is_empty()).then_some(bone_alphas_buf.as_slice());
-                rig.evaluate_bones_std140_into(time_sec, &puppet_blend_overrides, |bones| {
-                    run_passes(Some(bones), alphas_opt);
-                });
+                let physics_frame = PhysicsFrame {
+                    delta: if advancing { frametime } else { 0.0 },
+                    time: time_sec,
+                    object_world: model.0,
+                    projection_width: self.ortho_width,
+                    settings: self.physics,
+                };
+                rig.evaluate_bones_std140_with_physics_into(
+                    time_sec,
+                    &puppet_blend_overrides,
+                    Some(&physics_frame),
+                    |bones| {
+                        run_passes(Some(bones), alphas_opt);
+                    },
+                );
             } else {
                 run_passes(None, None);
             }
@@ -6968,8 +7322,84 @@ impl SceneRenderer {
             self.clear_color,
         );
 
-        // If the scene rendered into `scene_rt` for composition layers, blit to `target_view`.
-        if let Some(blit) = &self.scene_blit {
+        // Height fog composites the depth-bearing scene directly to the output when active;
+        // otherwise the plain blit copies `scene_rt` through unchanged.
+        if let Some(fog) = &self.scene_fog
+            && let Some(rt) = &self.scene_rt
+            && let Some(depth) = depth_ref.as_ref()
+        {
+            let inv_vp = vp.invert().unwrap_or(Mat4::identity());
+            let mut data = Vec::with_capacity(36 * 4);
+            for value in inv_vp.0 {
+                data.extend_from_slice(&value.to_le_bytes());
+            }
+            for value in [
+                eye_position[0],
+                eye_position[1],
+                eye_position[2],
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+            ] {
+                data.extend_from_slice(&value.to_le_bytes());
+            }
+            for value in fog.height_color {
+                data.extend_from_slice(&value.to_le_bytes());
+            }
+            for value in fog.height_params {
+                data.extend_from_slice(&value.to_le_bytes());
+            }
+            gpu.queue().write_buffer(&fog.ubo, 0, &data);
+            let bg = gpu.device().create_bind_group(&wgpu::BindGroupDescriptor {
+                label: Some("scene-fog-bg"),
+                layout: &fog.layout,
+                entries: &[
+                    wgpu::BindGroupEntry {
+                        binding: 0,
+                        resource: wgpu::BindingResource::TextureView(&rt.view),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 1,
+                        resource: wgpu::BindingResource::Sampler(&fog.sampler),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 2,
+                        resource: wgpu::BindingResource::TextureView(&depth.view),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 3,
+                        resource: fog.ubo.as_entire_binding(),
+                    },
+                ],
+            });
+            // SAFETY: Fullscreen triangle (`0..3`) covers 100% of `target_view` with `REPLACE`.
+            let fog_load = wgpu::LoadOp::DontCare(unsafe { wgpu::LoadOpDontCare::enabled() });
+            let mut rpass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("scene-height-fog-pass"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view: target_view,
+                    depth_slice: None,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: fog_load,
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: None,
+                occlusion_query_set: None,
+                timestamp_writes: None,
+                multiview_mask: None,
+            });
+            rpass.set_pipeline(&fog.pipeline);
+            rpass.set_bind_group(0, &bg, &[]);
+            rpass.draw(0..3, 0..1);
+        } else if let Some(blit) = &self.scene_blit {
             // SAFETY: Fullscreen triangle (`0..3`) covers 100% of `target_view` with `REPLACE`
             // blending, unconditionally overwriting every pixel.
             let blit_load = wgpu::LoadOp::DontCare(unsafe { wgpu::LoadOpDontCare::enabled() });
@@ -9978,6 +10408,112 @@ fn create_scene_blit_pass(
     }
 }
 
+fn create_scene_fog_pass(
+    gpu: &GpuContext,
+    scene_rt: &GpuTexture,
+    target_format: wgpu::TextureFormat,
+    height_color: [f32; 3],
+    height_params: [f32; 4],
+) -> SceneFogPass {
+    let device = gpu.device();
+    let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+        label: Some("scene-fog-shader"),
+        source: wgpu::ShaderSource::Wgsl(SCENE_FOG_WGSL.into()),
+    });
+    let bgl = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+        label: Some("scene-fog-bgl"),
+        entries: &[
+            wgpu::BindGroupLayoutEntry {
+                binding: 0,
+                visibility: wgpu::ShaderStages::FRAGMENT,
+                ty: wgpu::BindingType::Texture {
+                    sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                    view_dimension: wgpu::TextureViewDimension::D2,
+                    multisampled: false,
+                },
+                count: None,
+            },
+            wgpu::BindGroupLayoutEntry {
+                binding: 1,
+                visibility: wgpu::ShaderStages::FRAGMENT,
+                ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
+                count: None,
+            },
+            wgpu::BindGroupLayoutEntry {
+                binding: 2,
+                visibility: wgpu::ShaderStages::FRAGMENT,
+                ty: wgpu::BindingType::Texture {
+                    sample_type: wgpu::TextureSampleType::Depth,
+                    view_dimension: wgpu::TextureViewDimension::D2,
+                    multisampled: false,
+                },
+                count: None,
+            },
+            wgpu::BindGroupLayoutEntry {
+                binding: 3,
+                visibility: wgpu::ShaderStages::FRAGMENT,
+                ty: wgpu::BindingType::Buffer {
+                    ty: wgpu::BufferBindingType::Uniform,
+                    has_dynamic_offset: false,
+                    min_binding_size: None,
+                },
+                count: None,
+            },
+        ],
+    });
+    let pl = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+        label: Some("scene-fog-pl"),
+        bind_group_layouts: &[Some(&bgl)],
+        immediate_size: 0,
+    });
+    let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+        label: Some("scene-fog-rp"),
+        layout: Some(&pl),
+        vertex: wgpu::VertexState {
+            module: &shader,
+            entry_point: Some("vs_main"),
+            buffers: &[],
+            compilation_options: wgpu::PipelineCompilationOptions::default(),
+        },
+        fragment: Some(wgpu::FragmentState {
+            module: &shader,
+            entry_point: Some("fs_main"),
+            targets: &[Some(wgpu::ColorTargetState {
+                format: target_format,
+                blend: Some(wgpu::BlendState::REPLACE),
+                write_mask: wgpu::ColorWrites::ALL,
+            })],
+            compilation_options: wgpu::PipelineCompilationOptions::default(),
+        }),
+        primitive: wgpu::PrimitiveState::default(),
+        depth_stencil: None,
+        multisample: wgpu::MultisampleState::default(),
+        multiview_mask: None,
+        cache: None,
+    });
+    let sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+        label: Some("scene-fog-sampler"),
+        mag_filter: wgpu::FilterMode::Linear,
+        min_filter: wgpu::FilterMode::Linear,
+        ..Default::default()
+    });
+    let ubo = device.create_buffer(&wgpu::BufferDescriptor {
+        label: Some("scene-fog-ubo"),
+        size: 144,
+        usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+        mapped_at_creation: false,
+    });
+    let _ = scene_rt;
+    SceneFogPass {
+        pipeline,
+        layout: bgl,
+        sampler,
+        ubo,
+        height_color: [height_color[0], height_color[1], height_color[2], 1.0],
+        height_params,
+    }
+}
+
 fn create_scene_bloom_pass(
     gpu: &GpuContext,
     scene_rt: &GpuTexture,
@@ -9985,6 +10521,9 @@ fn create_scene_bloom_pass(
     threshold: f32,
     strength: f32,
     tint: [f32; 3],
+    feather: f32,
+    scatter: f32,
+    iterations: f32,
 ) -> SceneBloomPass {
     use wgpu::util::DeviceExt;
 
@@ -10041,8 +10580,8 @@ fn create_scene_bloom_pass(
     });
 
     // Scale `strength` gently to match WE's soft-knee bloom glow without blowing out highlights.
-    let eff_strength = (strength * 0.45).clamp(0.0, 2.0);
-    let h_params: [f32; 8] = [
+    let eff_strength = (strength * 0.45).clamp(0.0, 4.5);
+    let h_params: [f32; 12] = [
         1.5 / bw as f32,
         0.0,
         threshold,
@@ -10051,8 +10590,12 @@ fn create_scene_bloom_pass(
         tint[1],
         tint[2],
         1.0,
+        feather,
+        scatter,
+        iterations,
+        0.0,
     ];
-    let v_params: [f32; 8] = [
+    let v_params: [f32; 12] = [
         0.0,
         1.5 / bh as f32,
         threshold,
@@ -10061,9 +10604,13 @@ fn create_scene_bloom_pass(
         tint[1],
         tint[2],
         1.0,
+        feather,
+        scatter,
+        iterations,
+        0.0,
     ];
     let f32_bytes =
-        |arr: &[f32; 8]| -> Vec<u8> { arr.iter().flat_map(|v| v.to_le_bytes()).collect() };
+        |arr: &[f32; 12]| -> Vec<u8> { arr.iter().flat_map(|v| v.to_le_bytes()).collect() };
     let h_ubo = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
         label: Some("scene-bloom-h-ubo"),
         contents: &f32_bytes(&h_params),

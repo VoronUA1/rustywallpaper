@@ -14,4 +14,5 @@ pub mod pages_widgets;
 pub mod palette;
 pub mod preferences_nav;
 pub mod properties;
+pub mod scene_options;
 pub mod tip;
