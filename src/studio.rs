@@ -31,6 +31,7 @@ mod resident;
 #[allow(dead_code)]
 mod state;
 mod store;
+mod we_props;
 mod tray;
 mod tray_menu;
 mod ui;
@@ -546,6 +547,18 @@ pub(crate) struct Studio {
     /// Web property changed via a segment pick (whose pick closure has no
     /// context); render sends it to the engine on the next frame.
     pub(crate) web_prop_send: Option<PathBuf>,
+    /// Sliders made on demand for a project's numeric user properties,
+    /// keyed by canonical project folder and property name.
+    pub(crate) web_prop_sliders:
+        std::collections::HashMap<(String, String), Entity<SliderState>>,
+    /// Expanded property groups (groups start collapsed, as in Wallpaper Engine).
+    pub(crate) web_prop_groups_open: std::collections::HashSet<(String, String)>,
+    /// The combo box currently showing its options inline.
+    pub(crate) web_prop_combo_open: Option<(String, String)>,
+    /// A slider value waiting out its short quiet period before being sent
+    /// to the engine; dragging a slider must not rebuild the scene every tick.
+    pub(crate) web_prop_send_later: Option<PathBuf>,
+    pub(crate) web_prop_send_gen: u64,
     _web_prop_sub: Subscription,
     _widget_param_sub: Subscription,
     _widget_label_sub: Subscription,
@@ -1499,6 +1512,11 @@ impl Studio {
             web_prop_state,
             web_prop_editing: None,
             web_prop_send: None,
+            web_prop_sliders: std::collections::HashMap::new(),
+            web_prop_groups_open: std::collections::HashSet::new(),
+            web_prop_combo_open: None,
+            web_prop_send_later: None,
+            web_prop_send_gen: 0,
             _web_prop_sub: web_prop_sub,
             _widget_param_sub: widget_param_sub,
             _widget_label_sub: widget_label_sub,
@@ -2017,19 +2035,29 @@ impl Studio {
                 "true" | "1" | "yes" | "on"
             )),
             "slider" => {
-                let v = typed.parse::<f64>().unwrap_or(0.0);
+                let Ok(v) = typed.trim().parse::<f64>() else {
+                    return;
+                };
+                if !v.is_finite() {
+                    return;
+                }
                 let min = def
                     .as_ref()
                     .and_then(|d| d.get("min"))
                     .and_then(|m| m.as_f64())
-                    .unwrap_or(f64::MIN);
+                    .unwrap_or(0.0);
                 let max = def
                     .as_ref()
                     .and_then(|d| d.get("max"))
                     .and_then(|m| m.as_f64())
-                    .unwrap_or(f64::MAX);
+                    .unwrap_or(100.0);
+                let max = if max > min { max } else { min + 100.0 };
                 serde_json::json!(v.clamp(min, max))
             }
+            "color" => match crate::we_props::parse_color_input(typed) {
+                Some(color) => serde_json::Value::String(color),
+                None => return,
+            },
             _ => serde_json::Value::String(typed.to_string()),
         };
         self.web_props.entry(key).or_default().insert(name, value);
@@ -5124,8 +5152,15 @@ impl Render for Studio {
             self.drag_hover = false;
         }
         if let Some(dir) = self.web_prop_send.take() {
-            self.send_web_props(&dir, cx);
+            let still_selected = self
+                .selected
+                .and_then(|i| self.videos.get(i))
+                .is_some_and(|current| current == &dir);
+            if still_selected {
+                self.send_web_props(&dir, cx);
+            }
         }
+        self.ensure_web_prop_sliders(cx);
         if let Some((ox, oy, nx, ny)) = self.widget_field_sync.take() {
             // Only overwrite a field the user is not mid-typing in: its
             // text still equals the value adoption replaced.
