@@ -462,6 +462,146 @@ impl SceneGeneral {
             }
         }
     }
+
+    /// Applies the inspector's scene-option overrides on top of what the
+    /// project's `scene.json` declares. Only the Scene options the renderer
+    /// honors are read; unknown keys and malformed values leave the file's
+    /// value alone. Colors use Wallpaper Engine's `"r g b"` string form.
+    pub fn apply_option_overrides(&mut self, options: &BTreeMap<String, Value>) {
+        fn number(value: &Value) -> Option<f32> {
+            let n = match value {
+                Value::Number(n) => n.as_f64()?,
+                Value::String(s) => s.trim().parse::<f64>().ok()?,
+                _ => return None,
+            };
+            n.is_finite().then_some(n as f32)
+        }
+        fn flag(value: &Value) -> Option<bool> {
+            match value {
+                Value::Bool(b) => Some(*b),
+                Value::Number(n) => n.as_f64().map(|v| v != 0.0),
+                Value::String(s) => match s.trim().to_ascii_lowercase().as_str() {
+                    "true" | "1" | "on" => Some(true),
+                    "false" | "0" | "off" => Some(false),
+                    _ => None,
+                },
+                _ => None,
+            }
+        }
+        fn color(value: &Value) -> Option<String> {
+            let text = value.as_str()?.trim();
+            let rgb = if let Some(hex) = text.strip_prefix('#') {
+                if hex.len() != 6 || !hex.chars().all(|c| c.is_ascii_hexdigit()) {
+                    return None;
+                }
+                let channel = |range: std::ops::Range<usize>| {
+                    u8::from_str_radix(&hex[range], 16).ok().map(|v| f32::from(v) / 255.0)
+                };
+                [channel(0..2)?, channel(2..4)?, channel(4..6)?]
+            } else {
+                let mut parts = text.split_whitespace();
+                let r = parts.next()?.parse::<f32>().ok()?;
+                let g = parts.next()?.parse::<f32>().ok()?;
+                let b = parts.next()?.parse::<f32>().ok()?;
+                if parts.next().is_some() || !r.is_finite() || !g.is_finite() || !b.is_finite() {
+                    return None;
+                }
+                [r, g, b]
+            };
+            Some(format!(
+                "{:.5} {:.5} {:.5}",
+                rgb[0].clamp(0.0, 1.0),
+                rgb[1].clamp(0.0, 1.0),
+                rgb[2].clamp(0.0, 1.0)
+            ))
+        }
+        fn literal_number(v: f32) -> Option<DynamicValue> {
+            serde_json::Number::from_f64(f64::from(v))
+                .map(|n| DynamicValue::Literal(Value::Number(n)))
+        }
+        fn literal_color(v: String) -> DynamicValue {
+            DynamicValue::Literal(Value::String(v))
+        }
+        fn literal_flag(v: bool) -> DynamicValue {
+            DynamicValue::Literal(Value::Bool(v))
+        }
+
+        if let Some(v) = options.get("bloom").and_then(flag) {
+            self.bloom = Some(literal_flag(v));
+        }
+        if let Some(v) = options.get("bloomstrength").and_then(number) {
+            self.bloomstrength = literal_number(v.clamp(0.0, 10.0));
+        }
+        if let Some(v) = options.get("bloomthreshold").and_then(number) {
+            self.bloomthreshold = literal_number(v.clamp(0.0, 1.0));
+        }
+        if let Some(v) = options.get("bloomtint").and_then(color) {
+            self.bloomtint = Some(literal_color(v));
+        }
+        if let Some(v) = options.get("clearcolor").and_then(color) {
+            self.clearcolor = Some(literal_color(v));
+        }
+        if let Some(v) = options.get("ambientcolor").and_then(color) {
+            self.ambientcolor = Some(literal_color(v));
+        }
+        if let Some(v) = options.get("skylightcolor").and_then(color) {
+            self.skylightcolor = Some(literal_color(v));
+        }
+        if let Some(v) = options.get("fogdistance").and_then(flag) {
+            self.fogdistance = Some(v);
+        }
+        if let Some(v) = options.get("fogdistancecolor").and_then(color) {
+            self.fogdistancecolor = Some(literal_color(v));
+        }
+        if let Some(v) = options.get("fogdistancestart").and_then(number) {
+            self.fogdistancestart = Some(v.clamp(0.0, 500.0));
+        }
+        if let Some(v) = options.get("fogdistanceend").and_then(number) {
+            self.fogdistanceend = Some(v.clamp(0.0, 500.0));
+        }
+        if let Some(v) = options.get("fogdistancestartdensity").and_then(number) {
+            self.fogdistancestartdensity = Some(v.clamp(0.0, 1.0));
+        }
+        if let Some(v) = options.get("fogdistanceenddensity").and_then(number) {
+            self.fogdistanceenddensity = Some(v.clamp(0.0, 1.0));
+        }
+        if let Some(v) = options.get("fov").and_then(number) {
+            self.fov = Some(v.clamp(5.0, 170.0));
+        }
+        if let Some(v) = options.get("perspectiveoverridefov").and_then(number) {
+            self.perspectiveoverridefov = Some(v.clamp(5.0, 170.0));
+        }
+        if let Some(v) = options.get("nearz").and_then(number) {
+            self.nearz = Some(v.clamp(0.001, 10.0));
+        }
+        if let Some(v) = options.get("farz").and_then(number) {
+            self.farz = Some(v.clamp(11.0, 30000.0));
+        }
+        if let Some(v) = options.get("zoom").and_then(number) {
+            self.zoom = Some(v.clamp(1.0, 3.0));
+        }
+        if let Some(v) = options.get("cameraparallax").and_then(flag) {
+            self.cameraparallax = Some(literal_flag(v));
+        }
+        if let Some(v) = options.get("cameraparallaxamount").and_then(number) {
+            self.cameraparallaxamount = literal_number(v.clamp(0.0, 2.0));
+        }
+        if let Some(v) = options.get("cameraparallaxmouseinfluence").and_then(number) {
+            self.cameraparallaxmouseinfluence = literal_number(v.clamp(-1.0, 1.0));
+        }
+        if let Some(v) = options.get("camerashake").and_then(flag) {
+            self.camerashake = Some(literal_flag(v));
+        }
+        if let Some(v) = options.get("camerashakespeed").and_then(number) {
+            self.camerashakespeed = literal_number(v.clamp(0.0, 5.0));
+        }
+        if let Some(v) = options.get("camerashakeamplitude").and_then(number) {
+            self.camerashakeamplitude = literal_number(v.clamp(0.0, 1.0));
+        }
+        if let Some(v) = options.get("camerashakeroughness").and_then(number) {
+            self.camerashakeroughness = literal_number(v.clamp(0.0, 2.0));
+        }
+    }
 }
 
 /// High-level classification of a [`SceneObject`].
@@ -997,5 +1137,55 @@ mod tests {
         let doc = SceneDocument::parse_str(json).expect("parse vec2 and numeric padding");
         assert_eq!(doc.objects[0].padding_px(), 32.0);
         assert_eq!(doc.objects[1].padding_px(), 24.0);
+    }
+
+    #[test]
+    fn scene_option_overrides_clamp_values_and_ignore_bad_input() {
+        let mut general = SceneGeneral::default();
+        let mut opts = BTreeMap::new();
+        opts.insert("bloom".to_string(), serde_json::json!(true));
+        opts.insert("bloomstrength".to_string(), serde_json::json!(99.0));
+        opts.insert("bloomthreshold".to_string(), serde_json::json!(-2.0));
+        opts.insert("bloomtint".to_string(), serde_json::json!("#336699"));
+        opts.insert("clearcolor".to_string(), serde_json::json!("nonsense"));
+        opts.insert("fov".to_string(), serde_json::json!(400.0));
+        opts.insert("nearz".to_string(), serde_json::json!(0.0));
+        opts.insert("farz".to_string(), serde_json::json!(5.0));
+        opts.insert("zoom".to_string(), serde_json::json!(9.0));
+        opts.insert("fogdistancestart".to_string(), serde_json::json!(900.0));
+        opts.insert("fogdistanceenddensity".to_string(), serde_json::json!(0.25));
+        opts.insert("cameraparallax".to_string(), serde_json::json!(true));
+        opts.insert("cameraparallaxamount".to_string(), serde_json::json!(7.0));
+        opts.insert("cameraparallaxmouseinfluence".to_string(), serde_json::json!(-3.0));
+        opts.insert("camerashake".to_string(), serde_json::json!(true));
+        opts.insert("camerashakeamplitude".to_string(), serde_json::json!(2.0));
+        opts.insert("camerashakeroughness".to_string(), serde_json::json!(-1.0));
+        opts.insert("unknown_key".to_string(), serde_json::json!(1));
+        general.apply_option_overrides(&opts);
+
+        let base = |v: &Option<DynamicValue>| v.as_ref().and_then(DynamicValue::base_value).cloned();
+        assert_eq!(base(&general.bloom), Some(serde_json::json!(true)));
+        assert_eq!(base(&general.bloomstrength), Some(serde_json::json!(10.0)));
+        assert_eq!(base(&general.bloomthreshold), Some(serde_json::json!(0.0)));
+        assert_eq!(
+            base(&general.bloomtint),
+            Some(serde_json::json!("0.20000 0.40000 0.60000"))
+        );
+        assert_eq!(general.clearcolor.as_ref().and_then(DynamicValue::base_value), None);
+        assert_eq!(general.fov, Some(170.0));
+        assert_eq!(general.nearz, Some(0.001));
+        assert_eq!(general.farz, Some(11.0));
+        assert_eq!(general.zoom, Some(3.0));
+        assert_eq!(general.fogdistancestart, Some(500.0));
+        assert_eq!(general.fogdistanceenddensity, Some(0.25));
+        assert_eq!(base(&general.cameraparallax), Some(serde_json::json!(true)));
+        assert_eq!(base(&general.cameraparallaxamount), Some(serde_json::json!(2.0)));
+        assert_eq!(
+            base(&general.cameraparallaxmouseinfluence),
+            Some(serde_json::json!(-1.0))
+        );
+        assert_eq!(base(&general.camerashake), Some(serde_json::json!(true)));
+        assert_eq!(base(&general.camerashakeamplitude), Some(serde_json::json!(1.0)));
+        assert_eq!(base(&general.camerashakeroughness), Some(serde_json::json!(0.0)));
     }
 }

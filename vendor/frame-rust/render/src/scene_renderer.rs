@@ -885,6 +885,32 @@ enum PassTarget {
     FinalSwapchain,
 }
 
+/// `general.camerashake*`: a small deterministic camera pan per frame.
+#[derive(Debug, Clone, Copy)]
+struct CameraShake {
+    speed: f32,
+    amplitude: f32,
+    roughness: f32,
+}
+
+impl CameraShake {
+    /// Two independent noise channels for X/Y at `time_sec`.
+    fn offset(self, time_sec: f32) -> (f32, f32) {
+        let t = time_sec * self.speed.max(0.01);
+        let rough = self.roughness.clamp(0.0, 2.0);
+        let sample = |phase: f32, seed: f32| {
+            let smooth = (t * 7.0 + phase).sin() * 0.65 + (t * 13.3 + phase * 1.7).sin() * 0.35;
+            let grain = (t * 41.0 + seed).sin() * 0.14 * rough
+                + (t * 67.0 + seed * 0.7).sin() * 0.06 * rough;
+            (smooth + grain) / (1.0 + 0.1 * rough)
+        };
+        (
+            sample(0.0, 1.37) * self.amplitude * 0.02,
+            sample(2.1, 4.11) * self.amplitude * 0.02,
+        )
+    }
+}
+
 #[derive(Debug, Clone, Copy)]
 enum SceneCameraMode {
     Ortho,
@@ -1868,6 +1894,7 @@ pub struct SceneRenderer {
     parallax_enabled: bool,
     parallax_amount: f32,
     parallax_mouse_influence: f32,
+    camera_shake: Option<CameraShake>,
     target_format: wgpu::TextureFormat,
     has_depth: bool,
     depth_target: RefCell<Option<DepthTarget>>,
@@ -1982,8 +2009,12 @@ impl SceneRenderer {
         let scene_text = assets
             .read_scene_json()
             .ok_or_else(|| RenderError::SceneAsset("scene.json not found".to_string()))?;
-        let doc = SceneDocument::parse_str(&scene_text)
+        let mut doc = SceneDocument::parse_str(&scene_text)
             .map_err(|e| RenderError::SceneAsset(format!("parse scene.json: {e}")))?;
+        // The studio's Scene options arrive as an override map keyed by
+        // Wallpaper Engine's scene.json general names; merge before reading
+        // any camera/bloom/fog values so every pass sees the same document.
+        doc.general.apply_option_overrides(assets.scene_options());
         let user_props = assets.load_user_property_defaults();
 
         let ortho_w = doc
@@ -2140,6 +2171,36 @@ impl SceneRenderer {
             .as_ref()
             .and_then(|d| dynamic_to_f32(d, &user_props))
             .unwrap_or(0.5);
+        let camera_shake = doc
+            .general
+            .camerashake
+            .as_ref()
+            .and_then(|d| dynamic_to_bool(d, &user_props))
+            .unwrap_or(false)
+            .then(|| CameraShake {
+                speed: doc
+                    .general
+                    .camerashakespeed
+                    .as_ref()
+                    .and_then(|d| dynamic_to_f32(d, &user_props))
+                    .unwrap_or(1.0)
+                    .clamp(0.0, 5.0),
+                amplitude: doc
+                    .general
+                    .camerashakeamplitude
+                    .as_ref()
+                    .and_then(|d| dynamic_to_f32(d, &user_props))
+                    .unwrap_or(0.5)
+                    .clamp(0.0, 1.0),
+                roughness: doc
+                    .general
+                    .camerashakeroughness
+                    .as_ref()
+                    .and_then(|d| dynamic_to_f32(d, &user_props))
+                    .unwrap_or(1.0)
+                    .clamp(0.0, 2.0),
+            })
+            .filter(|shake| shake.amplitude > 0.0 && shake.speed > 0.0);
 
         let ndc_verts = build_ndc_quad();
         let ndc_quad_vb = gpu.device().create_buffer(&wgpu::BufferDescriptor {
@@ -2162,15 +2223,15 @@ impl SceneRenderer {
             .bloomstrength
             .as_ref()
             .and_then(|d| dynamic_to_f32(d, &user_props))
-            .unwrap_or(0.0)
-            .clamp(0.0, 4.0);
+            .unwrap_or(2.0)
+            .clamp(0.0, 10.0);
         let bloom_threshold = doc
             .general
             .bloomthreshold
             .as_ref()
             .and_then(|d| dynamic_to_f32(d, &user_props))
             .unwrap_or(0.65)
-            .clamp(0.0, 2.0);
+            .clamp(0.0, 1.0);
         let bloom_tint = doc
             .general
             .bloomtint
@@ -4507,6 +4568,7 @@ impl SceneRenderer {
             parallax_enabled,
             parallax_amount,
             parallax_mouse_influence,
+            camera_shake,
             target_format,
             has_depth,
             depth_target: RefCell::new(None),
@@ -4603,6 +4665,7 @@ impl SceneRenderer {
             || !self.dynamic_nodes.borrow().is_empty()
             || self.parallax_enabled
             || self.camera_path.is_some()
+            || self.camera_shake.is_some()
             || self.uses_audio
             || self.uses_media
             || self.uses_pointer_buttons
@@ -5249,8 +5312,12 @@ impl SceneRenderer {
         vis_w /= self.zoom;
         vis_h /= self.zoom;
 
-        let cx = self.ortho_width * 0.5;
-        let cy = self.ortho_height * 0.5;
+        let shake = self
+            .camera_shake
+            .map(|shake| shake.offset(time_sec))
+            .unwrap_or((0.0, 0.0));
+        let cx = self.ortho_width * (0.5 + shake.0);
+        let cy = self.ortho_height * (0.5 + shake.1);
         let parallax_dx = if self.parallax_enabled {
             (mouse_x - 0.5)
                 * self.parallax_amount
@@ -5291,10 +5358,52 @@ impl SceneRenderer {
                 near_z,
                 far_z,
             } => {
-                let (act_eye, act_center, act_up) = self
+                let (mut act_eye, mut act_center, act_up) = self
                     .camera_path
                     .as_ref()
                     .map_or((eye, center, up), |path| path.evaluate(time_sec));
+                if let Some(shake) = self.camera_shake {
+                    // Pan both eye and target by the same small offset so the
+                    // view rotates slightly instead of changing perspective.
+                    let (sx, sy) = shake.offset(time_sec);
+                    let f_raw = [
+                        act_center[0] - act_eye[0],
+                        act_center[1] - act_eye[1],
+                        act_center[2] - act_eye[2],
+                    ];
+                    let dist = (f_raw[0] * f_raw[0]
+                        + f_raw[1] * f_raw[1]
+                        + f_raw[2] * f_raw[2])
+                        .sqrt()
+                        .max(1e-3);
+                    let f = [f_raw[0] / dist, f_raw[1] / dist, f_raw[2] / dist];
+                    let r_raw = [
+                        f[1] * act_up[2] - f[2] * act_up[1],
+                        f[2] * act_up[0] - f[0] * act_up[2],
+                        f[0] * act_up[1] - f[1] * act_up[0],
+                    ];
+                    let r_len = (r_raw[0] * r_raw[0] + r_raw[1] * r_raw[1] + r_raw[2] * r_raw[2])
+                        .sqrt()
+                        .max(1e-3);
+                    let right = [r_raw[0] / r_len, r_raw[1] / r_len, r_raw[2] / r_len];
+                    let up2 = [
+                        right[1] * f[2] - right[2] * f[1],
+                        right[2] * f[0] - right[0] * f[2],
+                        right[0] * f[1] - right[1] * f[0],
+                    ];
+                    let scale = dist * 0.02;
+                    let dx = sx * scale;
+                    let dy = sy * scale;
+                    let shift = |p: [f32; 3]| {
+                        [
+                            p[0] + right[0] * dx + up2[0] * dy,
+                            p[1] + right[1] * dx + up2[1] * dy,
+                            p[2] + right[2] * dx + up2[2] * dy,
+                        ]
+                    };
+                    act_eye = shift(act_eye);
+                    act_center = shift(act_center);
+                }
                 let eff_fov = (fov_deg / self.zoom).clamp(5.0, 160.0).to_radians();
                 let proj = Mat4::perspective_wgpu_rh(eff_fov, view_aspect, near_z, far_z);
                 let view = Mat4::look_at_rh(act_eye, act_center, act_up);
@@ -10041,7 +10150,7 @@ fn create_scene_bloom_pass(
     });
 
     // Scale `strength` gently to match WE's soft-knee bloom glow without blowing out highlights.
-    let eff_strength = (strength * 0.45).clamp(0.0, 2.0);
+    let eff_strength = (strength * 0.45).clamp(0.0, 4.5);
     let h_params: [f32; 8] = [
         1.5 / bw as f32,
         0.0,
