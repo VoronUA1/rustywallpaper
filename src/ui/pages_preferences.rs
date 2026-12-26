@@ -1780,6 +1780,49 @@ impl Studio {
                     ),
                 ));
             }
+            let workshop_map = self.workshop_path_map();
+            if !workshop_map.is_empty() {
+                let fetched = workshop_map
+                    .keys()
+                    .filter(|id| self.workshop_meta.items.contains_key(*id))
+                    .count();
+                let control = if self.workshop_fetching {
+                    div()
+                        .h(px(32.))
+                        .px_4()
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .rounded(px(6.))
+                        .bg(p.hover)
+                        .text_sm()
+                        .text_color(p.text_secondary)
+                        .child(crate::i18n::t("Fetching Workshop details…").to_string())
+                        .into_any_element()
+                } else {
+                    Self::card_button(
+                        &p,
+                        "pref-workshop-fetch",
+                        crate::i18n::t(if fetched > 0 {
+                            "Refresh Workshop details"
+                        } else {
+                            "Fetch Workshop details"
+                        })
+                        .into(),
+                        cx,
+                        |this, cx| {
+                            this.fetch_workshop_details(false, cx);
+                        },
+                    )
+                };
+                we_extra.push(Self::card(
+                    &p,
+                    Some('\u{E8B7}'),
+                    crate::i18n::t("Workshop details"),
+                    crate::i18n::t("Shows public Workshop tags, creator, update and removal status for items already on this PC. Nothing is downloaded."),
+                    control,
+                ));
+            }
         }
 
         // ---- assemble by page ---------------------------------------
