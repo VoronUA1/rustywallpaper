@@ -2445,6 +2445,10 @@ impl Studio {
             }
             tray::Action::Stop => self.stop(cx),
             tray::Action::Quit => {
+                // Tray Quit ends the whole app, engine included. Quitting
+                // only the studio left the engine process playing after the
+                // tray icon disappeared.
+                let _ = crate::engine::stop();
                 self.quitting
                     .store(true, std::sync::atomic::Ordering::Relaxed);
                 cx.quit();

@@ -349,7 +349,11 @@ unsafe fn show_menu(_hwnd: windows::Win32::Foundation::HWND) {
         2 => open_studio(false),
         3 => stop_wallpaper(),
         4 => {
-            // Quit the stub itself; the engine keeps running (as before).
+            // Quit means the whole app: stop the wallpaper and its engine
+            // process, then close the resident stub. Leaving the engine
+            // running here made "Quit RustyWallpaper" only remove the tray
+            // icon while the wallpaper kept playing.
+            let _ = crate::engine::stop();
             let h = HWND_CELL.load(Ordering::Relaxed);
             if h != 0 {
                 let _ = windows::Win32::UI::WindowsAndMessaging::PostMessageW(
