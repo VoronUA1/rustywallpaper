@@ -7126,7 +7126,7 @@ impl Render for Studio {
                                     .when_some(count, |d, n| {
                                         d.child(
                                             div()
-                                                .font_family("Cascadia Mono, Consolas, monospace")
+                                                .font_family(mono_family(cx))
                                                 .text_size(px(11.))
                                                 .text_color(muted)
                                                 .child(format!("{n}")),
@@ -7569,6 +7569,27 @@ fn sync_kit_theme(cx: &mut App, p: &Palette) {
     // so the root-plugin paint above is preserved.
     t.tokens = t.colors.clone().into();
     t.tokens.background = p.window_bg.into();
+}
+
+/// The monospace family for small counts, the first of Cascadia Mono, Consolas that is
+/// installed. GPUI takes one family name, not a CSS list: "Cascadia Mono, Consolas,
+/// monospace" matched no font, logged a warning in studio.log and fell back to a UI font.
+/// GPUI's per-font fallbacks only fill in missing characters, so the choice is made here,
+/// once, since listing the system's fonts is not free. Windows has no generic "monospace"
+/// family; Consolas ships with Windows 10 and 11 and is the last resort.
+fn mono_family(cx: &App) -> &'static str {
+    static FAMILY: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
+    FAMILY.get_or_init(|| {
+        let installed = cx.text_system().all_font_names();
+        first_installed(&["Cascadia Mono", "Consolas"], &installed).unwrap_or("Consolas")
+    })
+}
+
+fn first_installed(wanted: &[&'static str], installed: &[String]) -> Option<&'static str> {
+    wanted
+        .iter()
+        .copied()
+        .find(|w| installed.iter().any(|name| name.eq_ignore_ascii_case(w)))
 }
 
 /// A logger for the studio, like rustyfiles' `logfile::Tee`: a windows-subsystem binary has no
