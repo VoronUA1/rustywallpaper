@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 956] = [
+pub static TEXT: [&str; 960] = [
     " (birincil)",
     " · Birincil",
     " · etkin",
@@ -361,6 +361,7 @@ pub static TEXT: [&str; 956] = [
     "Pozisyonu Koru",
     "Oynamaya devam et",
     "Çalışmaya devam et",
+    "Oynattığın duvar kağıdını Windows masaüstü arka planında tut.",
     "Her yerden oynatmayı yöneten tuşlar.",
     "BAŞLATMA KİPİ",
     "DÜZEN VE BÖLÜMLER",
@@ -738,6 +739,8 @@ pub static TEXT: [&str; 956] = [
     "Duvar kağıdını gündüz ve gece saatlerinde değiştirir ya da Windows temasını izler. Her yuva için kitaplıktan bir video seç ya da paylaşılan duvar kağıdında bırak.",
     "İsviçre Demiryolu Analog Kadranı",
     "Saatleri değiştir (adımlamak için dokun)",
+    "Windows duvar kağıdıyla senkronize et",
+    "Kilit ekranıyla senkronize et",
     "Sistem",
     "Sistem, Windows'un Animasyon efektlerini izler.",
     "Sistem çalışma süresi ve tıkla-başlat odaklanma zamanlayıcısı",
@@ -813,6 +816,7 @@ pub static TEXT: [&str; 956] = [
     "Kitaplık klasörünü kullan",
     "Hafif kopyayı kullan",
     "Bunun yerine orijinali kullan",
+    "Windows kilit ekranında da aynı duvar kağıdını kullan.",
     "{preset} kullan · {blurb}",
     "Kanalda en son sürüm {current}.",
     "{latest} sürümü çıktı (bu yapı {current}). {notes}",

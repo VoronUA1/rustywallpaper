@@ -60,6 +60,12 @@ pub struct BehaviorSettings {
     /// path, a stable identity, or "primary") builds a presenter; the
     /// others stay untouched. Empty = every output (normal).
     pub only_output: String,
+    /// Keep the Windows desktop background on the current wallpaper's
+    /// static poster while it plays (off by default).
+    pub sync_windows_wallpaper: bool,
+    /// Keep the Windows lock screen on the current wallpaper's static
+    /// poster (off by default).
+    pub sync_lock_screen: bool,
 }
 
 impl Default for BehaviorSettings {
@@ -95,6 +101,8 @@ impl Default for BehaviorSettings {
             trim_on_pause: true,
             buffered_frames: 4,
             only_output: String::new(),
+            sync_windows_wallpaper: false,
+            sync_lock_screen: false,
         }
     }
 }
@@ -242,6 +250,8 @@ pub fn sync_global_behavior(dst: &mut BehaviorSettings, src: &BehaviorSettings) 
     dst.trim_on_pause = src.trim_on_pause;
     dst.buffered_frames = src.buffered_frames;
     dst.only_output = src.only_output.clone();
+    dst.sync_windows_wallpaper = src.sync_windows_wallpaper;
+    dst.sync_lock_screen = src.sync_lock_screen;
 }
 
 pub fn auto_switch_signature(
@@ -475,6 +485,12 @@ impl PlaybackSettings {
         if !self.behavior.only_output.is_empty() {
             behavior.set("only_output", self.behavior.only_output.clone());
         }
+        if self.behavior.sync_windows_wallpaper {
+            behavior.set("sync_windows_wallpaper", true);
+        }
+        if self.behavior.sync_lock_screen {
+            behavior.set("sync_lock_screen", true);
+        }
         if !self.behavior.hotkey_pause.is_empty() {
             behavior.set("hotkey_pause", self.behavior.hotkey_pause.clone());
         }
@@ -604,6 +620,8 @@ impl PlaybackSettings {
                     "trim_on_pause",
                     "buffered_frames",
                     "only_output",
+                    "sync_windows_wallpaper",
+                    "sync_lock_screen",
                 ],
             )?;
             settings.behavior.fullscreen = field(behavior, "fullscreen", "pause")?;
@@ -717,6 +735,16 @@ impl PlaybackSettings {
                 settings.behavior.buffered_frames = v as u32;
             }
             settings.behavior.only_output = field(behavior, "only_output", "")?;
+            if let Some(b) = behavior.get("sync_windows_wallpaper") {
+                settings.behavior.sync_windows_wallpaper = b
+                    .as_bool()
+                    .ok_or_else(|| crate::Error::new("invalid sync_windows_wallpaper"))?;
+            }
+            if let Some(b) = behavior.get("sync_lock_screen") {
+                settings.behavior.sync_lock_screen = b
+                    .as_bool()
+                    .ok_or_else(|| crate::Error::new("invalid sync_lock_screen"))?;
+            }
             if !matches!(
                 settings.behavior.fullscreen.as_str(),
                 "pause" | "keep" | "release"

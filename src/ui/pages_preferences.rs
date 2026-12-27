@@ -1187,13 +1187,14 @@ impl Studio {
         // react to events, and burying appearance there is how the
         // icons switch ended up invisible on the wrong tab.
         let mut vis_cards: Vec<AnyElement> = Vec::new();
-        let vis_defs: [(&str, &str, &str, fn(&Settings) -> bool, fn(&mut Settings)); 5] = [
+        let vis_defs: [(&str, &str, &str, fn(&Settings) -> bool, fn(&mut Settings), bool); 7] = [
             (
                 "pref-vis-taskbar",
                 crate::i18n::t("Taskbar styling"),
                 "",
                 |s| s.show_taskbar,
                 |s| s.show_taskbar = !s.show_taskbar,
+                false,
             ),
             (
                 "pref-vis-widgets",
@@ -1201,6 +1202,7 @@ impl Studio {
                 "",
                 |s| s.show_widgets,
                 |s| s.show_widgets = !s.show_widgets,
+                false,
             ),
             (
                 "pref-vis-startmenu",
@@ -1208,6 +1210,7 @@ impl Studio {
                 "",
                 |s| s.show_start_menu,
                 |s| s.show_start_menu = !s.show_start_menu,
+                false,
             ),
             (
                 "pref-vis-hud",
@@ -1215,6 +1218,7 @@ impl Studio {
                 "",
                 |s| s.show_hud,
                 |s| s.show_hud = !s.show_hud,
+                false,
             ),
             (
                 "pref-vis-icons",
@@ -1222,9 +1226,26 @@ impl Studio {
                 "",
                 |s| s.show_desktop_icons,
                 |s| s.show_desktop_icons = !s.show_desktop_icons,
+                false,
+            ),
+            (
+                "pref-vis-winwall",
+                crate::i18n::t("Sync with Windows wallpaper"),
+                crate::i18n::t("Keep the Windows desktop background on the wallpaper you are playing."),
+                |s| s.sync_windows_wallpaper,
+                |s| s.sync_windows_wallpaper = !s.sync_windows_wallpaper,
+                true,
+            ),
+            (
+                "pref-vis-lockscreen",
+                crate::i18n::t("Sync with the lock screen"),
+                crate::i18n::t("Use the same wallpaper for the Windows lock screen."),
+                |s| s.sync_lock_screen,
+                |s| s.sync_lock_screen = !s.sync_lock_screen,
+                true,
             ),
         ];
-        for (id, label, desc, get, flip) in vis_defs {
+        for (id, label, desc, get, flip, send_engine) in vis_defs {
             let on = get(&self.settings);
             vis_cards.push(Self::card(
                 &p,
@@ -1235,6 +1256,9 @@ impl Studio {
                     flip(&mut this.settings);
                     save_settings(&this.settings);
                     this.apply_desktop_visibility(cx);
+                    if send_engine {
+                        this.send_engine_settings(cx);
+                    }
                     cx.notify();
                 }),
             ));

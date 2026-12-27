@@ -1679,3 +1679,20 @@ fn adaptive_mode_roundtrips_syncs_validates_and_scales_optimizer_by_tier() {
     );
     assert_eq!((legacy_portrait.width, legacy_portrait.height), (720, 1280));
 }
+
+#[test]
+fn external_sync_flags_parse_and_serialize() {
+    let mut settings = PlaybackSettings::default();
+    assert!(!settings.behavior.sync_windows_wallpaper);
+    assert!(!settings.behavior.sync_lock_screen);
+    settings.behavior.sync_windows_wallpaper = true;
+    settings.behavior.sync_lock_screen = true;
+    let doc = settings.json();
+    let parsed = PlaybackSettings::parse(&doc).expect("settings parse");
+    assert!(parsed.behavior.sync_windows_wallpaper);
+    assert!(parsed.behavior.sync_lock_screen);
+    let raw = Json::parse(r#"{"behavior":{"sync_lock_screen":true}}"#).expect("json");
+    let partial = PlaybackSettings::parse(&raw).expect("partial parse");
+    assert!(!partial.behavior.sync_windows_wallpaper);
+    assert!(partial.behavior.sync_lock_screen);
+}

@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 956] = [
+pub static TEXT: [&str; 960] = [
     " (primär)",
     " · Primär",
     " · aktiv",
@@ -361,6 +361,7 @@ pub static TEXT: [&str; 956] = [
     "Position behalten",
     "Weiter abspielen",
     "Weiterlaufen",
+    "Behalte den Windows-Desktophintergrund auf dem Hintergrundbild, das du abspielst.",
     "Tasten, die die Wiedergabe von überall steuern.",
     "STARTMODUS",
     "LAYOUT & BEREICHE",
@@ -738,6 +739,8 @@ pub static TEXT: [&str; 956] = [
     "Wechselt das Hintergrundbild zu deinen Tag- und Nachtzeiten oder folgt dem Windows-Design. Wähle ein Bibliotheksvideo für jeden Platz oder lass den gemeinsamen Hintergrund laufen.",
     "Analoges Zifferblatt der Schweizer Bahn",
     "Wechselstunden (zum Schritt antippen)",
+    "Mit Windows-Hintergrundbild synchronisieren",
+    "Mit dem Sperrbildschirm synchronisieren",
     "System",
     "System folgt den Animationseffekten von Windows.",
     "Systemverfügbarkeit und Fokus-Timer zum Starten durch Klicken",
@@ -813,6 +816,7 @@ pub static TEXT: [&str; 956] = [
     "Bibliotheksordner verwenden",
     "Leichtere Kopie verwenden",
     "Stattdessen Original verwenden",
+    "Dasselbe Hintergrundbild für den Windows-Sperrbildschirm verwenden.",
     "{preset} verwenden · {blurb}",
     "Version {current} ist die neueste auf dem Kanal.",
     "Version {latest} ist verfügbar (diese Version ist {current}). {notes}",

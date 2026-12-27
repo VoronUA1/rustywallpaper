@@ -106,6 +106,7 @@ Download from the [v0.6.0 release](https://github.com/pham-noah/rustywallpaper/r
 - **Apply and arrange.** Put the selected wallpaper on screen with **Apply**. Each display can have its own wallpaper or playlist, with **Clone** and **Span** modes too.
 - **Tune playback.** Fit, fill, stretch and centre; playback speed; crossfade or circle-reveal transitions; five visual adjustments; audio; frame rate cap; pause rules; day/night wallpaper; accent colour.
 - **Use widgets.** 31 desktop widgets, including clocks, world time and an equalizer. Choose the shared layout or a wallpaper's own, then edit a widget's preview and position.
+- **Match Windows.** Two optional switches under Preferences → Desktop → Show on desktop keep the Windows desktop background and the lock screen on the static frame of the wallpaper you are playing.
 - **Control from the keyboard.** <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> or <kbd>F1</kbd> opens the command palette: type a wallpaper's name and press <kbd>Enter</kbd> to apply it, or pick a studio command such as **Go to Preferences** or **Mute / unmute sounds**. <kbd>Win</kbd>+<kbd>T</kbd> opens the wallpaper picker anywhere.
 - **Performance.** The page opens with a live cost card: engine CPU (% of one core) over the last minute, present rate, memory, decoders and uptime, with the quality preset this PC supports.
 - **Lighter copies.** Make a lighter ffmpeg copy for oversized videos and play that instead.

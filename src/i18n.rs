@@ -21,7 +21,7 @@ mod ml;
 mod gu;
 
 /// The English strings, sorted so `t` can binary-search them.
-static KEYS: [&str; 956] = [
+static KEYS: [&str; 960] = [
     " (primary)",
     " · Primary",
     " · live",
@@ -382,6 +382,7 @@ static KEYS: [&str; 956] = [
     "Keep Position",
     "Keep playing",
     "Keep running",
+    "Keep the Windows desktop background on the wallpaper you are playing.",
     "Keys that control playback from anywhere.",
     "LAUNCH MODE",
     "LAYOUT & SECTIONS",
@@ -759,6 +760,8 @@ static KEYS: [&str; 956] = [
     "Swaps the wallpaper at your day and night hours, or follows the Windows theme. Pick a library video for each slot, or leave it on the shared wallpaper.",
     "Swiss Railway Analog Dial",
     "Switch hours (tap to step)",
+    "Sync with Windows wallpaper",
+    "Sync with the lock screen",
     "System",
     "System follows Windows' Animation effects.",
     "System uptime & click-to-start focus timer",
@@ -834,6 +837,7 @@ static KEYS: [&str; 956] = [
     "Use library folder",
     "Use lighter copy",
     "Use original instead",
+    "Use the same wallpaper for the Windows lock screen.",
     "Use {preset} · {blurb}",
     "Version {current} is the latest on the channel.",
     "Version {latest} is out (this build is {current}). {notes}",

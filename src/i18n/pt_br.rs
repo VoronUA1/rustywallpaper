@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 956] = [
+pub static TEXT: [&str; 960] = [
     " (principal)",
     " · Principal",
     " · ativo",
@@ -361,6 +361,7 @@ pub static TEXT: [&str; 956] = [
     "Manter posição",
     "Continuar reproduzindo",
     "Continuar rodando",
+    "Mantenha o plano de fundo da área de trabalho do Windows com o papel de parede que você está reproduzindo.",
     "Teclas que controlam a reprodução de qualquer lugar.",
     "MODO DE INÍCIO",
     "LAYOUT E SEÇÕES",
@@ -738,6 +739,8 @@ pub static TEXT: [&str; 956] = [
     "Troca o papel de parede nos seus horários de dia e noite ou segue o tema do Windows. Escolha um vídeo da biblioteca para cada faixa ou deixe no papel compartilhado.",
     "Mostrador analógico da ferrovia suíça",
     "Horas de troca (toque para avançar)",
+    "Sincronizar com o plano de fundo do Windows",
+    "Sincronizar com a tela de bloqueio",
     "Sistema",
     "O sistema segue os efeitos de animação do Windows.",
     "Tempo de atividade do sistema e temporizador de foco clique para iniciar",
@@ -813,6 +816,7 @@ pub static TEXT: [&str; 956] = [
     "Usar pasta da biblioteca",
     "Usar cópia leve",
     "Usar original",
+    "Use o mesmo papel de parede na tela de bloqueio do Windows.",
     "Usar {preset} · {blurb}",
     "A versão {current} é a mais recente no canal.",
     "A versão {latest} saiu (esta compilação é {current}). {notes}",

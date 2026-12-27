@@ -1509,6 +1509,14 @@ pub struct Settings {
     /// widget can also flip it — the switch re-reads, never assumes).
     #[serde(default = "yes")]
     pub show_desktop_icons: bool,
+    /// Keep the Windows desktop background on the current wallpaper's static
+    /// poster while it plays. Off by default.
+    #[serde(default)]
+    pub sync_windows_wallpaper: bool,
+    /// Keep the Windows lock screen on the current wallpaper's static poster.
+    /// Off by default.
+    #[serde(default)]
+    pub sync_lock_screen: bool,
     /// Per-monitor wallpaper assignment: monitor name -> wallpaper path.
     /// Sent to the engine as `assign` (see `engine::assign_monitors`);
     /// monitors absent here follow the shared selection.
@@ -1757,6 +1765,8 @@ impl Default for Settings {
             show_start_menu: true,
             show_desktop_icons: true,
             show_hud: true,
+            sync_windows_wallpaper: false,
+            sync_lock_screen: false,
             monitor_assignments: Default::default(),
             monitor_fits: Default::default(),
             audio_muted: true,
@@ -1981,6 +1991,12 @@ pub fn engine_settings(s: &Settings) -> serde_json::Value {
     }
     if s.single_output {
         obj.insert("only_output".into(), serde_json::json!("primary"));
+    }
+    if s.sync_windows_wallpaper {
+        obj.insert("sync_windows_wallpaper".into(), serde_json::json!(true));
+    }
+    if s.sync_lock_screen {
+        obj.insert("sync_lock_screen".into(), serde_json::json!(true));
     }
     if s.auto_switch_mode != "off"
         || !s.day_path.is_empty()

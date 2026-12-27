@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 956] = [
+pub static TEXT: [&str; 960] = [
     " (principal)",
     " · Principal",
     " · actif",
@@ -361,6 +361,7 @@ pub static TEXT: [&str; 956] = [
     "Garder sa position",
     "Continuer la lecture",
     "Continuer",
+    "Affichez le fond d'écran en cours comme fond d'écran de Windows.",
     "Touches qui contrôlent la lecture depuis n'importe où.",
     "MODE DE LANCEMENT",
     "MISE EN PAGE ET SECTIONS",
@@ -738,6 +739,8 @@ pub static TEXT: [&str; 956] = [
     "Change le fond à vos heures de jour et de nuit, ou suit le thème Windows. Choisissez une vidéo de la bibliothèque pour chaque plage, ou laissez le fond partagé.",
     "Cadran analogique des chemins de fer suisses",
     "Heures de bascule (touchez pour avancer)",
+    "Synchroniser avec le fond d'écran de Windows",
+    "Synchroniser avec l'écran de verrouillage",
     "Système",
     "Le système suit les effets d'animation de Windows.",
     "Temps de disponibilité du système et minuterie de mise au point en un clic",
@@ -813,6 +816,7 @@ pub static TEXT: [&str; 956] = [
     "Utiliser le dossier de la bibliothèque",
     "Utiliser la copie allégée",
     "Utiliser l'original",
+    "Utiliser le même fond d'écran pour l'écran de verrouillage de Windows.",
     "Utiliser {preset} · {blurb}",
     "La version {current} est la dernière du canal.",
     "La version {latest} est disponible (cette version est {current}). {notes}",

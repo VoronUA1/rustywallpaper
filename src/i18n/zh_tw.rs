@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 956] = [
+pub static TEXT: [&str; 960] = [
     " （基本的）",
     " · 主螢幕",
     " · 生效中",
@@ -361,6 +361,7 @@ pub static TEXT: [&str; 956] = [
     "保持位置",
     "繼續玩",
     "繼續奔跑",
+    "讓 Windows 桌面背景保留為目前播放的桌布。",
     "在任何地方控制播放的按鍵。",
     "發射模式",
     "佈局和部分",
@@ -738,6 +739,8 @@ pub static TEXT: [&str; 956] = [
     "在白天和晚上交換壁紙，或遵循 Windows 主題。為每個插槽選擇一個庫視頻，或將其保留在共享壁紙上。",
     "瑞士鐵路指針錶盤",
     "切換時間（點按步驟）",
+    "與 Windows 桌面桌布同步",
+    "與鎖定畫面同步",
     "系統",
     "系統遵循Windows的動畫效果。",
     "系統正常運作時間和點擊啟動對焦計時器",
@@ -813,6 +816,7 @@ pub static TEXT: [&str; 956] = [
     "使用庫資料夾",
     "使用較輕的複印",
     "改用原廠的",
+    "將同一張桌布用於 Windows 鎖定畫面。",
     "使用{preset}·{blurb}",
     "{current} 版本是該頻道的最新版本。",
     "版本 {latest} 已發布（此版本為 {current}）。 {notes}",

@@ -390,6 +390,242 @@ pub fn set_desktop_wallpaper_fallback(image: &str) -> Result<()> {
     set_desktop_wallpaper_legacy(image)
 }
 
+/// Windows' documented per-user lock screen policy key; setting the three
+/// values below is how a desktop program replaces the lock screen picture
+/// without the WinRT picker dialog.
+const LOCK_CSP_KEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\PersonalizationCSP";
+
+fn lock_backup_path() -> Result<std::path::PathBuf> {
+    Ok(crate::paths::data_directory()?.join("lock-screen-backup.json"))
+}
+
+fn reg_read_sz_value(subkey: &str, name: &str) -> Option<String> {
+    use windows::core::PCWSTR;
+    use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_SZ};
+    let key = to_wide(subkey);
+    let val = to_wide(name);
+    let mut buf = vec![0u16; 1024];
+    let mut size = (buf.len() * 2) as u32;
+    let status = unsafe {
+        RegGetValueW(
+            HKEY_CURRENT_USER,
+            PCWSTR(key.as_ptr()),
+            PCWSTR(val.as_ptr()),
+            RRF_RT_REG_SZ,
+            None,
+            Some(buf.as_mut_ptr() as *mut core::ffi::c_void),
+            Some(&mut size),
+        )
+    };
+    if status.0 != 0 || size < 2 {
+        return None;
+    }
+    let units = (size as usize / 2).min(buf.len());
+    Some(
+        String::from_utf16_lossy(&buf[..units])
+            .trim_end_matches('\0')
+            .trim()
+            .to_string(),
+    )
+}
+
+fn reg_read_dword_value(subkey: &str, name: &str) -> Option<u32> {
+    use windows::core::PCWSTR;
+    use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_DWORD};
+    let key = to_wide(subkey);
+    let val = to_wide(name);
+    let mut data = 0u32;
+    let mut size = 4u32;
+    let status = unsafe {
+        RegGetValueW(
+            HKEY_CURRENT_USER,
+            PCWSTR(key.as_ptr()),
+            PCWSTR(val.as_ptr()),
+            RRF_RT_REG_DWORD,
+            None,
+            Some(&mut data as *mut u32 as *mut core::ffi::c_void),
+            Some(&mut size),
+        )
+    };
+    if status.0 != 0 {
+        return None;
+    }
+    Some(data)
+}
+
+fn csp_key() -> Result<windows::Win32::System::Registry::HKEY> {
+    use windows::core::PCWSTR;
+    use windows::Win32::System::Registry::{
+        RegCreateKeyExW, HKEY, HKEY_CURRENT_USER, KEY_READ, KEY_WRITE, REG_OPTION_NON_VOLATILE,
+    };
+    let key = to_wide(LOCK_CSP_KEY);
+    let mut opened = HKEY::default();
+    let status = unsafe {
+        RegCreateKeyExW(
+            HKEY_CURRENT_USER,
+            PCWSTR(key.as_ptr()),
+            Some(0),
+            None,
+            REG_OPTION_NON_VOLATILE,
+            KEY_READ | KEY_WRITE,
+            None,
+            &mut opened,
+            None,
+        )
+    };
+    if status.0 != 0 {
+        return Err(Error::new(format!(
+            "lock screen registry open (code {})",
+            status.0
+        )));
+    }
+    Ok(opened)
+}
+
+fn reg_close(key: windows::Win32::System::Registry::HKEY) {
+    use windows::Win32::System::Registry::RegCloseKey;
+    let _ = unsafe { RegCloseKey(key) };
+}
+
+fn reg_write_sz(name: &str, value: &str) -> Result<()> {
+    use windows::core::PCWSTR;
+    use windows::Win32::System::Registry::{RegSetValueExW, REG_SZ};
+    let key = csp_key()?;
+    let wide = to_wide(value);
+    let val = to_wide(name);
+    let bytes = unsafe {
+        std::slice::from_raw_parts(wide.as_ptr() as *const u8, wide.len() * 2)
+    };
+    let status = unsafe {
+        RegSetValueExW(
+            key,
+            PCWSTR(val.as_ptr()),
+            Some(0),
+            REG_SZ,
+            Some(bytes),
+        )
+    };
+    reg_close(key);
+    if status.0 != 0 {
+        return Err(Error::new(format!(
+            "lock screen registry write (code {})",
+            status.0
+        )));
+    }
+    Ok(())
+}
+
+fn reg_write_dword(name: &str, value: u32) -> Result<()> {
+    use windows::core::PCWSTR;
+    use windows::Win32::System::Registry::{RegSetValueExW, REG_DWORD};
+    let key = csp_key()?;
+    let val = to_wide(name);
+    let bytes = value.to_le_bytes();
+    let status = unsafe {
+        RegSetValueExW(
+            key,
+            PCWSTR(val.as_ptr()),
+            Some(0),
+            REG_DWORD,
+            Some(&bytes),
+        )
+    };
+    reg_close(key);
+    if status.0 != 0 {
+        return Err(Error::new(format!(
+            "lock screen registry write (code {})",
+            status.0
+        )));
+    }
+    Ok(())
+}
+
+fn reg_delete_csp_value(name: &str) {
+    use windows::core::PCWSTR;
+    use windows::Win32::System::Registry::{RegDeleteKeyValueW, HKEY_CURRENT_USER};
+    let key = to_wide(LOCK_CSP_KEY);
+    let val = to_wide(name);
+    let _ = unsafe {
+        RegDeleteKeyValueW(
+            HKEY_CURRENT_USER,
+            PCWSTR(key.as_ptr()),
+            PCWSTR(val.as_ptr()),
+        )
+    };
+}
+
+/// Points the Windows lock screen at `image`. The first call saves the
+/// user's previous lock screen policy values so turning the sync off can
+/// put them back; a legacy CSP-free lock screen is restored by deleting
+/// the values we wrote.
+pub fn set_lock_screen_image(image: &str) -> Result<()> {
+    if image.is_empty() || !std::path::Path::new(image).is_file() {
+        return Err(Error::new("lock screen image missing"));
+    }
+    let backup = lock_backup_path()?;
+    if !backup.is_file() {
+        let prev_path = reg_read_sz_value(LOCK_CSP_KEY, "LockScreenImagePath").unwrap_or_default();
+        let prev_url = reg_read_sz_value(LOCK_CSP_KEY, "LockScreenImageUrl").unwrap_or_default();
+        let prev_status = reg_read_dword_value(LOCK_CSP_KEY, "LockScreenImageStatus").unwrap_or(0);
+        let mut row = Json::object();
+        row.set(
+            "present",
+            !prev_path.is_empty() || !prev_url.is_empty() || prev_status != 0,
+        );
+        row.set("path", prev_path.as_str());
+        row.set("url", prev_url.as_str());
+        row.set("status", f64::from(prev_status));
+        let _ = crate::fileio::write_json(&backup, &row);
+    }
+    reg_write_sz("LockScreenImagePath", image)?;
+    reg_write_sz("LockScreenImageUrl", image)?;
+    reg_write_dword("LockScreenImageStatus", 1)?;
+    Ok(())
+}
+
+/// Puts the saved previous lock screen values back (or removes the ones we
+/// wrote when there were none) if the lock screen still points at one of
+/// our composed posters. Returns whether a backup was consumed.
+pub fn restore_lock_screen() -> Result<bool> {
+    let backup = lock_backup_path()?;
+    if !backup.is_file() {
+        return Ok(false);
+    }
+    let Ok(row) = crate::fileio::read_json(&backup, crate::fileio::MESSAGE_LIMIT) else {
+        let _ = std::fs::remove_file(&backup);
+        return Ok(false);
+    };
+    let current = reg_read_sz_value(LOCK_CSP_KEY, "LockScreenImagePath").unwrap_or_default();
+    if is_managed_poster_path(&current) {
+        if row.bool_field("present").unwrap_or(false) {
+            let path = row.str_field("path").unwrap_or("").to_string();
+            let url = row.str_field("url").unwrap_or("").to_string();
+            let status = row.num_field("status").unwrap_or(0.0).max(0.0) as u32;
+            if path.is_empty() {
+                reg_delete_csp_value("LockScreenImagePath");
+            } else {
+                let _ = reg_write_sz("LockScreenImagePath", &path);
+            }
+            if url.is_empty() {
+                reg_delete_csp_value("LockScreenImageUrl");
+            } else {
+                let _ = reg_write_sz("LockScreenImageUrl", &url);
+            }
+            if status == 0 {
+                reg_delete_csp_value("LockScreenImageStatus");
+            } else {
+                let _ = reg_write_dword("LockScreenImageStatus", status);
+            }
+        } else {
+            reg_delete_csp_value("LockScreenImagePath");
+            reg_delete_csp_value("LockScreenImageUrl");
+            reg_delete_csp_value("LockScreenImageStatus");
+        }
+    }
+    let _ = std::fs::remove_file(&backup);
+    Ok(true)
+}
+
 /// Whole-desktop wallpaper through the legacy call, for shells where the Desktop Wallpaper
 /// COM class is not available (RustyFiles shell mode): no per-monitor posters, one image.
 fn set_desktop_wallpaper_legacy(image: &str) -> Result<()> {

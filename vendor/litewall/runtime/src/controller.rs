@@ -2325,6 +2325,9 @@ impl Controller {
                     for (mapping, assignment) in posters {
                         let _ = self.poster_for(&mapping, &assignment);
                     }
+                    if self.config.settings.behavior.sync_lock_screen {
+                        self.sync_lock_screen_image();
+                    }
                     self.hibernated = true;
                     self.hibernate_due_at = None;
                     self.hibernated_count = self.hibernated_count.saturating_add(1);
@@ -2723,6 +2726,7 @@ impl Controller {
         if std::env::var_os("RW_DEBUG").is_some() {
             eprintln!("hot_swap: ok");
         }
+        self.sync_external_images();
         true
     }
 
@@ -2754,6 +2758,59 @@ impl Controller {
             ));
         }
         Ok(())
+    }
+
+    fn sync_lock_screen_image(&self) {
+        let chosen = self
+            .targets
+            .iter()
+            .find(|target| target.mapping.primary)
+            .or_else(|| self.targets.first());
+        if let Some(target) = chosen {
+            let poster = std::path::Path::new(&target.assignment.poster);
+            if let Ok(image) =
+                imaging::compose_output_poster(poster, &target.mapping, &target.assignment.fit, None)
+            {
+                let _ = wallpaper::set_lock_screen_image(&image.to_string_lossy());
+            }
+        } else if !self.config.poster.is_empty() {
+            let _ = wallpaper::set_lock_screen_image(&self.config.poster);
+        }
+    }
+
+    /// Feeds the active wallpaper's static poster to the Windows desktop
+    /// background and/or lock screen when those opt-in settings are on.
+    /// Off by default; composing reuses the cached beta-*.png posters.
+    pub(crate) fn sync_external_images(&mut self) {
+        let sync_wall = self.config.settings.behavior.sync_windows_wallpaper;
+        let sync_lock = self.config.settings.behavior.sync_lock_screen;
+        if !sync_wall && !sync_lock {
+            return;
+        }
+        if sync_wall {
+            if self.targets.is_empty() {
+                if !self.config.poster.is_empty() {
+                    let fit = if self.config.fit.is_empty() {
+                        "fill"
+                    } else {
+                        self.config.fit.as_str()
+                    };
+                    let _ = wallpaper::set_static_wallpaper(&self.config.poster, fit);
+                }
+            } else {
+                let targets: Vec<(OutputMapping, OutputAssignment)> = self
+                    .targets
+                    .iter()
+                    .map(|target| (target.mapping.clone(), target.assignment.clone()))
+                    .collect();
+                for (mapping, assignment) in &targets {
+                    let _ = self.poster_for(mapping, assignment);
+                }
+            }
+        }
+        if sync_lock {
+            self.sync_lock_screen_image();
+        }
     }
 
     pub(crate) fn invalidate_target(&mut self, index: usize, immediate: bool) {
@@ -3246,6 +3303,9 @@ impl Controller {
                 },
             );
         }
+        if self.config.settings.behavior.sync_lock_screen {
+            self.sync_lock_screen_image();
+        }
         self.persist_status();
         self.notify_ui();
     }
@@ -3597,6 +3657,7 @@ impl Controller {
             self.sync_hotkeys();
             self.load_rotations();
             self.notify_ui();
+            self.sync_external_images();
             return Ok(());
         }
         match VideoSession::new(self.window, self.config.clone(), bindings) {
@@ -3624,6 +3685,7 @@ impl Controller {
                 self.load_rotations();
                 self.schedule_neighbor_preload();
                 self.notify_ui();
+                self.sync_external_images();
                 Ok(())
             }
             Err(error) => {
@@ -4564,6 +4626,8 @@ impl Controller {
                 let outputs = self.ensure_topology_outputs();
                 self.heal_current_config(&outputs);
                 let prev_only_output = self.config.settings.behavior.only_output.clone();
+                let prev_sync_wall = self.config.settings.behavior.sync_windows_wallpaper;
+                let prev_sync_lock = self.config.settings.behavior.sync_lock_screen;
                 let prev_auto = {
                     let sig = auto_switch_signature(&self.config.settings.behavior);
                     (
@@ -4626,6 +4690,17 @@ impl Controller {
                     }
                     // They may pause under windows that are already there.
                     target.coalescer.discover(now_us());
+                }
+                let sync_wall = self.config.settings.behavior.sync_windows_wallpaper;
+                let sync_lock = self.config.settings.behavior.sync_lock_screen;
+                if !prev_sync_lock && sync_lock {
+                    self.sync_lock_screen_image();
+                }
+                if prev_sync_lock && !sync_lock {
+                    let _ = wallpaper::restore_lock_screen();
+                }
+                if sync_wall && !prev_sync_wall {
+                    self.sync_external_images();
                 }
                 let only_changed =
                     prev_only_output != self.config.settings.behavior.only_output;
