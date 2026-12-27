@@ -342,6 +342,32 @@ fn is_managed_poster_path(path: &str) -> bool {
     false
 }
 
+/// A lock screen picture this app could have installed: either a composed
+/// beta poster or a wallpaper's own poster file inside our poster folders.
+fn is_lock_poster(path: &str) -> bool {
+    if is_managed_poster_path(path) {
+        return true;
+    }
+    let candidate = Path::new(path);
+    let name = candidate
+        .file_name()
+        .and_then(|v| v.to_str())
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    if !(name.starts_with("poster-") && name.ends_with(".png")) {
+        return false;
+    }
+    let dirs = [
+        crate::paths::poster_directory(),
+        crate::paths::legacy_poster_directory(),
+    ];
+    dirs.into_iter().flatten().any(|poster_dir| {
+        candidate
+            .parent()
+            .is_some_and(|p| eq_ignore_case(&p.to_string_lossy(), &poster_dir.to_string_lossy()))
+    })
+}
+
 fn ours(row: &Json, current: &str) -> bool {
     if is_managed_poster_path(current) {
         return true;
@@ -390,55 +416,29 @@ pub fn set_desktop_wallpaper_fallback(image: &str) -> Result<()> {
     set_desktop_wallpaper_legacy(image)
 }
 
-/// Windows' documented per-user lock screen policy key; setting the three
-/// values below is how a desktop program replaces the lock screen picture
-/// without the WinRT picker dialog.
-const LOCK_CSP_KEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\PersonalizationCSP";
+/// Official WinRT API (Windows.System.UserProfile.LockScreen) is the only
+/// supported way for a desktop app to replace the lock screen picture; the
+/// legacy policy registry key is ignored for consumer accounts. This machine's
+/// lock screen defaults to Spotlight, which overrides a static picture, so the
+/// per-user Spotlight switch is saved and turned off while a poster is shown.
+const CDM_KEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager";
+const SPOTLIGHT_VALUE: &str = "RotatingLockScreenEnabled";
+const LOCK_POLICY_KEY: &str = "Software\\Policies\\Microsoft\\Windows\\Personalization";
 
 fn lock_backup_path() -> Result<std::path::PathBuf> {
     Ok(crate::paths::data_directory()?.join("lock-screen-backup.json"))
 }
 
-fn reg_read_sz_value(subkey: &str, name: &str) -> Option<String> {
+fn reg_read_dword(root: windows::Win32::System::Registry::HKEY, subkey: &str, name: &str) -> Option<u32> {
     use windows::core::PCWSTR;
-    use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_SZ};
-    let key = to_wide(subkey);
-    let val = to_wide(name);
-    let mut buf = vec![0u16; 1024];
-    let mut size = (buf.len() * 2) as u32;
-    let status = unsafe {
-        RegGetValueW(
-            HKEY_CURRENT_USER,
-            PCWSTR(key.as_ptr()),
-            PCWSTR(val.as_ptr()),
-            RRF_RT_REG_SZ,
-            None,
-            Some(buf.as_mut_ptr() as *mut core::ffi::c_void),
-            Some(&mut size),
-        )
-    };
-    if status.0 != 0 || size < 2 {
-        return None;
-    }
-    let units = (size as usize / 2).min(buf.len());
-    Some(
-        String::from_utf16_lossy(&buf[..units])
-            .trim_end_matches('\0')
-            .trim()
-            .to_string(),
-    )
-}
-
-fn reg_read_dword_value(subkey: &str, name: &str) -> Option<u32> {
-    use windows::core::PCWSTR;
-    use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_DWORD};
+    use windows::Win32::System::Registry::{RegGetValueW, RRF_RT_REG_DWORD};
     let key = to_wide(subkey);
     let val = to_wide(name);
     let mut data = 0u32;
     let mut size = 4u32;
     let status = unsafe {
         RegGetValueW(
-            HKEY_CURRENT_USER,
+            root,
             PCWSTR(key.as_ptr()),
             PCWSTR(val.as_ptr()),
             RRF_RT_REG_DWORD,
@@ -453,17 +453,22 @@ fn reg_read_dword_value(subkey: &str, name: &str) -> Option<u32> {
     Some(data)
 }
 
-fn csp_key() -> Result<windows::Win32::System::Registry::HKEY> {
+fn hkcu_read_dword(subkey: &str, name: &str) -> Option<u32> {
+    reg_read_dword(windows::Win32::System::Registry::HKEY_CURRENT_USER, subkey, name)
+}
+
+fn hkcu_write_dword(subkey: &str, name: &str, value: u32) -> Result<()> {
     use windows::core::PCWSTR;
     use windows::Win32::System::Registry::{
-        RegCreateKeyExW, HKEY, HKEY_CURRENT_USER, KEY_READ, KEY_WRITE, REG_OPTION_NON_VOLATILE,
+        RegCloseKey, RegCreateKeyExW, RegSetValueExW, HKEY, HKEY_CURRENT_USER, KEY_READ, KEY_WRITE,
+        REG_DWORD, REG_OPTION_NON_VOLATILE,
     };
-    let key = to_wide(LOCK_CSP_KEY);
+    let key_path = to_wide(subkey);
     let mut opened = HKEY::default();
     let status = unsafe {
         RegCreateKeyExW(
             HKEY_CURRENT_USER,
-            PCWSTR(key.as_ptr()),
+            PCWSTR(key_path.as_ptr()),
             Some(0),
             None,
             REG_OPTION_NON_VOLATILE,
@@ -479,58 +484,18 @@ fn csp_key() -> Result<windows::Win32::System::Registry::HKEY> {
             status.0
         )));
     }
-    Ok(opened)
-}
-
-fn reg_close(key: windows::Win32::System::Registry::HKEY) {
-    use windows::Win32::System::Registry::RegCloseKey;
-    let _ = unsafe { RegCloseKey(key) };
-}
-
-fn reg_write_sz(name: &str, value: &str) -> Result<()> {
-    use windows::core::PCWSTR;
-    use windows::Win32::System::Registry::{RegSetValueExW, REG_SZ};
-    let key = csp_key()?;
-    let wide = to_wide(value);
-    let val = to_wide(name);
-    let bytes = unsafe {
-        std::slice::from_raw_parts(wide.as_ptr() as *const u8, wide.len() * 2)
-    };
-    let status = unsafe {
-        RegSetValueExW(
-            key,
-            PCWSTR(val.as_ptr()),
-            Some(0),
-            REG_SZ,
-            Some(bytes),
-        )
-    };
-    reg_close(key);
-    if status.0 != 0 {
-        return Err(Error::new(format!(
-            "lock screen registry write (code {})",
-            status.0
-        )));
-    }
-    Ok(())
-}
-
-fn reg_write_dword(name: &str, value: u32) -> Result<()> {
-    use windows::core::PCWSTR;
-    use windows::Win32::System::Registry::{RegSetValueExW, REG_DWORD};
-    let key = csp_key()?;
     let val = to_wide(name);
     let bytes = value.to_le_bytes();
     let status = unsafe {
         RegSetValueExW(
-            key,
+            opened,
             PCWSTR(val.as_ptr()),
             Some(0),
             REG_DWORD,
             Some(&bytes),
         )
     };
-    reg_close(key);
+    let _ = unsafe { RegCloseKey(opened) };
     if status.0 != 0 {
         return Err(Error::new(format!(
             "lock screen registry write (code {})",
@@ -540,52 +505,72 @@ fn reg_write_dword(name: &str, value: u32) -> Result<()> {
     Ok(())
 }
 
-fn reg_delete_csp_value(name: &str) {
-    use windows::core::PCWSTR;
-    use windows::Win32::System::Registry::{RegDeleteKeyValueW, HKEY_CURRENT_USER};
-    let key = to_wide(LOCK_CSP_KEY);
-    let val = to_wide(name);
-    let _ = unsafe {
-        RegDeleteKeyValueW(
-            HKEY_CURRENT_USER,
-            PCWSTR(key.as_ptr()),
-            PCWSTR(val.as_ptr()),
-        )
-    };
+fn lock_screen_policy_blocked() -> bool {
+    reg_read_dword(
+        windows::Win32::System::Registry::HKEY_LOCAL_MACHINE,
+        LOCK_POLICY_KEY,
+        "NoChangingLockScreen",
+    ) == Some(1)
+}
+
+/// The lock screen picture Windows currently holds, as a normal path.
+fn lock_current_image() -> Option<String> {
+    use windows::System::UserProfile::LockScreen;
+    let uri = LockScreen::OriginalImageFile().ok()?;
+    let raw = uri.RawUri().ok()?.to_string_lossy();
+    let path = raw.strip_prefix("file:///").unwrap_or(&raw).replace('/', "\\");
+    let path = path.trim_start_matches('\\').to_string();
+    (!path.is_empty()).then_some(path)
+}
+
+fn lock_set_via_winrt(image: &str) -> Result<()> {
+    use windows::core::HSTRING;
+    use windows::Storage::StorageFile;
+    use windows::System::UserProfile::LockScreen;
+    let file = StorageFile::GetFileFromPathAsync(&HSTRING::from(image))
+        .and_then(|op| op.join())
+        .map_err(|e| Error::new(format!("lock screen file: {e}")))?;
+    LockScreen::SetImageFileAsync(&file)
+        .and_then(|act| act.join())
+        .map_err(|e| Error::new(format!("lock screen set: {e}")))
 }
 
 /// Points the Windows lock screen at `image`. The first call saves the
-/// user's previous lock screen policy values so turning the sync off can
-/// put them back; a legacy CSP-free lock screen is restored by deleting
-/// the values we wrote.
+/// user's current lock screen picture and Spotlight preference so turning
+/// the sync off can put them back.
 pub fn set_lock_screen_image(image: &str) -> Result<()> {
     if image.is_empty() || !std::path::Path::new(image).is_file() {
         return Err(Error::new("lock screen image missing"));
     }
+    if lock_screen_policy_blocked() {
+        return Err(Error::new(
+            "lock screen changes are blocked by group policy",
+        ));
+    }
     let backup = lock_backup_path()?;
     if !backup.is_file() {
-        let prev_path = reg_read_sz_value(LOCK_CSP_KEY, "LockScreenImagePath").unwrap_or_default();
-        let prev_url = reg_read_sz_value(LOCK_CSP_KEY, "LockScreenImageUrl").unwrap_or_default();
-        let prev_status = reg_read_dword_value(LOCK_CSP_KEY, "LockScreenImageStatus").unwrap_or(0);
+        let current = lock_current_image().unwrap_or_default();
+        let rotating = hkcu_read_dword(CDM_KEY, SPOTLIGHT_VALUE);
         let mut row = Json::object();
+        row.set("present", !current.is_empty());
+        row.set("path", current.as_str());
         row.set(
-            "present",
-            !prev_path.is_empty() || !prev_url.is_empty() || prev_status != 0,
+            "rotating",
+            rotating.map(f64::from).unwrap_or(-1.0),
         );
-        row.set("path", prev_path.as_str());
-        row.set("url", prev_url.as_str());
-        row.set("status", f64::from(prev_status));
         let _ = crate::fileio::write_json(&backup, &row);
     }
-    reg_write_sz("LockScreenImagePath", image)?;
-    reg_write_sz("LockScreenImageUrl", image)?;
-    reg_write_dword("LockScreenImageStatus", 1)?;
-    Ok(())
+    if let Some(v) = hkcu_read_dword(CDM_KEY, SPOTLIGHT_VALUE) {
+        if v != 0 {
+            hkcu_write_dword(CDM_KEY, SPOTLIGHT_VALUE, 0)?;
+        }
+    }
+    lock_set_via_winrt(image)
 }
 
-/// Puts the saved previous lock screen values back (or removes the ones we
-/// wrote when there were none) if the lock screen still points at one of
-/// our composed posters. Returns whether a backup was consumed.
+/// Puts the saved previous lock screen picture and Spotlight setting back
+/// if the lock screen still points at one of our composed posters. Returns
+/// whether a backup was consumed.
 pub fn restore_lock_screen() -> Result<bool> {
     let backup = lock_backup_path()?;
     if !backup.is_file() {
@@ -595,31 +580,15 @@ pub fn restore_lock_screen() -> Result<bool> {
         let _ = std::fs::remove_file(&backup);
         return Ok(false);
     };
-    let current = reg_read_sz_value(LOCK_CSP_KEY, "LockScreenImagePath").unwrap_or_default();
-    if is_managed_poster_path(&current) {
-        if row.bool_field("present").unwrap_or(false) {
-            let path = row.str_field("path").unwrap_or("").to_string();
-            let url = row.str_field("url").unwrap_or("").to_string();
-            let status = row.num_field("status").unwrap_or(0.0).max(0.0) as u32;
-            if path.is_empty() {
-                reg_delete_csp_value("LockScreenImagePath");
-            } else {
-                let _ = reg_write_sz("LockScreenImagePath", &path);
-            }
-            if url.is_empty() {
-                reg_delete_csp_value("LockScreenImageUrl");
-            } else {
-                let _ = reg_write_sz("LockScreenImageUrl", &url);
-            }
-            if status == 0 {
-                reg_delete_csp_value("LockScreenImageStatus");
-            } else {
-                let _ = reg_write_dword("LockScreenImageStatus", status);
-            }
-        } else {
-            reg_delete_csp_value("LockScreenImagePath");
-            reg_delete_csp_value("LockScreenImageUrl");
-            reg_delete_csp_value("LockScreenImageStatus");
+    let current = lock_current_image().unwrap_or_default();
+    if is_lock_poster(&current) {
+        let original = row.str_field("path").unwrap_or("").to_string();
+        if !original.is_empty() && std::path::Path::new(&original).is_file() {
+            lock_set_via_winrt(&original)?;
+        }
+        let rotating = row.num_field("rotating").unwrap_or(-1.0);
+        if rotating >= 0.0 {
+            let _ = hkcu_write_dword(CDM_KEY, SPOTLIGHT_VALUE, rotating as u32);
         }
     }
     let _ = std::fs::remove_file(&backup);
