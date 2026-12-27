@@ -263,7 +263,7 @@ impl Studio {
                     .flex()
                     .items_center()
                     .justify_center()
-                    .child(label)
+                    .child(crate::i18n::t(label))
                     .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                         match id_name {
                             "pl-new" => {

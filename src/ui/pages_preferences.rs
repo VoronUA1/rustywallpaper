@@ -1605,6 +1605,9 @@ impl Studio {
             Self::card_button(&p, "pref-reset", "Reset…".into(), cx, |this, cx| {
                 let prev = this.settings.clone();
                 this.settings = Settings::default();
+                // The version marker is not a preference; keep the update
+                // prompt from firing again after a reset.
+                this.settings.last_version = crate::updater::CURRENT_VERSION.to_string();
                 crate::ui_font::prepare(&this.settings.font_family, cx);
                 this.look.font_family =
                     crate::ui_font::font(cx, &this.settings.font_family).to_string();
@@ -1989,6 +1992,15 @@ impl Studio {
         let feature_url = crate::diagnostics::feature_request_url_with(
             crate::updater::CURRENT_VERSION,
         );
+        let cache_card = Self::card(
+            &p,
+            Some('\u{E894}'),
+            "Clear cache",
+            "Thumbnails, posters, previews and browser data. Your wallpapers, playlists and settings stay as they are.",
+            Self::card_button(&p, "pref-clear-cache", "Clear cache".into(), cx, |this, cx| {
+                this.clear_cache(cx);
+            }),
+        );
         let logs_card = Self::card(
             &p,
             Some(IC[18]),
@@ -2050,7 +2062,7 @@ impl Studio {
         page_cards[slot("pause")] = pause;
         page_cards[slot("startup")] = vec![startup_card];
         page_cards[slot("updates")] = vec![update_card];
-        page_cards[slot("diagnostics")] = vec![logs_card, report_card, reset_card];
+        page_cards[slot("diagnostics")] = vec![cache_card, logs_card, report_card, reset_card];
         page_cards[slot("backup")] = vec![setup_card];
         page_cards[slot("links")] = link_rows;
 

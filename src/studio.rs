@@ -11,6 +11,7 @@
 
 mod app_icon;
 mod brand;
+mod cache;
 mod diagnostics;
 mod engine;
 mod ffmpeg;
@@ -31,6 +32,7 @@ mod resident;
 #[allow(dead_code)]
 mod state;
 mod store;
+mod workshop;
 mod we_props;
 mod tray;
 mod tray_menu;
@@ -225,6 +227,23 @@ pub(crate) struct Studio {
     pub(crate) store_sel: Option<usize>,
     store_gen: u64,
     pub(crate) store_scroll: ScrollHandle,
+    /// Workshop page: Steam Workshop browse state (listing, filters, paging).
+    pub(crate) workshop_query: Entity<InputState>,
+    _workshop_query_sub: Subscription,
+    pub(crate) workshop_sort: crate::workshop::Sort,
+    pub(crate) workshop_kind: Option<&'static str>,
+    pub(crate) workshop_items: Vec<crate::workshop::Item>,
+    pub(crate) workshop_page: u32,
+    pub(crate) workshop_pages: u32,
+    pub(crate) workshop_total: u64,
+    pub(crate) workshop_loading: bool,
+    pub(crate) workshop_loaded: bool,
+    pub(crate) workshop_error: Option<String>,
+    pub(crate) workshop_sel: Option<usize>,
+    workshop_gen: u64,
+    pub(crate) workshop_scroll: ScrollHandle,
+    /// Workshop ids already sitting in the library's own Workshop folder.
+    pub(crate) workshop_have: std::collections::HashSet<String>,
     /// Library sort: 0 manual (folder order), 1 name, 2 size (largest first)
     sort_mode: i32,
     /// Library filter pill: 0 All, 1 Favorites (user stars), 2 Recent
@@ -455,6 +474,9 @@ pub(crate) struct Studio {
     /// Lighter copies with "Ask before making a copy" on: the wallpaper waiting for the
     /// user's yes before its automatic copy is made. None = nothing waiting.
     pub(crate) light_ask_for: Option<PathBuf>,
+    /// First launch after updating from a build older than 0.6.1: the dialog
+    /// that points at Clear cache to remove the radial wheel left behind.
+    pub(crate) wheel_notice: bool,
     /// A preset click changed the CRF values; render pushes them to the sliders.
     pub(crate) lighten_sliders_sync: bool,
     /// Preferences > Updates: a check is running off the UI thread.
@@ -811,7 +833,29 @@ impl Studio {
         // the accent the window/tray icons wear from the first frame
         crate::app_icon::set_app_icon(look.accent_base);
         crate::app_icon::apply_to_windows(look.accent_base);
-        let settings0 = load_settings();
+        let mut settings0 = load_settings();
+        // One-time prompt for people updating from a build that still had the
+        // radial wheel. Stamp the version now so it shows once, however the
+        // dialog is answered (Clear cache stays in Preferences > Diagnostics).
+        // Builds up to 0.6.0 never wrote last_version: an existing settings or
+        // engine config file is an install, not a fresh setup, so it counts as
+        // coming from before 0.6.1 ("0.0.0" passes the version check).
+        let prior_version = if settings0.last_version.is_empty()
+            && (crate::diagnostics::state_dir().join("settings.json").is_file()
+                || crate::diagnostics::state_dir().join("config.json").is_file())
+        {
+            "0.0.0".to_string()
+        } else {
+            settings0.last_version.clone()
+        };
+        let wheel_notice0 = crate::updater::wheel_notice_for(
+            &prior_version,
+            crate::updater::CURRENT_VERSION,
+        );
+        if settings0.last_version != crate::updater::CURRENT_VERSION {
+            settings0.last_version = crate::updater::CURRENT_VERSION.to_string();
+            save_settings(&settings0);
+        }
         let speed_slider = cx.new(|_| {
             SliderState::new()
                 .min(0.25)
@@ -1192,6 +1236,17 @@ impl Studio {
                 this.store_begin_search(cx);
             }
         });
+        let workshop_query = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder(crate::i18n::t("Search…"))
+                .default_value("")
+        });
+        let workshop_sub = cx.subscribe(&workshop_query, |this, _, ev: &InputEvent, cx| {
+            if matches!(ev, InputEvent::PressEnter { .. }) {
+                this.workshop_page = 1;
+                this.workshop_begin_search(cx);
+            }
+        });
         // Preferences: the pause-apps field (Enter adds the app).
         let selector_hotkey_state = cx.new(|cx| {
             let cur = if settings0.hotkey_selector.trim().is_empty() {
@@ -1408,6 +1463,21 @@ impl Studio {
             store_sel: None,
             store_gen: 0,
             store_scroll: ScrollHandle::new(),
+            workshop_query,
+            _workshop_query_sub: workshop_sub,
+            workshop_sort: crate::workshop::Sort::Trend,
+            workshop_kind: None,
+            workshop_items: Vec::new(),
+            workshop_page: 1,
+            workshop_pages: 0,
+            workshop_total: 0,
+            workshop_loading: false,
+            workshop_loaded: false,
+            workshop_error: None,
+            workshop_sel: None,
+            workshop_gen: 0,
+            workshop_scroll: ScrollHandle::new(),
+            workshop_have: std::collections::HashSet::new(),
             sort_mode: 0,
             filter_mode: 0,
             recent_paths: recent_paths(),
@@ -1508,6 +1578,7 @@ impl Studio {
             lighten_pending: None,
             light_confirm: false,
             light_ask_for: None,
+            wheel_notice: wheel_notice0,
             lighten_due: None,
             lighten_advanced_open: false,
             lighten_sliders_sync: false,
@@ -1827,6 +1898,7 @@ impl Studio {
         let mut all = vec![
             self.search_state.clone(),
             self.store_query.clone(),
+            self.workshop_query.clone(),
             self.accent_state.clone(),
             self.pause_app_state.clone(),
             self.selector_hotkey_state.clone(),
@@ -2908,6 +2980,9 @@ impl Studio {
         if page == layout::PAGE_STORE && !self.store_loaded && !self.store_loading {
             self.store_begin_search(cx);
         }
+        if page == layout::PAGE_WORKSHOP && !self.workshop_loaded && !self.workshop_loading {
+            self.workshop_begin_search(cx);
+        }
         cx.notify();
     }
 
@@ -3362,6 +3437,187 @@ impl Studio {
                     .mt(px(12.))
                     .child(cancel)
                     .child(turn_on),
+            );
+        div()
+            .absolute()
+            .inset_0()
+            .flex()
+            .items_center()
+            .justify_center()
+            .child(
+                div()
+                    .absolute()
+                    .inset_0()
+                    .bg(gpui_kit::hsla(0., 0., 0., 0.45)),
+            )
+            .child(dialog)
+            .into_any_element()
+    }
+
+    /// Clears the cache off the UI thread. A running engine is stopped
+    /// first: it holds the WebView profile open and, when it is an older
+    /// copy started before an update, it is what can still draw the radial
+    /// wheel. `stop` makes the engine forget the active wallpaper, so the
+    /// state read before stopping is applied again afterwards and the
+    /// desktop comes straight back.
+    pub(crate) fn clear_cache(&mut self, cx: &mut Context<Self>) {
+        let prev = crate::engine::status_live();
+        let settings = crate::state::engine_settings(&self.settings);
+        let mode = self.settings.monitor_mode.clone();
+        let was_live = prev
+            .as_ref()
+            .map(|p| {
+                matches!(
+                    p.state.as_str(),
+                    "video" | "video-starting" | "web" | "scene" | "static-gpu" | "static-fallback" | "paused"
+                )
+            })
+            .unwrap_or(false);
+        let paused = prev.as_ref().map(|p| p.paused).unwrap_or(false);
+        let path = prev.as_ref().map(|p| p.path.clone()).unwrap_or_default();
+        let fit = prev.as_ref().map(|p| p.fit.clone()).unwrap_or_default();
+        let assign_doc = if prev.as_ref().map(|p| !p.assignments.is_empty()).unwrap_or(false) {
+            self.monitor_assignments_doc()
+        } else {
+            Vec::new()
+        };
+        cx.spawn(async move |this, cx| {
+            let freed = cx
+                .background_executor()
+                .spawn(async move {
+                    if was_live {
+                        let _ = crate::engine::stop();
+                        // stop answers before the process is gone; give the
+                        // WebView profile a moment to close its files.
+                        for _ in 0..100 {
+                            if crate::engine::status_live().is_none() {
+                                break;
+                            }
+                            std::thread::sleep(Duration::from_millis(20));
+                        }
+                    }
+                    let freed = crate::cache::clear();
+                    if was_live {
+                        // Booting through play/assign starts this build's
+                        // engine exe beside the studio, not the old one.
+                        if !assign_doc.is_empty() {
+                            let _ = crate::engine::assign_monitors(&assign_doc, &mode);
+                        } else if !path.is_empty() {
+                            let poster = crate::state::poster_for(std::path::Path::new(&path))
+                                .unwrap_or_default();
+                            let fit = if fit.is_empty() {
+                                "fill".to_string()
+                            } else {
+                                fit
+                            };
+                            let _ = crate::engine::play_to(&path, &poster, &fit, &settings, "");
+                        }
+                        if paused {
+                            let _ = crate::engine::pause();
+                        }
+                    }
+                    freed
+                })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                // Preview paths and store/workshop thumbnails pointed into
+                // the cache that just went away; drop them so pages rebuild.
+                this.widget_previews.clear();
+                this.widget_preview_stamps.clear();
+                this.catalog_previews.clear();
+                this.store_loaded = false;
+                this.store_items.clear();
+                this.store_sel = None;
+                this.workshop_loaded = false;
+                this.workshop_items.clear();
+                this.workshop_sel = None;
+                let msg = if freed == 0 {
+                    crate::i18n::t("The cache was already empty").to_string()
+                } else {
+                    crate::i18n::tf(
+                        "Cache cleared · {size} freed",
+                        &[("size", crate::cache::human_size(freed))],
+                    )
+                };
+                this.toast(msg, cx);
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// Shown once on the first launch after an update from a build older
+    /// than 0.6.1: says why the radial wheel can still be on screen and
+    /// offers the cache clear that removes it.
+    pub(crate) fn wheel_notice_layer(&self, cx: &mut Context<Self>) -> AnyElement {
+        if !self.wheel_notice {
+            return div().into_any_element();
+        }
+        let p = self.p;
+        let btn = |id: &'static str, label: &str| {
+            div()
+                .id(id)
+                .px(px(14.))
+                .h(px(30.))
+                .rounded(px(6.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .text_sm()
+                .cursor_pointer()
+                .child(label.to_string())
+        };
+        let not_now = btn("wheel-notice-later", crate::i18n::t("Not now"))
+            .border_1()
+            .border_color(p.border)
+            .text_color(p.text)
+            .hover(|s| s.bg(p.hover))
+            .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                this.wheel_notice = false;
+                cx.notify();
+            }));
+        let clear = btn("wheel-notice-clear", crate::i18n::t("Clear cache"))
+            .bg(p.accent)
+            .text_color(p.accent_text)
+            .font_weight(gpui::FontWeight::SEMIBOLD)
+            .hover(|s| s.opacity(0.92))
+            .on_click(cx.listener(|this, _: &ClickEvent, _, cx| {
+                this.wheel_notice = false;
+                this.clear_cache(cx);
+                cx.notify();
+            }));
+        let dialog = v_flex()
+            .w(px(456.))
+            .p(px(20.))
+            .gap(px(6.))
+            .rounded(px(10.))
+            .border_1()
+            .border_color(p.border)
+            .bg(p.card_bg)
+            .shadow_lg()
+            .child(
+                div()
+                    .text_base()
+                    .font_weight(gpui::FontWeight::SEMIBOLD)
+                    .text_color(p.text)
+                    .child(crate::i18n::t("Clear the cache to remove the radial wheel")),
+            )
+            .child(
+                div()
+                    .text_sm()
+                    .text_color(p.text_secondary)
+                    .child(crate::i18n::t(
+                        "Older builds can keep the radial wheel on screen after this update. Clearing the cache stops that copy and clears out what it left behind. Your wallpapers, playlists and settings stay as they are. The wheel comes back later as a full feature.",
+                    )),
+            )
+            .child(
+                h_flex()
+                    .w_full()
+                    .justify_end()
+                    .gap_2()
+                    .mt(px(12.))
+                    .child(not_now)
+                    .child(clear),
             );
         div()
             .absolute()
@@ -5389,6 +5645,9 @@ impl Render for Studio {
         let vp = window.viewport_size();
         let w = f32::from(vp.width);
         let h = f32::from(vp.height);
+        // Narrow window: the header drops its centered status pill to a
+        // slim strip under the title bar so tabs and transport never clip.
+        let header_compact = w < 1240.0;
         let sc = layout::layout(w, (h - 34.0).max(200.0), self.page, self.inspector_tab);
 
         let on_library = self.page == layout::PAGE_WALLPAPER;
@@ -6384,6 +6643,8 @@ impl Render for Studio {
         // ---------- main column / inspector ----------
         let main: AnyElement = if self.page == layout::PAGE_STORE {
             self.page_transition(self.render_store(cx))
+        } else if self.page == layout::PAGE_WORKSHOP {
+            self.page_transition(self.render_workshop(cx))
         } else if self.page == layout::PAGE_PREFERENCES {
             let body = self.render_preferences(cx);
             self.page_transition(body)
@@ -6446,10 +6707,12 @@ impl Render for Studio {
                     }
                 }
                 let reason_text = reasons.join(", ");
+                let paused_base =
+                    crate::i18n::tf("Paused · {name}", &[("name", format!("{}", name))]);
                 let paused_title = if reason_text.is_empty() {
-                    crate::i18n::tf("Paused · {name}", &[("name", format!("{}", name))])
+                    paused_base
                 } else {
-                    crate::i18n::tf("Paused · {reason_text}", &[("reason_text", format!("{}", reason_text))])
+                    format!("{paused_base} · {reason_text}")
                 };
                 let pill_tip = if pl.paused {
                     let mut lines: Vec<String> = Vec::new();
@@ -6477,6 +6740,9 @@ impl Render for Studio {
                     .id("live-pill")
                     .flex()
                     .items_center()
+                    .min_w_0()
+                    .overflow_hidden()
+                    .max_w(px(if w < 1240.0 { 420.0 } else { (w * 0.28).clamp(240.0, 420.0) }))
                     .gap_2()
                     .h(px(24.))
                     .px_2()
@@ -6492,13 +6758,12 @@ impl Render for Studio {
                     .child(div().w(px(7.)).h(px(7.)).flex_none().rounded_full().bg(dot_color))
                     .child(
                         div()
+                            .min_w_0()
                             .text_xs()
                             .text_color(fg)
                             .truncate()
-                            .child(if pl.paused && !reason_text.is_empty() {
+                            .child(if pl.paused {
                                 paused_title.clone()
-                            } else if pl.paused {
-                                crate::i18n::tf("Paused · {name}", &[("name", format!("{}", name))])
                             } else {
                                 format!("{name} · {}", crate::i18n::t(&pl.fit))
                             }),
@@ -6507,6 +6772,7 @@ impl Render for Studio {
             }
             _ => div().into_any_element(),
         };
+        let mut header_pill: Option<AnyElement> = Some(live_pill);
 
         v_flex()
             .size_full()
@@ -6572,7 +6838,10 @@ impl Render for Studio {
                         this.commit_state(&input, cx);
                     }
                 } else if key == "escape" {
-                    if this.light_ask_for.is_some() {
+                    if this.wheel_notice {
+                        this.wheel_notice = false;
+                        cx.notify();
+                    } else if this.light_ask_for.is_some() {
                         this.light_ask_for = None;
                         cx.notify();
                     } else if this.light_confirm {
@@ -6696,18 +6965,18 @@ impl Render for Studio {
             // next — with Restore/Refresh/Mute behind the `...`
             // overflow. No giant filled tab blocks: the active tab is
             // text + a 2px accent underline, so the row reads calm.
-            .child(
-                TitleBar::new().bg(self.chrome_bar_bg()).child(
-                    h_flex()
+            .child({
+                let header_row = h_flex()
                         .w_full()
                         .h(px(38.))
                         .items_center()
-                        .gap_1()
+                        .gap(px(if header_compact { 0. } else { 4. }))
                         .px(px(10.))
                         .children(
                             [
                                 (crate::i18n::t("Installed"), layout::PAGE_WALLPAPER, Some(self.videos.len())),
                                 (crate::i18n::t("Store"), layout::PAGE_STORE, None),
+                                (crate::i18n::t("Workshop"), layout::PAGE_WORKSHOP, None),
                                 (crate::i18n::t("Playlists"), layout::PAGE_PLAYLISTS, None),
                                 (
                                     crate::i18n::t("Preferences"),
@@ -6726,10 +6995,10 @@ impl Render for Studio {
                                     .id(("top-tab", page_id as u32))
                                     .relative()
                                     .h_full()
-                                    .px(px(10.))
+                                    .px(px(if w < 1240.0 { 7. } else { 10. }))
                                     .flex()
                                     .items_center()
-                                    .gap(px(6.))
+                                    .gap(px(if w < 1240.0 { 4. } else { 6. }))
                                     .border_b_2()
                                     // Over glass the lens is the selected cue: the accent
                                     // underline would be a second one.
@@ -6772,7 +7041,14 @@ impl Render for Studio {
                             })
                             .collect::<Vec<_>>(),
                         )
-                        .child(div().flex_1().min_w_0().flex().justify_center().child(live_pill))
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w_0()
+                                .flex()
+                                .justify_center()
+                                .when(!header_compact, |d| d.child(header_pill.take().unwrap())),
+                        )
                         .child(
                             // Transport: Apply + pause/prev/next + overflow.
                             // Restore, Refresh and Mute live in the menu so
@@ -7002,9 +7278,21 @@ impl Render for Studio {
                                             ),
                                     ))
                                 }),
-                        ),
-                ),
-            )
+                        );
+                TitleBar::new()
+                    .bg(self.chrome_bar_bg())
+                    .child(header_row.into_any_element())
+            })
+            .when(header_compact, |d| {
+                d.child(
+                    h_flex()
+                        .w_full()
+                        .justify_center()
+                        .px(px(10.))
+                        .pb(px(4.))
+                        .when(header_pill.is_some(), |d| d.child(header_pill.take().unwrap())),
+                )
+            })
             .child(
                 // Content area: relative so the toast/palette overlays keep
                 // their absolute anchoring; the column inside is flex.
@@ -7042,6 +7330,7 @@ impl Render for Studio {
                     })
                     .child(self.light_confirm_layer(cx))
                     .child(self.light_ask_layer(cx))
+                    .child(self.wheel_notice_layer(cx))
                     .child(self.ctx_menu_layer(cx))
                     .child(self.drop_overlay_layer()),
             )

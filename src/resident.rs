@@ -390,7 +390,9 @@ unsafe extern "system" fn wnd_proc(
     const WM_RBUTTONUP: u32 = 0x0205;
     if msg == WM_TRAY {
         match (lparam.0 as u32) & 0xFFFF {
-            WM_LBUTTONUP => open_studio(true),
+            // Left click opens the studio, not the picker: the selector is a
+            // deliberate act (its own menu row or the hotkey).
+            WM_LBUTTONUP => open_studio(false),
             WM_RBUTTONUP => show_menu(hwnd),
             _ => {}
         }

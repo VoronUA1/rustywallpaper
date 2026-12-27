@@ -43,6 +43,8 @@ pub enum CmdId {
 fn commands() -> Vec<Cmd> {
     vec![
         Cmd { label: crate::i18n::t("Go to Installed"), keys: "", id: CmdId::Page(layout::PAGE_WALLPAPER) },
+        Cmd { label: crate::i18n::t("Go to Store"), keys: "", id: CmdId::Page(layout::PAGE_STORE) },
+        Cmd { label: crate::i18n::t("Go to Workshop"), keys: "", id: CmdId::Page(layout::PAGE_WORKSHOP) },
         Cmd { label: crate::i18n::t("Go to Playlists"), keys: "", id: CmdId::Page(layout::PAGE_PLAYLISTS) },
         Cmd { label: crate::i18n::t("Go to Preferences"), keys: "", id: CmdId::Page(layout::PAGE_PREFERENCES) },
         Cmd { label: crate::i18n::t("Go to Performance"), keys: "", id: CmdId::Page(layout::PAGE_PERFORMANCE) },

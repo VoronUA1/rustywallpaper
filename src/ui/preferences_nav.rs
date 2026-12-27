@@ -191,6 +191,7 @@ pub(crate) const PAGES: [Page; 15] = [
         name: "Diagnostics",
         blurb: "",
         cards: &[
+            Card { key: "cache", title: "Clear cache", desc: "Thumbnails, posters, previews and browser data. Your wallpapers, playlists and settings stay as they are." },
             Card { key: "logs", title: "Log files", desc: "" },
             Card { key: "report", title: "Report a problem", desc: "" },
             Card { key: "reset", title: "Reset defaults", desc: "" },

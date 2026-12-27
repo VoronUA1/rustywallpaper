@@ -1604,6 +1604,11 @@ pub struct Settings {
     pub window_w: f32,
     #[serde(default = "win_h_default")]
     pub window_h: f32,
+    /// The studio version that last ran, written at startup. Drives the
+    /// one-time "clear the cache to remove the radial wheel" prompt for
+    /// people updating from an older build. Studio-side only.
+    #[serde(default)]
+    pub last_version: String,
 }
 
 pub fn win_w_default() -> f32 {
@@ -1781,6 +1786,7 @@ impl Default for Settings {
             window_y: 0.0,
             window_w: 1280.0,
             window_h: 780.0,
+            last_version: String::new(),
         }
     }
 }

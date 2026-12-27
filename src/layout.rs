@@ -83,6 +83,7 @@ pub const PAGE_DISPLAYS: i32 = 5;
 /// `page` state can never alias it with Desktop.
 pub const PAGE_PERFORMANCE: i32 = 6;
 pub const PAGE_STORE: i32 = 7;
+pub const PAGE_WORKSHOP: i32 = 8;
 pub const INSPECTOR_TAB_PLAYBACK: i32 = 0;
 pub const INSPECTOR_TAB_ADJUST: i32 = 1;
 pub const DESKTOP_TAB_TASKBAR: i32 = 0;

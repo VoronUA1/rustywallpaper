@@ -14,7 +14,7 @@ use crate::store::{Item, MediaFilter, SourceChoice};
 use crate::Studio;
 
 impl Studio {
-    fn store_chip_style(
+    pub(crate) fn store_chip_style(
         d: gpui::Stateful<gpui::Div>,
         on: bool,
         p: &Palette,
@@ -237,8 +237,8 @@ impl Studio {
                         d.child(
                             div()
                                 .w_full()
-                                .h(px(30.))
-                                .overflow_hidden()
+                                .h(px(34.))
+                                .line_clamp(2)
                                 .text_xs()
                                 .text_color(p.text_tertiary)
                                 .child(item.description.clone()),
@@ -308,13 +308,14 @@ impl Studio {
         let p = self.p;
 
         let source_chips = [
-            (SourceChoice::All, crate::i18n::t("All").to_string()),
             (SourceChoice::Nasa, "NASA".to_string()),
             (SourceChoice::Commons, "Wikimedia Commons".to_string()),
         ];
         let mut source_row: Vec<AnyElement> = Vec::new();
         for (idx, (choice, label)) in source_chips.into_iter().enumerate() {
             let on = self.store_source == choice;
+            // No "All" chip: leaving every source chip dark means all
+            // sources, so clicking the active one clears the filter.
             let chip = Self::store_chip_style(
                 div().id(("store-source-chip", idx as u32)),
                 on,
@@ -322,8 +323,13 @@ impl Studio {
             )
             .child(label)
             .on_click(cx.listener(move |this, _, _, cx| {
-                if this.store_source != choice {
-                    this.store_source = choice;
+                let next = if this.store_source == choice {
+                    SourceChoice::All
+                } else {
+                    choice
+                };
+                if this.store_source != next {
+                    this.store_source = next;
                     this.store_begin_search(cx);
                 }
             }))
@@ -333,7 +339,6 @@ impl Studio {
 
         let mut filter_row: Vec<AnyElement> = Vec::new();
         for (idx, (filter, label)) in [
-            (MediaFilter::All, crate::i18n::t("All").to_string()),
             (MediaFilter::Image, crate::i18n::t("Image").to_string()),
             (MediaFilter::Video, crate::i18n::t("Video").to_string()),
         ]
@@ -348,8 +353,13 @@ impl Studio {
             )
             .child(label)
             .on_click(cx.listener(move |this, _, _, cx| {
-                if this.store_kind != filter {
-                    this.store_kind = filter;
+                let next = if this.store_kind == filter {
+                    MediaFilter::All
+                } else {
+                    filter
+                };
+                if this.store_kind != next {
+                    this.store_kind = next;
                     this.store_begin_search(cx);
                 }
             }))
@@ -416,8 +426,22 @@ impl Studio {
                 .items_center()
                 .gap_2()
                 .flex_wrap()
+                .child(
+                    div()
+                        .w(px(48.))
+                        .text_xs()
+                        .text_color(p.text_tertiary)
+                        .child(crate::i18n::t("Source")),
+                )
                 .children(source_row)
                 .child(div().w(px(1.)).h(px(18.)).bg(p.border).mx_1())
+                .child(
+                    div()
+                        .w(px(34.))
+                        .text_xs()
+                        .text_color(p.text_tertiary)
+                        .child(crate::i18n::t("Type")),
+                )
                 .children(filter_row)
                 .into_any_element(),
         );
@@ -517,7 +541,7 @@ impl Studio {
                             .child(
                                 v_flex()
                                     .w_full()
-                                    .max_w(px(1020.))
+                                    .max_w(px(1400.))
                                     .mx_auto()
                                     .gap_3()
                                     .child(

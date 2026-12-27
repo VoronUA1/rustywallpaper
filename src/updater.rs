@@ -41,6 +41,28 @@ pub enum UpdateCheck {
 /// Compiled Studio version (workspace `Cargo.toml`).
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 
+/// The release in which the radial wheel was removed. Anyone who ran a build
+/// older than this can still have the wheel on screen (an older engine copy
+/// left running), so the update prompt points them at Clear cache once.
+const WHEEL_CLEARED_IN: &str = "0.6.1";
+
+/// True when `last` is the version the studio last ran: the user just updated
+/// from a build older than 0.6.1 to this one. A fresh install (`last` empty)
+/// never shows the prompt, and neither does a relaunch of the same build.
+#[must_use]
+pub fn wheel_notice_for(last: &str, current: &str) -> bool {
+    let Some(previous) = litewall_core::updates::parse_semver(last) else {
+        return false;
+    };
+    let Some(now) = litewall_core::updates::parse_semver(current) else {
+        return false;
+    };
+    let Some(cleared) = litewall_core::updates::parse_semver(WHEEL_CLEARED_IN) else {
+        return false;
+    };
+    previous != now && previous < cleared
+}
+
 /// Runs one forced update check on the calling thread (spawn it off the
 /// UI thread). Never downloads or installs anything.
 #[must_use]
@@ -150,5 +172,18 @@ mod tests {
         // verify the public enum carries it without hitting the network.
         let check = UpdateCheck::NotConfigured;
         assert_eq!(check, UpdateCheck::NotConfigured);
+    }
+
+    #[test]
+    fn wheel_notice_only_after_updating_from_before_the_removal() {
+        // Updated from 0.6.0 or older to the build that clears the wheel.
+        assert!(wheel_notice_for("0.6.0", "0.6.1"));
+        assert!(wheel_notice_for("0.5.3", "0.6.1"));
+        // Already on 0.6.1 (relaunch) and later updates: never again.
+        assert!(!wheel_notice_for("0.6.1", "0.6.1"));
+        assert!(!wheel_notice_for("0.6.1", "0.6.2"));
+        // Fresh install, missing or garbled value: no prompt.
+        assert!(!wheel_notice_for("", "0.6.1"));
+        assert!(!wheel_notice_for("dev", "0.6.1"));
     }
 }

@@ -249,6 +249,12 @@ fn short(text: &str, limit: usize) -> String {
     out.trim().to_string()
 }
 
+/// Tag-stripped, whitespace-collapsed text for another page's card copy
+/// (the Workshop browser reuses the card layout).
+pub fn plain_text(raw: &str) -> String {
+    short(&strip_html(raw), 220)
+}
+
 fn hash_text(text: &str) -> u64 {
     let mut h = DefaultHasher::new();
     text.hash(&mut h);
