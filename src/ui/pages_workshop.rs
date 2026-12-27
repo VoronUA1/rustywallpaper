@@ -1,6 +1,6 @@
 //! Workshop page: browse the Steam Workshop for Wallpaper Engine inside the
-//! studio. Listing only — subscribing happens in Steam, and anything
-//! subscribed shows up in the library through the WE library scan.
+//! studio. Subscribing happens in Steam; subscribed items show up in the
+//! library through the WE library scan and can be applied from their card.
 
 use gpui_kit::component::input::Input;
 use gpui_kit::component::scroll::{Scrollbar, ScrollbarMode};
@@ -31,10 +31,16 @@ impl Studio {
                 .background_executor()
                 .spawn(async move { crate::workshop::search(sort, &query, kind, page) })
                 .await;
+            let preview_jobs = match &result {
+                Ok(listing) => crate::workshop::preview_jobs(&listing.items),
+                Err(_) => Vec::new(),
+            };
+            let mut accepted = false;
             let _ = this.update(cx, |this, cx| {
                 if this.workshop_gen != generation {
                     return;
                 }
+                accepted = true;
                 this.workshop_loading = false;
                 match result {
                     Ok(listing) => {
@@ -55,6 +61,25 @@ impl Studio {
                             "Could not load the Workshop: {error}",
                             &[("error", e)],
                         ));
+                    }
+                }
+                cx.notify();
+            });
+            if !accepted || preview_jobs.is_empty() {
+                return;
+            }
+            // Thumbnails arrive after the grid is already on screen.
+            let found = cx
+                .background_executor()
+                .spawn(async move { crate::workshop::fetch_previews(preview_jobs) })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                if this.workshop_gen != generation {
+                    return;
+                }
+                for (id, path) in found {
+                    if let Some(item) = this.workshop_items.iter_mut().find(|i| i.id == id) {
+                        item.preview_path = path;
                     }
                 }
                 cx.notify();
@@ -84,6 +109,13 @@ impl Studio {
     fn workshop_card(&self, i: usize, item: &Item, p: Palette, cx: &mut Context<Self>) -> AnyElement {
         let selected = self.workshop_sel == Some(i);
         let have = self.workshop_have.contains(&item.id);
+        let library_index = have.then(|| {
+            self.videos
+                .iter()
+                .position(|v| {
+                    crate::workshop_meta::workshop_id_for_path(v).as_deref() == Some(item.id.as_str())
+                })
+        }).flatten();
         let badge = if item.kind.is_empty() {
             crate::i18n::t("Workshop").to_string()
         } else {
@@ -217,6 +249,34 @@ impl Studio {
                             .w_full()
                             .items_center()
                             .gap_1()
+                            .when(library_index.is_some(), |d| {
+                                let apply_id = item.id.clone();
+                                d.child(
+                                    div()
+                                        .id(("workshop-apply", idx as u32))
+                                        .px_2()
+                                        .py_1()
+                                        .rounded(px(5.))
+                                        .border_1()
+                                        .border_color(p.accent)
+                                        .text_xs()
+                                        .font_weight(gpui::FontWeight::SEMIBOLD)
+                                        .text_color(p.accent)
+                                        .cursor_pointer()
+                                        .hover(|s| s.bg(p.tile_hover))
+                                        .on_click(cx.listener(move |this, _, _, cx| {
+                                            let id = apply_id.clone();
+                                            if let Some(i) = this.videos.iter().position(|v| {
+                                                crate::workshop_meta::workshop_id_for_path(v).as_deref()
+                                                    == Some(id.as_str())
+                                            }) {
+                                                this.selected = Some(i);
+                                                this.apply(cx);
+                                            }
+                                        }))
+                                        .child(crate::i18n::t("Apply")),
+                                )
+                            })
                             .child(
                                 div()
                                     .id(("workshop-steam", idx as u32))

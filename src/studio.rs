@@ -3076,8 +3076,12 @@ impl Studio {
         if page == layout::PAGE_STORE && !self.store_loaded && !self.store_loading {
             self.store_begin_search(cx);
         }
-        if page == layout::PAGE_WORKSHOP && !self.workshop_loaded && !self.workshop_loading {
-            self.workshop_begin_search(cx);
+        if page == layout::PAGE_WORKSHOP {
+            // Picks up anything subscribed in Steam since the last visit.
+            self.rescan_library_off_thread(cx);
+            if !self.workshop_loaded && !self.workshop_loading {
+                self.workshop_begin_search(cx);
+            }
         }
         cx.notify();
     }
@@ -4067,6 +4071,11 @@ impl Studio {
                 if this.selected.is_none() && !this.videos.is_empty() {
                     this.selected = Some(0);
                 }
+                this.workshop_have = this
+                    .videos
+                    .iter()
+                    .filter_map(|p| crate::workshop_meta::workshop_id_for_path(p))
+                    .collect();
                 cx.notify();
             });
         })

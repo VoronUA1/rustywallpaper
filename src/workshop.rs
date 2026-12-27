@@ -293,50 +293,75 @@ fn preview_file(id: &str) -> PathBuf {
     dir.join(format!("{id}.jpg"))
 }
 
-/// One page of the Workshop plus cached preview thumbnails. Blocking: call
-/// it from the background executor.
+/// One page of the Workshop listing. Blocking: call it from the background
+/// executor. Cached thumbnails are attached; missing ones are left for
+/// `preview_jobs` + `fetch_previews` so the grid shows without waiting on
+/// thirty image downloads.
 pub fn search(sort: Sort, query: &str, kind: Option<&str>, page: u32) -> Result<Listing, String> {
     let url = browse_url(sort, query, kind, page);
     let html = fetch_text(&url, 30)?;
     let mut listing = parse_page(&html)?;
-    if listing.items.is_empty() {
-        return Ok(listing);
-    }
     for item in &mut listing.items {
-        item.preview_path = preview_file(&item.id);
+        let path = preview_file(&item.id);
+        if path.is_file() {
+            item.preview_path = path;
+        }
     }
-    // Thumbnails download in parallel small groups; a missing preview leaves
-    // the card on its placeholder rather than failing the page.
-    let jobs: Vec<(String, String, PathBuf)> = listing
-        .items
+    Ok(listing)
+}
+
+/// The preview downloads still missing for a listing page.
+pub fn preview_jobs(items: &[Item]) -> Vec<(String, String, PathBuf)> {
+    items
         .iter()
-        .map(|i| (i.id.clone(), i.preview_url.clone(), i.preview_path.clone()))
-        .filter(|(_, url, path)| {
-            !path.exists()
-                && (url.starts_with("https://") || url.starts_with("http://"))
+        .filter_map(|item| {
+            let path = preview_file(&item.id);
+            if path.is_file() {
+                return None;
+            }
+            let url = thumb_url(item.preview_url.trim());
+            if url.starts_with("https://") || url.starts_with("http://") {
+                Some((item.id.clone(), url, path))
+            } else {
+                None
+            }
         })
-        .collect();
+        .collect()
+}
+
+/// Steam serves the raw preview at full size unless asked to scale it. The
+/// same `imw` query its own pages use cuts a 1024px JPEG from ~600 KB to
+/// ~20 KB; animated GIF previews ignore it.
+fn thumb_url(url: &str) -> String {
+    if url.contains("images.steamusercontent.com/") && !url.contains("imw=") {
+        let sep = if url.contains('?') { '&' } else { '?' };
+        format!("{url}{sep}imw=512&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false")
+    } else {
+        url.to_string()
+    }
+}
+
+/// Downloads missing preview thumbnails on a small worker pool and returns
+/// the ones that landed. Blocking: call it from the background executor.
+pub fn fetch_previews(jobs: Vec<(String, String, PathBuf)>) -> Vec<(String, PathBuf)> {
     let next = AtomicUsize::new(0);
-    let workers = jobs.len().min(6);
+    let workers = jobs.len().min(8);
+    let done: std::sync::Mutex<Vec<(String, PathBuf)>> =
+        std::sync::Mutex::new(Vec::with_capacity(jobs.len()));
     std::thread::scope(|scope| {
         for _ in 0..workers {
-            scope.spawn(|| {
-                loop {
-                    let at = next.fetch_add(1, Ordering::Relaxed);
-                    let Some((_, url, path)) = jobs.get(at) else { break };
-                    if fetch_binary(url, path, 20).is_err() {
-                        let _ = std::fs::remove_file(path);
-                    }
+            scope.spawn(|| loop {
+                let at = next.fetch_add(1, Ordering::Relaxed);
+                let Some((id, url, path)) = jobs.get(at) else { break };
+                if fetch_binary(url, path, 20).is_err() {
+                    let _ = std::fs::remove_file(path);
+                } else if let Ok(mut list) = done.lock() {
+                    list.push((id.clone(), path.clone()));
                 }
             });
         }
     });
-    for item in &mut listing.items {
-        if !item.preview_path.is_file() {
-            item.preview_path = PathBuf::new();
-        }
-    }
-    Ok(listing)
+    done.into_inner().unwrap_or_default()
 }
 
 /// A compact size such as `25 MB` or `1.2 GB`.
