@@ -1,4 +1,4 @@
-//! Store page: search NASA Images and Wikimedia Commons, show a grid of
+//! Store page: search NASA Images, Wikimedia Commons and Openverse, show a grid of
 //! credited previews, and install a result into the library in one click.
 //! The network work happens on the background executor; this file only
 //! reads the cached items and draws them.
@@ -310,6 +310,7 @@ impl Studio {
         let source_chips = [
             (SourceChoice::Nasa, "NASA".to_string()),
             (SourceChoice::Commons, "Wikimedia Commons".to_string()),
+            (SourceChoice::Openverse, "Openverse".to_string()),
         ];
         let mut source_row: Vec<AnyElement> = Vec::new();
         for (idx, (choice, label)) in source_chips.into_iter().enumerate() {
@@ -558,7 +559,7 @@ impl Studio {
                                                 div()
                                                     .text_sm()
                                                     .text_color(p.text_secondary)
-                                                    .child("NASA · Wikimedia Commons"),
+                                                    .child("NASA · Wikimedia Commons · Openverse"),
                                             ),
                                     )
                                     .children(body),
