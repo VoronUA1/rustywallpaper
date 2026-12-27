@@ -1,9 +1,9 @@
 //! UI language, from rustyfiles' look.json `language` value (or `--lang`, or Windows).
 //!
-//! English plus twelve translations: Turkish, German, Spanish, French, Portuguese
-//! (Brazil), Russian, Simplified and Traditional Chinese, Japanese, Hindi, Malayalam
-//! and Gujarati. Unknown languages and strings not in the table fall back to English.
-//! Format strings keep their placeholders.
+//! English plus thirteen translations: Turkish, German, Spanish, French, Portuguese
+//! (Brazil), Russian, Simplified and Traditional Chinese, Japanese, Korean, Hindi,
+//! Malayalam and Gujarati. Unknown languages and strings not in the table fall back to
+//! English. Format strings keep their placeholders.
 
 use std::sync::atomic::{AtomicU8, Ordering};
 
@@ -25,6 +25,8 @@ mod zh_cn;
 mod zh_tw;
 #[path = "i18n/ja.rs"]
 mod ja;
+#[path = "i18n/ko.rs"]
+mod ko;
 #[path = "i18n/hi.rs"]
 mod hi;
 #[path = "i18n/ml.rs"]
@@ -1001,7 +1003,7 @@ pub struct Language {
     text: &'static [&'static str],
 }
 
-static LANGUAGES: [Language; 13] = [
+static LANGUAGES: [Language; 14] = [
     Language { code: "en", text: &KEYS },
     Language { code: "tr", text: &tr::TEXT },
     Language { code: "de", text: &de::TEXT },
@@ -1012,6 +1014,7 @@ static LANGUAGES: [Language; 13] = [
     Language { code: "zh-CN", text: &zh_cn::TEXT },
     Language { code: "zh-TW", text: &zh_tw::TEXT },
     Language { code: "ja", text: &ja::TEXT },
+    Language { code: "ko", text: &ko::TEXT },
     Language { code: "hi", text: &hi::TEXT },
     Language { code: "ml", text: &ml::TEXT },
     Language { code: "gu", text: &gu::TEXT },
@@ -1063,6 +1066,7 @@ fn language_index(tag: &str) -> Option<usize> {
         "português" | "portuguese" => "pt-BR",
         "русский" | "russian" => "ru",
         "日本語" | "japanese" => "ja",
+        "한국어" | "korean" => "ko",
         "हिन्दी" | "हिंदी" | "hindi" => "hi",
         "മലയാളം" | "malayalam" => "ml",
         "ગુજરાતી" | "gujarati" => "gu",
@@ -1136,6 +1140,7 @@ pub fn system_language() -> &'static str {
                 0x19 => "ru",
                 0x04 => "zh-CN",
                 0x11 => "ja",
+                0x12 => "ko",
                 0x39 => "hi",
                 0x4c => "ml",
                 0x47 => "gu",
@@ -1199,6 +1204,42 @@ mod tests {
         assert_eq!(language(), "zh-CN");
         set_language("ja-JP");
         assert_eq!(language(), "ja");
+        set_language("ko");
+        assert_eq!(language(), "ko");
+        assert_eq!(t("Make copy"), "복사본 만들기");
+        assert_eq!(t("Clear cache"), "캐시 비우기");
+        assert_eq!(t("Workshop"), "창작마당");
+        assert_eq!(
+            tf(
+                "Imported {copied} wallpaper{plural}",
+                &[("copied", "3".to_string()), ("plural", "s".to_string())],
+            ),
+            "배경화면 3개를 가져왔습니다"
+        );
+        assert_eq!(
+            tf(
+                "{n} screen{plural}",
+                &[("n", "2".to_string()), ("plural", "s".to_string())],
+            ),
+            "화면 2개"
+        );
+        assert_eq!(
+            tf(
+                "Setup imported. {missing} {noun} in the backup {verb} not on this PC.",
+                &[
+                    ("missing", "2".to_string()),
+                    ("noun", t("library files").to_string()),
+                    ("verb", t("are").to_string()),
+                ],
+            ),
+            "설정을 가져왔습니다. 백업에 있는 라이브러리 파일 2개가 이 PC에 없습니다."
+        );
+        set_language("ko-KR");
+        assert_eq!(language(), "ko");
+        set_language("한국어");
+        assert_eq!(language(), "ko");
+        set_language("korean");
+        assert_eq!(language(), "ko");
         set_language("hi-IN");
         assert_eq!(language(), "hi");
         set_language("ml");
@@ -1209,5 +1250,38 @@ mod tests {
         assert_eq!(language(), "en");
         assert_eq!(t("Make copy"), "Make copy");
         assert!(tf("Paused · {name}", &[("name", "x".to_string())]).contains(&t("Paused · {name}").replace("{name}", "x")));
+    }
+
+    #[test]
+    fn korean_placeholders_match_keys() {
+        fn placeholders(s: &str) -> Vec<&str> {
+            let mut out = Vec::new();
+            let mut rest = s;
+            while let Some(start) = rest.find('{') {
+                let after = &rest[start..];
+                if let Some(end) = after.find('}') {
+                    out.push(&after[..=end]);
+                    rest = &after[end + 1..];
+                } else {
+                    break;
+                }
+            }
+            out.sort_unstable();
+            out
+        }
+        for (idx, (en, ko)) in KEYS.iter().zip(ko::TEXT.iter()).enumerate() {
+            // Korean does not inflect nouns or verbs by English plural rules, so
+            // English-only grammar slots ({plural}, {verb}) are intentionally omitted.
+            let en_ph: Vec<&str> = placeholders(en)
+                .into_iter()
+                .filter(|p| !matches!(*p, "{plural}" | "{verb}"))
+                .collect();
+            let ko_ph = placeholders(ko);
+            assert_eq!(
+                en_ph,
+                ko_ph,
+                "placeholder mismatch at index {idx}: en={en:?}, ko={ko:?}"
+            );
+        }
     }
 }
