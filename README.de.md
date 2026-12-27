@@ -46,8 +46,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-3F8FE8?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-3F8FE8?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
 </p>
 
 <p align="center">
@@ -68,11 +68,11 @@
 
 > **Benötigt:** Windows 10 (Version 2004 oder neuer) oder Windows 11, x64 und eine Direct3D 11-GPU. Web-Hintergrundbilder verwenden WebView2.
 
-Download von der [Version v0.6.0](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.6.0):
+Download von der [Version v0.6.1](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.6.1):
 
-| [Installer](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe) | [ZIP](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip) |
+| [Installer](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-setup-x64.exe) | [ZIP](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-x64.zip) |
 |---|---|
-| `rustywallpaper-0.6.0-setup-x64.exe` | `rustywallpaper-0.6.0-x64.zip` |
+| `rustywallpaper-0.6.1-setup-x64.exe` | `rustywallpaper-0.6.1-x64.zip` |
 | Installation pro Benutzer auf `%LOCALAPPDATA%\Programs\RustyWallpaper`, Startmenü-Verknüpfung, optionales Desktop-Symbol und ein Deinstallationseintrag. Keine Administratorrechte. | Entpacken Sie es in einen beliebigen Ordner und führen Sie `rustywallpaper.exe` aus. Halten Sie `rustywallpaper.exe` und `rustywallpaper-engine.exe` zusammen; das Studio startet die Engine selbst. |
 
 > Ihre Bibliothek und Einstellungen in `%LOCALAPPDATA%\RustyWallpaper` überleben eine Deinstallation. Die Binärdateien sind nicht codesigniert, daher fragt SmartScreen möglicherweise einmal nach.
@@ -292,7 +292,7 @@ Bei den Benchmarks handelt es sich um Läufe, die auf der oben genannten Maschin
 
 ## Status
 
-0.6.0 ist die aktuelle Version. Gebaut und getestet auf Windows 11 x64; Auf Windows 10 fällt das Studio auf ein solides Fenster zurück und wurde noch nicht auf Windows 10-Hardware ausgeführt. Fehlerberichte und Pull-Requests sind willkommen.
+0.6.1 ist die aktuelle Version. Gebaut und getestet auf Windows 11 x64; Auf Windows 10 fällt das Studio auf ein solides Fenster zurück und wurde noch nicht auf Windows 10-Hardware ausgeführt. Fehlerberichte und Pull-Requests sind willkommen.
 
 <a id="build"></a>
 ## Bauen
@@ -301,7 +301,7 @@ Bei den Benchmarks handelt es sich um Läufe, die auf der oben genannten Maschin
 cargo build --release
 ```
 
-Erzeugt `rustywallpaper.exe` (Studio, das Wurzelpaket) und `rustywallpaper-engine.exe` (`rustywallpaper-runtime`). `python tools/make_installer.py --version 0.6.0` baut aus den beiden das Setup-exe (braucht Inno Setup 6); `python tools/package_addon.py` baut die ZIP. `--selector`, `--resident`, `--export-setup` und `--import-setup` sind die Schalter des Studios; `rustywallpaper-engine.exe --status` druckt Build und Zustand, `--help` listet die Befehle der Engine.
+Erzeugt `rustywallpaper.exe` (Studio, das Wurzelpaket) und `rustywallpaper-engine.exe` (`rustywallpaper-runtime`). `python tools/make_installer.py --version 0.6.1` baut aus den beiden das Setup-exe (braucht Inno Setup 6); `python tools/package_addon.py` baut die ZIP. `--selector`, `--resident`, `--export-setup` und `--import-setup` sind die Schalter des Studios; `rustywallpaper-engine.exe --status` druckt Build und Zustand, `--help` listet die Befehle der Engine.
 
 ## Community
 

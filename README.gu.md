@@ -46,8 +46,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-3F8FE8?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-3F8FE8?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
 </p>
 
 <p align="center">
@@ -68,11 +68,11 @@
 
 > **જરૂરિયાતો:** Windows 10 (સંસ્કરણ 2004 અથવા નવું) અથવા Windows 11, x64 અને Direct3D 11 GPU. વેબ વૉલપેપર્સ WebView2 નો ઉપયોગ કરે છે.
 
-[v0.6.0 રિલીઝ](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.6.0) પરથી ડાઉનલોડ કરો:
+[v0.6.1 રિલીઝ](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.6.1) પરથી ડાઉનલોડ કરો:
 
-| [ઇન્સ્ટૉલર](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-setup-x64.exe) | [Zip](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.0/rustywallpaper-0.6.0-x64.zip) |
+| [ઇન્સ્ટૉલર](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-setup-x64.exe) | [Zip](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-x64.zip) |
 |---|---|
-| `rustywallpaper-0.6.0-setup-x64.exe` | `rustywallpaper-0.6.0-x64.zip` |
+| `rustywallpaper-0.6.1-setup-x64.exe` | `rustywallpaper-0.6.1-x64.zip` |
 | `%LOCALAPPDATA%\Programs\RustyWallpaper`, સ્ટાર્ટ મેનૂ શૉર્ટકટ, વૈકલ્પિક ડેસ્કટૉપ આઇકન અને અનઇન્સ્ટોલ એન્ટ્રી પર વપરાશકર્તા દીઠ ઇન્સ્ટૉલ. કોઈ વ્યવસ્થાપક અધિકારો નથી. | ગમે ત્યાં અનઝિપ કરો અને `rustywallpaper.exe` ચલાવો. `rustywallpaper.exe` અને `rustywallpaper-engine.exe` સાથે રાખો; સ્ટુડિયો પોતે એન્જિન શરૂ કરે છે. |
 
 > `%LOCALAPPDATA%\RustyWallpaper` માં તમારી લાઇબ્રેરી અને સેટિંગ્સ અનઇન્સ્ટોલથી બચી જાય છે. દ્વિસંગી કોડ-હસ્તાક્ષરિત નથી, તેથી SmartScreen એકવાર પૂછી શકે છે.
@@ -292,7 +292,7 @@
 
 ## સ્થિતિ
 
-0.6.0 વર્તમાન પ્રકાશન છે. Windows 11 x64 પર બિલ્ટ અને ચકાસાયેલ; Windows 10 પર સ્ટુડિયો નક્કર વિન્ડો પર પાછો આવે છે અને Windows 10 હાર્ડવેર પર હજુ સુધી ચલાવવામાં આવ્યો નથી. બગ રિપોર્ટ્સ અને પુલ વિનંતીઓનું સ્વાગત છે.
+0.6.1 વર્તમાન પ્રકાશન છે. Windows 11 x64 પર બિલ્ટ અને ચકાસાયેલ; Windows 10 પર સ્ટુડિયો નક્કર વિન્ડો પર પાછો આવે છે અને Windows 10 હાર્ડવેર પર હજુ સુધી ચલાવવામાં આવ્યો નથી. બગ રિપોર્ટ્સ અને પુલ વિનંતીઓનું સ્વાગત છે.
 
 <a id="build"></a>
 ## બિલ્ડ
@@ -301,7 +301,7 @@
 cargo build --release
 ```
 
-`rustywallpaper.exe` (સ્ટુડિયો, રૂટ પૅકેજ) અને `rustywallpaper-engine.exe` (`rustywallpaper-runtime`) બને છે. `python tools/make_installer.py --version 0.6.0` આ બે બાઇનરીમાંથી સેટઅપ exe બનાવે છે (Inno Setup 6 જોઈએ); `python tools/package_addon.py` zip બનાવે છે. `--selector`, `--resident`, `--export-setup` અને `--import-setup` સ્ટુડિયોના ફ્લૅગ છે; `rustywallpaper-engine.exe --status` બિલ્ડ અને સ્થિતિ છાપે છે અને `--help` એન્જિનના આદેશોની યાદી આપે છે.
+`rustywallpaper.exe` (સ્ટુડિયો, રૂટ પૅકેજ) અને `rustywallpaper-engine.exe` (`rustywallpaper-runtime`) બને છે. `python tools/make_installer.py --version 0.6.1` આ બે બાઇનરીમાંથી સેટઅપ exe બનાવે છે (Inno Setup 6 જોઈએ); `python tools/package_addon.py` zip બનાવે છે. `--selector`, `--resident`, `--export-setup` અને `--import-setup` સ્ટુડિયોના ફ્લૅગ છે; `rustywallpaper-engine.exe --status` બિલ્ડ અને સ્થિતિ છાપે છે અને `--help` એન્જિનના આદેશોની યાદી આપે છે.
 
 ## કમ્યુનિટી
 
