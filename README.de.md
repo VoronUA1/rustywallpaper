@@ -301,7 +301,7 @@ Bei den Benchmarks handelt es sich um Läufe, die auf der oben genannten Maschin
 cargo build --release
 ```
 
-Erzeugt `rustywallpaper.exe` (Studio, das Wurzelpaket) und `rustywallpaper-engine.exe` (`litewall-runtime`). `python tools/make_installer.py --version 0.6.0` baut aus den beiden das Setup-exe (braucht Inno Setup 6); `python tools/package_addon.py` baut die ZIP. `--selector`, `--resident`, `--export-setup` und `--import-setup` sind die Schalter des Studios; `rustywallpaper-engine.exe --status` druckt Build und Zustand, `--help` listet die Befehle der Engine.
+Erzeugt `rustywallpaper.exe` (Studio, das Wurzelpaket) und `rustywallpaper-engine.exe` (`rustywallpaper-runtime`). `python tools/make_installer.py --version 0.6.0` baut aus den beiden das Setup-exe (braucht Inno Setup 6); `python tools/package_addon.py` baut die ZIP. `--selector`, `--resident`, `--export-setup` und `--import-setup` sind die Schalter des Studios; `rustywallpaper-engine.exe --status` druckt Build und Zustand, `--help` listet die Befehle der Engine.
 
 ## Community
 

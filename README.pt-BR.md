@@ -301,7 +301,7 @@ Os benchmarks são execuções medidas na máquina mencionada acima. As linhas f
 cargo build --release
 ```
 
-Produz `rustywallpaper.exe` (o estúdio, o pacote raiz) e `rustywallpaper-engine.exe` (`litewall-runtime`). `python tools/make_installer.py --version 0.6.0` monta o exe de instalação a partir desses dois binários (precisa do Inno Setup 6); `python tools/package_addon.py` monta o zip. `--selector`, `--resident`, `--export-setup` e `--import-setup` são as opções do estúdio; `rustywallpaper-engine.exe --status` imprime a compilação e o estado e `--help` lista os comandos do motor.
+Produz `rustywallpaper.exe` (o estúdio, o pacote raiz) e `rustywallpaper-engine.exe` (`rustywallpaper-runtime`). `python tools/make_installer.py --version 0.6.0` monta o exe de instalação a partir desses dois binários (precisa do Inno Setup 6); `python tools/package_addon.py` monta o zip. `--selector`, `--resident`, `--export-setup` e `--import-setup` são as opções do estúdio; `rustywallpaper-engine.exe --status` imprime a compilação e o estado e `--help` lista os comandos do motor.
 
 ## Comunidade
 

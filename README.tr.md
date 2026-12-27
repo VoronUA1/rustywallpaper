@@ -301,7 +301,7 @@ Karşılaştırmalar yukarıda adı geçen bir makinede ölçülen çalışmalar
 cargo build --release
 ```
 
-`rustywallpaper.exe` (stüdyo, kök paket) ve `rustywallpaper-engine.exe` (`litewall-runtime`) üretilir. `python tools/make_installer.py --version 0.6.0` bu iki dosyadan kurulum exe'sini oluşturur (Inno Setup 6 gerekir); `python tools/package_addon.py` zip dosyasını oluşturur. `--selector`, `--resident`, `--export-setup` ve `--import-setup` stüdyonun bayraklarıdır; `rustywallpaper-engine.exe --status` derlemeyi ve durumu yazdırır, `--help` moturun komutlarını listeler.
+`rustywallpaper.exe` (stüdyo, kök paket) ve `rustywallpaper-engine.exe` (`rustywallpaper-runtime`) üretilir. `python tools/make_installer.py --version 0.6.0` bu iki dosyadan kurulum exe'sini oluşturur (Inno Setup 6 gerekir); `python tools/package_addon.py` zip dosyasını oluşturur. `--selector`, `--resident`, `--export-setup` ve `--import-setup` stüdyonun bayraklarıdır; `rustywallpaper-engine.exe --status` derlemeyi ve durumu yazdırır, `--help` moturun komutlarını listeler.
 
 ## Topluluk
 

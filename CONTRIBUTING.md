@@ -24,7 +24,7 @@ with the "Desktop development with C++" workload. The studio and the engine are 
 packages in one workspace:
 
 ```
-cargo build --release -p rustywallpaper -p litewall-runtime
+cargo build --release -p rustywallpaper -p rustywallpaper-runtime
 ```
 
 That produces `target\release\rustywallpaper.exe` (the studio) and
@@ -38,7 +38,7 @@ One GitHub Actions check runs on every pull request: **Build and test (Windows)*
 run locally:
 
 ```
-cargo build --release -p rustywallpaper -p litewall-runtime
+cargo build --release -p rustywallpaper -p rustywallpaper-runtime
 cargo test -p litewall-core
 cargo test --release -p frame-web --lib
 ```

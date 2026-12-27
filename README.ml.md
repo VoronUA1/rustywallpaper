@@ -301,7 +301,7 @@ gpui-kit വഴി GPUI ഉപയോഗിച്ച് വരച്ച Rust പ�
 cargo build --release
 ```
 
-`rustywallpaper.exe` (സ്റ്റുഡിയോ, റൂട്ട് പാക്കേജ്), `rustywallpaper-engine.exe` (`litewall-runtime`) എന്നിവ ഉണ്ടാകും. `python tools/make_installer.py --version 0.6.0` ഈ രണ്ട് ബൈനറികളിൽ നിന്ന് സെറ്റപ്പ് exe ഉണ്ടാക്കുന്നു (Inno Setup 6 വേണം); `python tools/package_addon.py` zip ഉണ്ടാക്കുന്നു. `--selector`, `--resident`, `--export-setup`, `--import-setup` എന്നിവ സ്റ്റുഡിയോയുടെ ഫ്ലാഗുകളാണ്; `rustywallpaper-engine.exe --status` നിർമ്മാണവും നിലയും അച്ചടിക്കുന്നു, `--help` എൻജിന്റെ കമാൻഡുകൾ കാണിക്കുന്നു.
+`rustywallpaper.exe` (സ്റ്റുഡിയോ, റൂട്ട് പാക്കേജ്), `rustywallpaper-engine.exe` (`rustywallpaper-runtime`) എന്നിവ ഉണ്ടാകും. `python tools/make_installer.py --version 0.6.0` ഈ രണ്ട് ബൈനറികളിൽ നിന്ന് സെറ്റപ്പ് exe ഉണ്ടാക്കുന്നു (Inno Setup 6 വേണം); `python tools/package_addon.py` zip ഉണ്ടാക്കുന്നു. `--selector`, `--resident`, `--export-setup`, `--import-setup` എന്നിവ സ്റ്റുഡിയോയുടെ ഫ്ലാഗുകളാണ്; `rustywallpaper-engine.exe --status` നിർമ്മാണവും നിലയും അച്ചടിക്കുന്നു, `--help` എൻജിന്റെ കമാൻഡുകൾ കാണിക്കുന്നു.
 
 ## കമ്മ്യൂണിറ്റി
 

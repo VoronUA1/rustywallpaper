@@ -301,7 +301,7 @@
 cargo build --release
 ```
 
-Получаются `rustywallpaper.exe` (студия, корневой пакет) и `rustywallpaper-engine.exe` (`litewall-runtime`). `python tools/make_installer.py --version 0.6.0` собирает установщик из этих двух файлов (нужен Inno Setup 6); `python tools/package_addon.py` собирает zip. Параметры студии: `--selector`, `--resident`, `--export-setup` и `--import-setup`; `rustywallpaper-engine.exe --status` печатает сборку и состояние, а `--help` перечисляет команды движка.
+Получаются `rustywallpaper.exe` (студия, корневой пакет) и `rustywallpaper-engine.exe` (`rustywallpaper-runtime`). `python tools/make_installer.py --version 0.6.0` собирает установщик из этих двух файлов (нужен Inno Setup 6); `python tools/package_addon.py` собирает zip. Параметры студии: `--selector`, `--resident`, `--export-setup` и `--import-setup`; `rustywallpaper-engine.exe --status` печатает сборку и состояние, а `--help` перечисляет команды движка.
 
 ## Сообщество
 

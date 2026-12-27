@@ -301,7 +301,7 @@
 cargo build --release
 ```
 
-`rustywallpaper.exe` (स्टूडियो, रूट पैकेज) और `rustywallpaper-engine.exe` (`litewall-runtime`) बनते हैं। `python tools/make_installer.py --version 0.6.0` इन दो बाइनरी से सेटअप exe बनाता है (Inno Setup 6 चाहिए); `python tools/package_addon.py` zip बनाता है। `--selector`, `--resident`, `--export-setup` और `--import-setup` स्टूडियो के फ़्लैग हैं; `rustywallpaper-engine.exe --status` बिल्ड और हालत छापता है और `--help` इंजन की कमांड गिनाता है।
+`rustywallpaper.exe` (स्टूडियो, रूट पैकेज) और `rustywallpaper-engine.exe` (`rustywallpaper-runtime`) बनते हैं। `python tools/make_installer.py --version 0.6.0` इन दो बाइनरी से सेटअप exe बनाता है (Inno Setup 6 चाहिए); `python tools/package_addon.py` zip बनाता है। `--selector`, `--resident`, `--export-setup` और `--import-setup` स्टूडियो के फ़्लैग हैं; `rustywallpaper-engine.exe --status` बिल्ड और हालत छापता है और `--help` इंजन की कमांड गिनाता है।
 
 ## कम्युनिटी
 

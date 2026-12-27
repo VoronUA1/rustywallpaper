@@ -4329,22 +4329,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "litewall-runtime"
-version = "0.6.0"
-dependencies = [
- "frame-audio",
- "frame-render",
- "frame-web",
- "litewall-core",
- "litewall-media",
- "litewall-win",
- "raw-window-handle",
- "serde_json",
- "wgpu",
- "windows 0.62.2",
-]
-
-[[package]]
 name = "litewall-win"
 version = "0.6.0"
 dependencies = [
@@ -6616,6 +6600,22 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "windows 0.62.2",
+]
+
+[[package]]
+name = "rustywallpaper-runtime"
+version = "0.6.0"
+dependencies = [
+ "frame-audio",
+ "frame-render",
+ "frame-web",
+ "litewall-core",
+ "litewall-media",
+ "litewall-win",
+ "raw-window-handle",
+ "serde_json",
+ "wgpu",
  "windows 0.62.2",
 ]
 

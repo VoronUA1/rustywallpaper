@@ -21,7 +21,7 @@ is [CONTRIBUTING.md](CONTRIBUTING.md); where the two differ, this file is the st
 - `src/look_file.rs`: follows rustyfiles' `look.json` (theme, colours, accent, font, text
   size, language, material and HyperGlass values) when the add-on runs under rustyfiles.
 - `vendor/litewall/{core,win,media,runtime}`: the engine. Its binary lives in
-  `litewall-runtime` (`rustywallpaper-engine.exe`), not in the root package. Video, stills,
+  `rustywallpaper-runtime` (`rustywallpaper-engine.exe`), not in the root package. Video, stills,
   GIFs, media sessions and the desktop host are here.
 - `vendor/frame-rust/{scene,web,audio,pkg,script,render}`: Wallpaper Engine scene support
   and the WebView2 wallpaper host.
@@ -63,10 +63,10 @@ is [CONTRIBUTING.md](CONTRIBUTING.md); where the two differ, this file is the st
 
 ## Building and trying
 
-The workspace builds both binaries (the engine belongs to `litewall-runtime`):
+The workspace builds both binaries (the engine belongs to `rustywallpaper-runtime`):
 
 ```
-cargo build --release -p rustywallpaper -p litewall-runtime
+cargo build --release -p rustywallpaper -p rustywallpaper-runtime
 ```
 
 The suites CI runs:

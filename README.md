@@ -296,7 +296,7 @@ The benchmarks are runs measured on the one machine named above. The frame-rust 
 cargo build --release
 ```
 
-Produces `rustywallpaper.exe` (studio, the root package) and `rustywallpaper-engine.exe` (`litewall-runtime`). `python tools/make_installer.py --version 0.6.0` builds the setup exe from those two binaries (needs Inno Setup 6); `python tools/package_addon.py` builds the zip. `--selector`, `--resident`, `--export-setup` and `--import-setup` are the studio's flags; `rustywallpaper-engine.exe --status` prints the build and state and `--help` lists the engine's verbs.
+Produces `rustywallpaper.exe` (studio, the root package) and `rustywallpaper-engine.exe` (`rustywallpaper-runtime`). `python tools/make_installer.py --version 0.6.0` builds the setup exe from those two binaries (needs Inno Setup 6); `python tools/package_addon.py` builds the zip. `--selector`, `--resident`, `--export-setup` and `--import-setup` are the studio's flags; `rustywallpaper-engine.exe --status` prints the build and state and `--help` lists the engine's verbs.
 
 ## Community
 

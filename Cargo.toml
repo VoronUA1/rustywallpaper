@@ -177,7 +177,7 @@ opt-level = "s"
 opt-level = "s"
 [profile.release.package.libloading]
 opt-level = "s"
-[profile.release.package.litewall-runtime]
+[profile.release.package.rustywallpaper-runtime]
 opt-level = "s"
 [profile.release.package.frame-web]
 opt-level = "s"

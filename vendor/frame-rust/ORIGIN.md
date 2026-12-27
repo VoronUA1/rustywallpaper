@@ -55,8 +55,8 @@ from the workspace-inheriting form to explicit `version`/`edition = "2024"`/
 
 The workspace root lists all six crates as members;
 `cargo check --release -p frame-scene -p frame-pkg -p frame-audio -p frame-script -p frame-render`
-passes in this tree. The engine's web session (`litewall-runtime/src/web.rs`)
-uses `frame-web`; the scene session (`litewall-runtime/src/scene.rs`) uses
+passes in this tree. The engine's web session (`rustywallpaper-runtime/src/web.rs`)
+uses `frame-web`; the scene session (`rustywallpaper-runtime/src/scene.rs`) uses
 `frame-render` with `SceneAssetSource`, one `SceneMonitorSurface` per scene
 output host and one `SceneRenderer` per distinct scene path.
 

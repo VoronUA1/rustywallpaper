@@ -301,7 +301,7 @@ studio是一个通过gpui-kit用GPUI绘制的Rust程序。该引擎是一个独�
 cargo build --release
 ```
 
-产出 `rustywallpaper.exe`（工作室，根包）和 `rustywallpaper-engine.exe`（`litewall-runtime`）。`python tools/make_installer.py --version 0.6.0` 用这两个文件生成安装程序（需要 Inno Setup 6）；`python tools/package_addon.py` 生成压缩包。`--selector`、`--resident`、`--export-setup` 和 `--import-setup` 是工作室的参数；`rustywallpaper-engine.exe --status` 打印版本和状态，`--help` 列出引擎的命令。
+产出 `rustywallpaper.exe`（工作室，根包）和 `rustywallpaper-engine.exe`（`rustywallpaper-runtime`）。`python tools/make_installer.py --version 0.6.0` 用这两个文件生成安装程序（需要 Inno Setup 6）；`python tools/package_addon.py` 生成压缩包。`--selector`、`--resident`、`--export-setup` 和 `--import-setup` 是工作室的参数；`rustywallpaper-engine.exe --status` 打印版本和状态，`--help` 列出引擎的命令。
 
 ## 社区
 
