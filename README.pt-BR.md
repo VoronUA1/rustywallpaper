@@ -140,6 +140,15 @@ Faça download da [versão v0.6.1](https://github.com/pham-noah/rustywallpaper/r
 
 </details>
 
+### Novo em 0.6.1
+
+- Limpe o cache em Preferências → Configurações avançadas → Diagnóstico remove pôsteres em cache, visualizações da loja, miniaturas do Workshop e os arquivos antigos do App Wheel. Atualizações de versões anteriores oferecem a limpeza dos arquivos da roda uma vez.
+- Duas opções opcionais em Preferências → Área de Trabalho → Mostrar na área de trabalho mantêm o plano de fundo da área de trabalho do Windows e a tela de bloqueio no quadro estático do papel de parede que você está reproduzindo.
+- Escolha um novo ícone de aplicativo em Preferências: quatro designs, seis cores ou sua própria imagem.
+- A Loja pesquisa NASA, Wikimedia Commons e Openverse ao mesmo tempo, com visualizações que carregam e instalações que funcionam.
+- A grade do Workshop aparece primeiro e preenche miniaturas no fundo; os itens assinados em sua biblioteca recebem um botão Aplicar.
+- O download do ffmpeg é verificado em relação ao SHA-256 publicado pelo gyan.dev antes que qualquer coisa seja executada.
+
 ### Novo em 0.6.0
 
 - A Loja integrada navega e instala papéis de parede.

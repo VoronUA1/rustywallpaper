@@ -140,6 +140,15 @@ Téléchargez depuis la [version v0.6.1](https://github.com/pham-noah/rustywallp
 
 </details>
 
+### Nouveau dans la version 0.6.1
+
+- Vider le cache sous Préférences → Paramètres avancés → Diagnostics supprime les affiches mises en cache, les aperçus du magasin, les vignettes de l'atelier et les anciens fichiers App Wheel. Les mises à jour des versions antérieures proposent d'effacer les fichiers de la roue une fois.
+- Deux commutateurs facultatifs sous Préférences → Bureau → Afficher sur le bureau conservent l'arrière-plan du bureau Windows et l'écran de verrouillage sur le cadre statique du fond d'écran que vous jouez.
+- Choisissez une nouvelle icône d'application dans les Préférences : quatre modèles, six couleurs ou votre propre image.
+- Le Store recherche simultanément NASA, Wikimedia Commons et Openverse, avec des aperçus qui se chargent et des installations qui fonctionnent.
+- La grille de l'Atelier apparaît en premier et remplit des vignettes en arrière-plan ; les éléments souscrits dans votre bibliothèque reçoivent un bouton Appliquer.
+- Le téléchargement de ffmpeg est vérifié par rapport au SHA-256 publié par gyan.dev avant que quoi que ce soit ne soit exécuté.
+
 ### Nouveau dans la version 0.6.0
 
 - La boutique intégrée parcourt et installe les fonds d'écran.

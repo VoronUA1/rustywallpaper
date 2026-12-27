@@ -140,6 +140,15 @@ Descargue desde la [versión v0.6.1](https://github.com/pham-noah/rustywallpaper
 
 </details>
 
+### Nuevo en 0.6.1
+
+- Borrar el caché en Preferencias → Configuración avanzada → Diagnóstico elimina los carteles almacenados en caché, las vistas previas de la tienda, las miniaturas del taller y los archivos antiguos de App Wheel. Las actualizaciones de versiones anteriores ofrecen borrar los archivos de la rueda una vez.
+- Dos interruptores opcionales en Preferencias → Escritorio → Mostrar en el escritorio mantienen el fondo del escritorio de Windows y la pantalla de bloqueo en el marco estático del fondo de pantalla que está reproduciendo.
+- Elige un nuevo ícono de aplicación en Preferencias: cuatro diseños, seis colores o tu propia imagen.
+- La Tienda busca en NASA, Wikimedia Commons y Openverse al mismo tiempo, con vistas previas que cargan e instalan que funcionan.
+- La cuadrícula del Taller aparece primero y se completa con miniaturas en segundo plano; Los elementos suscritos en su biblioteca obtienen un botón Aplicar.
+- La descarga de ffmpeg se compara con el SHA-256 publicado de gyan.dev antes de que se ejecute algo.
+
 ### Nuevo en 0.6.0
 
 - La Tienda integrada explora e instala fondos de pantalla.

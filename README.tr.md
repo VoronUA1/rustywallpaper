@@ -140,6 +140,15 @@
 
 </details>
 
+### 0.6.1'teki yenilikler
+
+- Tercihler → Gelişmiş ayarlar → Tanılama altında önbelleği temizle önbelleğe alınmış posterleri, Mağaza önizlemelerini, Atölye küçük resimlerini ve eski App Wheel dosyalarını kaldırır. Önceki sürümlerden gelen güncellemeler, tekerlek dosyalarının bir kez temizlenmesini sağlar.
+- Tercihler → Masaüstü → Masaüstünde göster altındaki iki isteğe bağlı anahtar, Windows masaüstü arka planını ve kilit ekranını, oynattığınız duvar kağıdının statik çerçevesinde tutar.
+- Tercihler'den yeni bir uygulama simgesi seçin: dört tasarım, altı renk veya kendi görseliniz.
+- Mağaza, işe yarayan yükleyen ve yükleyen önizlemelerle NASA, Wikimedia Commons ve Openverse'te aynı anda arama yapar.
+- Önce Atölye ızgarası belirir ve arka planda küçük resimleri doldurur; Kitaplığınızdaki abone olunan öğelere bir Uygula düğmesi eklenir.
+- Ffmpeg indirmesi, herhangi bir şey çalıştırılmadan önce gyan.dev'in yayınlanan SHA-256'sına göre kontrol edilir.
+
 ### 0.6.0'teki yenilikler
 
 - Yerleşik Mağaza duvar kâğıtlarına göz atar ve onları kurar.

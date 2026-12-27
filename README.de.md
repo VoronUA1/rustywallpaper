@@ -120,7 +120,7 @@ Download von der [Version v0.6.1](https://github.com/pham-noah/rustywallpaper/re
 
 **Hintergrundbilder.** Videodateien, Standbilder und GIFs; Webseiten (`.html` oder ein Ordner mit einem `project.json` vom Typ `web`); Wallpaper Engine-Szenen (ein `.pkg`-Archiv oder ein Szenenordner). Jeder Eintrag in der Bibliothek trägt ein Typenschild und zeigt beim Hovern seine Größe an.
 
-**Anzeigen und Wiedergabelisten.** Jede Anzeige erhält ein eigenes Hintergrundbild oder eine eigene Wiedergabeliste. **Clone** füllt jede Anzeige mit einem Hintergrundbild und **Span** erstreckt sich darüber. Die Seite „Anzeigen" ordnet jeden Monitor zu und listet die Hintergrundbildkarten auf. Ziehen Sie eine Karte auf einen Monitor, um ihr das Hintergrundbild zu geben. Playlists werden der Reihe nach oder in zufälliger Reihenfolge abgespielt.
+**Anzeigen und Wiedergabelisten.** Jede Anzeige erhält ein eigenes Hintergrundbild oder eine eigene Wiedergabeliste. **Clone** füllt jede Anzeige mit einem Hintergrundbild und **Span** erstreckt sich darüber. Die Seite "Anzeigen" ordnet jeden Monitor zu und listet die Hintergrundbildkarten auf. Ziehen Sie eine Karte auf einen Monitor, um ihr das Hintergrundbild zu geben. Playlists werden der Reihe nach oder in zufälliger Reihenfolge abgespielt.
 
 **Wiedergabe.** Anpassungsmodi: Füllen, Anpassen, Strecken und Zentrieren; Geschwindigkeit; Crossfade- oder Circle-Reveal-Übergänge und deren Länge; fünf visuelle Anpassungen (Helligkeit, Kontrast, Sättigung, Farbton, Schärfe); Lautstärke und Stummschaltung; Bildratenbegrenzung; Pausenregeln für eine Vollbild-App, eine fokussierte App, ein abgedecktes Display, Akkuleistung, eine Remote-Sitzung und einen Tag-/Nachtplan.
 
@@ -139,6 +139,15 @@ Download von der [Version v0.6.1](https://github.com/pham-noah/rustywallpaper/re
 **Diagnose.** `studio.log`, `crash.log` und `glass.log` sitzen in `%LOCALAPPDATA%\RustyWallpaper`; In den Einstellungen ist **Protokollordner öffnen** vorhanden, und das Repository enthält Formulare zu Fehlern und Funktionsproblemen.
 
 </details>
+
+### Neu in 0.6.1
+
+- "Cache löschen" unter "Einstellungen" → "Erweiterte Einstellungen" → "Diagnose" entfernt zwischengespeicherte Poster, Store-Vorschauen, Workshop-Miniaturansichten und die alten App Wheel-Dateien. Bei Updates früherer Versionen besteht die Möglichkeit, die Raddateien einmalig zu löschen.
+- Zwei optionale Schalter unter Einstellungen → Desktop → Auf dem Desktop anzeigen sorgen dafür, dass der Windows-Desktophintergrund und der Sperrbildschirm auf dem statischen Rahmen des Hintergrundbilds bleiben, das Sie abspielen.
+- Wählen Sie in den Einstellungen ein neues App-Symbol aus: vier Designs, sechs Farben oder Ihr eigenes Bild.
+- Der Store durchsucht gleichzeitig NASA, Wikimedia Commons und Openverse, mit Vorschauen, die geladen und installiert werden, die funktionieren.
+- Das Workshop-Raster erscheint zuerst und füllt Miniaturansichten im Hintergrund aus. Abonnierte Elemente in Ihrer Bibliothek erhalten eine Schaltfläche "Übernehmen".
+- Der ffmpeg-Download wird mit dem veröffentlichten SHA-256 von gyan.dev überprüft, bevor etwas ausgeführt wird.
 
 ### Neu in 0.6.0
 
@@ -171,11 +180,11 @@ Download von der [Version v0.6.1](https://github.com/pham-noah/rustywallpaper/re
 
 ### Neu in 0.5.1
 
-- Das Pillenfeld in der Titelleiste gibt an, warum das Hintergrundbild pausiert ist („Pausiert · Vollbild auf dieser Anzeige", „Pausiert · Angehalten durch App-Regel") und listet jede Anzeige auf, wenn Sie mit der Maus darüber fahren.
+- Das Pillenfeld in der Titelleiste gibt an, warum das Hintergrundbild pausiert ist ("Pausiert · Vollbild auf dieser Anzeige", "Pausiert · Angehalten durch App-Regel") und listet jede Anzeige auf, wenn Sie mit der Maus darüber fahren.
 - Bibliothekskacheln tragen beim Bewegen des Mauszeigers ein Markenzeichen (Video, Szene, Web, GIF, Bild) mit der Dateigröße.
-- **Ctrl+K** öffnet die Befehlspalette neben **Ctrl+Shift+P**; Wenn Sie den Namen eines Hintergrundbilds eingeben, wird es aufgelistet und mit der Eingabetaste wird es angewendet. Fügt „Gehe zu Displays" und „Töne stummschalten/Stummschaltung aufheben" hinzu.
+- **Ctrl+K** öffnet die Befehlspalette neben **Ctrl+Shift+P**; Wenn Sie den Namen eines Hintergrundbilds eingeben, wird es aufgelistet und mit der Eingabetaste wird es angewendet. Fügt "Gehe zu Displays" und "Töne stummschalten/Stummschaltung aufheben" hinzu.
 - Das Löschen oder Löschen einer Wiedergabeliste, das Entfernen eines Wiedergabelistenelements und das Zurücksetzen auf Standardeinstellungen lassen einen Toast mit einem Rückgängigmachen für sechs Sekunden zurück.
-- Auf der Seite „Anzeigen" ist die Karte „Hintergründe" über der Karte verschiebbar: Legen Sie ein Hintergrundbild auf einen Monitor, um ihm die entsprechende Anzeige zu geben.
+- Auf der Seite "Anzeigen" ist die Karte "Hintergründe" über der Karte verschiebbar: Legen Sie ein Hintergrundbild auf einen Monitor, um ihm die entsprechende Anzeige zu geben.
 - Die Leistung wird mit einer Live-Preiskarte geöffnet: Die eigene CPU der Engine wird alle 2 Sekunden als Balkenkurve über die letzte Minute abgetastet, und die Qualitätsvoreinstellung, die die Stufe dieses PCs unterstützt, wird mit einem Klick angezeigt.
 - Eine leere Bibliothek lädt zum Ablegen ein, anstatt leer zu werden.
 
@@ -205,7 +214,7 @@ Gleiche Szenen, Arbeitssatz gegen privaten Speicher (30 fps, 3 Ausgänge):
 | frame-rust 2.3.3 `frame-tools run-scene`, animierte `.pkg` | 20 / 20 | 149 |
 | frame-rust 2.3.3 `frame-tools run-scene`, statische `.pkg` | 2 / 4 | 145 |
 
-Echte Wallpaper Engine-Szene: „Stray Feline" (Workshop 3085606089: 13 Ebenen, 2 Effekte, 2 Partikelsysteme, 1 Marionette, 8 Skripte), 30 fps, 70 s festgelegt, dann 5 Samples von 8 s, Median (Bereich):
+Echte Wallpaper Engine-Szene: "Stray Feline" (Workshop 3085606089: 13 Ebenen, 2 Effekte, 2 Partikelsysteme, 1 Marionette, 8 Skripte), 30 fps, 70 s festgelegt, dann 5 Samples von 8 s, Median (Bereich):
 
 | Programm | Bildschirme (Auflösung) | CPU (% eines Kerns) | Arbeitssatz MB | Privat MB |
 |---|---|---|---|---|
@@ -227,7 +236,7 @@ Echte Wallpaper Engine-Szene: „Stray Feline" (Workshop 3085606089: 13 Ebenen, 
 - **Übernehmen** bringt das ausgewählte Hintergrundbild auf den Bildschirm. Jedes Display kann ein eigenes Hintergrundbild oder eine Playlist haben; Die Klon- und Span-Modi funktionieren ebenfalls.
 - <kbd>Win</kbd>+<kbd>T</kbd> öffnet die Vollbild-Hintergrundauswahl von überall aus. Das Tray-Icon bringt das Studio zurück.
 - **Einstellungen:** Crossfade- oder Circle-Reveal-Übergang, Geschwindigkeit, Passform, fünf visuelle Anpassungen, Audio, FPS-Begrenzungs- und Pausenregeln, Tag/Nacht-Hintergrundbild, Akzentfarbe, Start- und Update-Prüfung.
-- **Extras:** 31 Desktop-Widgets, im Inspektor bearbeitete Szenenbenutzereigenschaften, eine ffmpeg „leichte" Kopie für übergroße Videos, Qualitätsvoreinstellungen und Live-Zähler auf der Leistungsseite.
+- **Extras:** 31 Desktop-Widgets, im Inspektor bearbeitete Szenenbenutzereigenschaften, eine ffmpeg "leichte" Kopie für übergroße Videos, Qualitätsvoreinstellungen und Live-Zähler auf der Leistungsseite.
 - Die Update-Prüfung meldet nur eine neuere Version; Nichts lädt herunter oder installiert sich.
 
 ## Grenzen
