@@ -1,0 +1,7 @@
+# The studio's tests live in tests/studio_logic.rs and run through this alias.
+# `studio.rs` glob-imports gpui_kit::*, whose `test` attribute macro shadows
+# Rust's #[test]; building the bin itself as a --test target expanded every
+# unit test through that macro and overflowed rustc's stack. The test target
+# also runs without the release profile's fat LTO, which keeps it fast.
+[alias]
+test-studio = ["test", "--release", "--test", "studio_logic", "--config", 'profile.release.lto="off"', "--config", "profile.release.codegen-units=16", "--config", "profile.release.package.rustywallpaper.opt-level=0"]

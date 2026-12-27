@@ -6,16 +6,21 @@
 //! root's key handler; this module owns the table, the filter (pure,
 //! tested) and the overlay render.
 
+#[cfg(not(test))]
 use gpui_kit::component::{h_flex, v_flex};
+#[cfg(not(test))]
 use gpui_kit::prelude::FluentBuilder as _;
+#[cfg(not(test))]
 use gpui_kit::*;
 
+#[cfg(not(test))]
 use gpui_kit::component::input::Input;
 
 use crate::fit::Fit;
 use crate::layout;
 use crate::motion::AnimPref;
 use crate::state::{library_dir, open_folder, save_settings, Settings};
+#[cfg(not(test))]
 use crate::Studio;
 
 /// One palette command: label, shown shortcut, and the id that runs it.
@@ -145,6 +150,7 @@ pub fn row_label(row: PaletteRow, names: &[String]) -> String {
 
 /// Runs one palette row. A wallpaper row selects it in the library and
 /// applies it at once, the same as double-clicking its tile.
+#[cfg(not(test))]
 pub fn run_palette_selection(studio: &mut Studio, row: PaletteRow, cx: &mut Context<Studio>) {
     match row {
         PaletteRow::Cmd(id) => run_palette_row(studio, id, cx),
@@ -166,6 +172,7 @@ fn label_of(id: CmdId) -> &'static str {
         .unwrap_or("")
 }
 
+#[cfg(not(test))]
 pub fn run_palette_row(studio: &mut Studio, id: CmdId, cx: &mut Context<Studio>) {
     match id {
         CmdId::Page(page) => studio.goto_page(page, cx),
@@ -206,6 +213,7 @@ pub fn run_palette_row(studio: &mut Studio, id: CmdId, cx: &mut Context<Studio>)
 
 /// The palette overlay: a dim scrim, a centered panel with the query
 /// line and the matching commands. The studio root owns the keyboard.
+#[cfg(not(test))]
 pub fn render_palette(studio: &Studio, cx: &mut Context<Studio>) -> AnyElement {
     let p = studio.p;
     let names: Vec<String> = studio

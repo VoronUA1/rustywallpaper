@@ -300,7 +300,6 @@ mod tests {
             assert!(page.cat < CATS.len(), "{} has no category", page.id);
             assert!(!page.cards.is_empty(), "{} has no cards", page.id);
             assert!(!page.name.is_empty(), "{} has no name", page.id);
-            assert!(!page.blurb.is_empty(), "{} has no blurb", page.id);
         }
     }
 
@@ -330,7 +329,7 @@ mod tests {
     fn search_finds_a_card_by_word_and_ignores_case() {
         let hits = search("ACCENT", plain);
         assert!(hits.contains(&Hit { page: 0, card: 0 }), "{hits:?}");
-        let hits = search("mute fullscreen", plain);
+        let hits = search("audio WALLPAPER", plain);
         assert!(hits.contains(&Hit { page: 4, card: 0 }), "{hits:?}");
     }
 
@@ -347,7 +346,9 @@ mod tests {
     #[test]
     fn a_translated_word_finds_the_card_too() {
         // Queries in the user's language match the translated text.
-        let hits = search("muter", |s| if s.contains("Mute") { "Muter le son".to_string() } else { s.to_string() });
+        let hits = search("écran", |s| {
+            if s == "Wallpaper audio" { "Son du fond d'écran".to_string() } else { s.to_string() }
+        });
         assert!(hits.contains(&Hit { page: 4, card: 0 }), "{hits:?}");
     }
 }

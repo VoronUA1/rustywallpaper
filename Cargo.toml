@@ -32,6 +32,13 @@ description = "RustyWallpaper — a live wallpaper engine for Windows and a rust
 [[bin]]
 name = "rustywallpaper"
 path = "src/studio.rs"
+# The bin's --test build expanded every test through gpui-kit's `test` macro and
+# overflowed rustc's stack; tests/studio_logic.rs runs them without studio.rs.
+test = false
+
+[[test]]
+name = "studio_logic"
+path = "tests/studio_logic.rs"
 
 [dependencies]
 # the vendored engine crates: the engine, and their poster/preview codec path

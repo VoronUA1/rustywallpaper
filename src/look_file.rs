@@ -603,8 +603,9 @@ mod tests {
         // system theme follows Windows, and a value outside 0..=100 is cut
         let sys = legacy_look("theme = \"system\"\nhg_tint = 200\nhg_frost = -4\n", false);
         assert_eq!(sys.theme.as_deref(), Some("light"));
-        assert_eq!(sys.glass.unwrap().tint, Some(100));
-        assert_eq!(sys.glass.unwrap().frost, Some(0));
+        let glass = sys.glass.unwrap();
+        assert_eq!(glass.tint, Some(100));
+        assert_eq!(glass.frost, Some(0));
         // junk is skipped, a good value beside it kept
         let junk = legacy_look("hg_tint = \"wide\"\ntheme = dark\n", true);
         assert_eq!(junk.glass, None);

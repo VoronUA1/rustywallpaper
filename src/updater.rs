@@ -139,7 +139,7 @@ mod tests {
 
     #[test]
     fn rotation_keeps_small_logs_put() {
-        let dir = std::env::temp_dir().join(format!("rw-updater-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("rw-updater-keep-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let log = dir.join("studio.log");
@@ -152,7 +152,7 @@ mod tests {
 
     #[test]
     fn rotation_moves_oversized_log_to_backup() {
-        let dir = std::env::temp_dir().join(format!("rw-updater-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("rw-updater-rotate-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let log = dir.join("studio.log");

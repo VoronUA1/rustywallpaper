@@ -82,9 +82,12 @@ is a known pre-existing failure: the defaults and the Balanced preset disagree o
 `battery_fps_cap` 0 vs 24 and `buffered_frames` 4 vs 2. Do not "fix" it or drop the skip in an
 unrelated change.
 
-- The studio's own test binary (`cargo test --release --bin rustywallpaper`) can fail to
-  compile with `rustc` `STATUS_STACK_OVERFLOW` on big GPUI test builds; CI does not run it.
-  Module logic that should be tested is best kept in small pure functions.
+- The studio's own tests (`cargo test-studio`, e.g. `cargo test-studio store::tests::`) run the
+  `studio_logic` integration target in `tests/studio_logic.rs`, over the tested modules without
+  `studio.rs`. `[[bin]] test = false` because `studio.rs` glob-imports `gpui_kit::*`, whose
+  `test` attribute macro shadows Rust's `#[test]`; the bin's `--test` build expanded every
+  unit test through that macro and overflowed rustc's stack (0xc00000fd). CI does not run
+  the studio tests.
 - **Try it on a real window with its own data**: launch the studio with `LOCALAPPDATA` set to
   an empty folder (it then writes `%LOCALAPPDATA%\RustyWallpaper` there, not the user's), and
   `RW_STUDIO_ALLOW_MULTI=1` to allow a second studio. Close any running studio and engine

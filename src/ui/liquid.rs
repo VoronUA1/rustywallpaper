@@ -17,12 +17,18 @@ use std::collections::BTreeMap;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
+#[cfg(not(test))]
 use gpui_kit::component::h_flex;
+#[cfg(not(test))]
 use gpui_kit::prelude::FluentBuilder as _;
+#[cfg(not(test))]
 use gpui_kit::*;
+#[cfg(test)]
+use gpui_kit::{BoxShadow, Hsla, hsla, px, rgb};
 
 use crate::motion;
 use crate::palette::Palette;
+#[cfg(not(test))]
 use crate::Studio;
 
 /// A box in logical px.
@@ -178,6 +184,7 @@ pub fn switch_thumb_fill(held: bool, disabled: bool) -> Hsla {
 /// The rim of a held thumb: 1 px, white at 90 %.
 pub const LENS_RIM: f32 = 0.90;
 
+#[cfg(not(test))]
 fn switches() -> std::sync::MutexGuard<'static, BTreeMap<String, SwitchMotion>> {
     static SWITCHES: Mutex<BTreeMap<String, SwitchMotion>> = Mutex::new(BTreeMap::new());
     SWITCHES.lock().unwrap_or_else(|p| p.into_inner())
@@ -185,6 +192,7 @@ fn switches() -> std::sync::MutexGuard<'static, BTreeMap<String, SwitchMotion>> 
 
 /// The track and thumb of a switch, over glass. The caller adds the state word beside it and owns the
 /// click on the row around it. Keyboard behaviour is the same as the classic switch's (it has none of its own).
+#[cfg(not(test))]
 pub fn switch_track(id: ElementId, p: &Palette, on: bool, disabled: bool, animate: bool, _toggle: impl Fn(&mut Window, &mut App) + 'static) -> AnyElement {
     let now = Instant::now();
     let (progress, running) = {
@@ -315,6 +323,7 @@ pub fn slider_track_fill(dark: bool) -> Hsla {
 /// children for the slider's box (`inner_w` wide inside its border). `group` is the name the slider's root carries (`.group(group)`):
 /// the thumb grows while the pointer is down on the slider; `dragging` keeps it grown for the length of a drag (the press state is
 /// cleared when a drag starts).
+#[cfg(not(test))]
 pub fn slider_parts(id: usize, group: SharedString, p: &Palette, inner_w: f32, frac: f32, dragging: bool) -> (AnyElement, AnyElement) {
     let inner_h = SL_BOX_H - 2.0 * SL_BORDER;
     let at = slider_layout(inner_w, frac);
@@ -374,6 +383,7 @@ pub fn highlight_fill(dark: bool) -> Hsla {
 /// Whether a list row lying wholly inside its viewport may glide the capsule to it (rustyfiles' `row_in_view`; already in `motion`).
 pub use motion::row_in_view as _row_in_view;
 
+#[cfg(not(test))]
 impl Studio {
     /// One settings row: the label on the left, the state word and the switch
     /// on the right; the word, the label and the track are one click
@@ -481,15 +491,20 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 /// The slider being dragged right now (its id), `usize::MAX` for none.
 /// Together with `cx.has_active_drag()` it says whether to draw the thumb
 /// as the held glass lens (the press state is cleared when a drag starts).
+#[cfg(not(test))]
 static LIQUID_DRAG: AtomicUsize = AtomicUsize::new(usize::MAX);
 /// The slider the pointer went down on and has not been let go from.
+#[cfg(not(test))]
 static LIQUID_HELD: AtomicUsize = AtomicUsize::new(usize::MAX);
 
 /// What a drag of a liquid slider carries (only its id matters).
+#[cfg(not(test))]
 #[derive(Clone)]
 struct LiquidDrag(usize);
 
+#[cfg(not(test))]
 struct LiquidGhost;
+#[cfg(not(test))]
 impl Render for LiquidGhost {
     fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
         div()
@@ -535,6 +550,7 @@ fn snap(v: f32, min: f32, step: f32) -> f32 {
 /// it; the probe canvas below records the painted width and the next build
 /// (pages rebuild every frame) lays the parts out at the truth. The first
 /// ever build of a slider falls back to 200 px for one frame.
+#[cfg(not(test))]
 fn slider_widths() -> std::sync::MutexGuard<'static, std::collections::HashMap<usize, f32>> {
     static WIDTHS: std::sync::LazyLock<Mutex<std::collections::HashMap<usize, f32>>> =
         std::sync::LazyLock::new(|| Mutex::new(std::collections::HashMap::new()));
@@ -544,6 +560,7 @@ fn slider_widths() -> std::sync::MutexGuard<'static, std::collections::HashMap<u
 /// Writes a value into the slider state and tells its subscribers: the
 /// existing `SliderEvent` handlers (settings writes, saves on release) are
 /// the one write path, kit drags and liquid drags alike.
+#[cfg(not(test))]
 fn drive(state: &Entity<SliderState>, window: &mut Window, cx: &mut App, frac: f32, release: bool) {
     let (min, max, step) = {
         let st = state.read(cx);
@@ -570,6 +587,7 @@ fn drive(state: &Entity<SliderState>, window: &mut Window, cx: &mut App, frac: f
 /// thumb there, a drag moves it, the arrow keys move it while focused.
 /// Every step goes through `drive`, so subscribers see the same events a
 /// kit drag sends.
+#[cfg(not(test))]
 pub(crate) fn liquid_slider(
     id: usize,
     state: &Entity<SliderState>,
@@ -718,12 +736,13 @@ pub fn glide_pos(from: f32, to: f32, elapsed: Duration, animate: bool) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::{
-        Glide as _, LENS_RIM, SL_BOX_H, SL_REST_H, SL_REST_W, SW_H, SW_STALE, SW_W, SwitchMotion,
-        black, dropdown_fill, glide_pos, highlight_fill, row_in_view, slide_progress,
+        LENS_RIM, SL_BOX_H, SL_REST_H, SL_REST_W, SW_H, SW_STALE, SW_W, SwitchMotion,
+        black, dropdown_fill, glide_pos, highlight_fill, slide_progress,
         slider_centre, slider_layout, slider_thumb, slider_track_fill, switch_thumb,
         switch_thumb_fill, switch_track_fill, white,
     };
-    use gpui_kit::{Rgba, hsla};
+    use crate::motion::row_in_view;
+    use gpui_kit::{Hsla, Rgba, hsla, rgb};
     use std::time::{Duration, Instant};
 
     fn near(a: f32, b: f32) -> bool {
@@ -858,9 +877,9 @@ mod tests {
         let (r, h) = (slider_thumb(false), slider_thumb(true));
         assert!(near(h.w, 34.0) && near(h.h, 22.0));
         assert!(near(h.centre_x(), r.centre_x()));
-        assert!(near((h.y + h.h) / 2.0, (r.y + r.h) / 2.0));
-        assert!(near(slider_track_fill(true), white(0.16)));
-        assert!(near(slider_track_fill(false), black(0.14)));
+        assert!(near(h.y + h.h / 2.0, r.y + r.h / 2.0));
+        assert_eq!(slider_track_fill(true), white(0.16));
+        assert_eq!(slider_track_fill(false), black(0.14));
         let _ = SL_BOX_H;
         let _ = SL_REST_H;
     }

@@ -7,17 +7,29 @@
 
 use std::sync::atomic::{AtomicU8, Ordering};
 
+#[path = "i18n/tr.rs"]
 mod tr;
+#[path = "i18n/de.rs"]
 mod de;
+#[path = "i18n/es.rs"]
 mod es;
+#[path = "i18n/fr.rs"]
 mod fr;
+#[path = "i18n/pt_br.rs"]
 mod pt_br;
+#[path = "i18n/ru.rs"]
 mod ru;
+#[path = "i18n/zh_cn.rs"]
 mod zh_cn;
+#[path = "i18n/zh_tw.rs"]
 mod zh_tw;
+#[path = "i18n/ja.rs"]
 mod ja;
+#[path = "i18n/hi.rs"]
 mod hi;
+#[path = "i18n/ml.rs"]
 mod ml;
+#[path = "i18n/gu.rs"]
 mod gu;
 
 /// The English strings, sorted so `t` can binary-search them.
