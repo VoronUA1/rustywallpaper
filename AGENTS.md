@@ -73,6 +73,7 @@ The suites CI runs:
 
 ```
 cargo test -p litewall-core
+cargo test-studio
 cargo test --release -p frame-web --lib
 ```
 
@@ -86,8 +87,8 @@ unrelated change.
   `studio_logic` integration target in `tests/studio_logic.rs`, over the tested modules without
   `studio.rs`. `[[bin]] test = false` because `studio.rs` glob-imports `gpui_kit::*`, whose
   `test` attribute macro shadows Rust's `#[test]`; the bin's `--test` build expanded every
-  unit test through that macro and overflowed rustc's stack (0xc00000fd). CI does not run
-  the studio tests.
+  unit test through that macro and overflowed rustc's stack (0xc00000fd). CI runs the studio
+  tests with `cargo test-studio`.
 - **Try it on a real window with its own data**: launch the studio with `LOCALAPPDATA` set to
   an empty folder (it then writes `%LOCALAPPDATA%\RustyWallpaper` there, not the user's), and
   `RW_STUDIO_ALLOW_MULTI=1` to allow a second studio. Close any running studio and engine

@@ -34,6 +34,9 @@ jobs:
       - name: Core tests
         run: cargo test -p litewall-core -- --skip playback_settings_validation_and_round_trip
 
+      - name: Studio tests
+        run: cargo test-studio
+
       - name: Web host tests
         run: cargo test --release -p frame-web --lib
 
