@@ -20,6 +20,7 @@ mod fit;
 mod glass;
 mod hotkey;
 mod i18n;
+mod icon_art;
 mod instance;
 mod layout;
 mod look_file;
@@ -291,6 +292,9 @@ pub(crate) struct Studio {
     /// Accent custom-hex field (Preferences > Appearance).
     accent_state: Entity<InputState>,
     _accent_sub: Subscription,
+    /// App icon colour field (Preferences > Appearance).
+    icon_hex_state: Entity<InputState>,
+    _icon_hex_sub: Subscription,
     _pause_app_sub: Subscription,
     /// Playlists page: all playlists from `playlists.json` (the engine's file) + selection
     playlists: Vec<PlaylistDoc>,
@@ -830,10 +834,10 @@ impl Studio {
             })
             .detach();
         }
-        // the accent the window/tray icons wear from the first frame
-        crate::app_icon::set_app_icon(look.accent_base);
-        crate::app_icon::apply_to_windows(look.accent_base);
         let mut settings0 = load_settings();
+        // the app icon the windows and tray wear from the first frame
+        crate::brand::apply_settings(&settings0);
+        crate::app_icon::refresh_all();
         // One-time prompt for people updating from a build that still had the
         // radial wheel. Stamp the version now so it shows once, however the
         // dialog is answered (Clear cache stays in Preferences > Diagnostics).
@@ -1289,6 +1293,19 @@ impl Studio {
                 }
             },
         );
+        // Preferences: the app icon colour field (Enter applies).
+        let icon_hex_state = cx.new(|cx| {
+            let cur = load_settings().icon_color;
+            InputState::new(window, cx).placeholder("#3F8FE8").default_value(cur)
+        });
+        let icon_hex_sub = cx.subscribe(
+            &icon_hex_state,
+            |this, input, ev: &InputEvent, cx| {
+                if matches!(ev, InputEvent::PressEnter { .. } | InputEvent::Blur) {
+                    this.commit_state(&input, cx);
+                }
+            },
+        );
         // Inspector sliders: drag anywhere on the track (components) drives settings.
         cx.subscribe(&speed_slider, |this, _, ev: &SliderEvent, cx| match ev {
             &SliderEvent::Change(SliderValue::Single(v)) => {
@@ -1499,6 +1516,8 @@ impl Studio {
             _pause_app_sub: pause_app_sub,
             accent_state,
             _accent_sub: accent_sub,
+            icon_hex_state,
+            _icon_hex_sub: icon_hex_sub,
             playlists,
             // first playlist selected up front so the page opens populated
             playlist_sel,
@@ -1900,6 +1919,7 @@ impl Studio {
             self.store_query.clone(),
             self.workshop_query.clone(),
             self.accent_state.clone(),
+            self.icon_hex_state.clone(),
             self.pause_app_state.clone(),
             self.selector_hotkey_state.clone(),
             self.day_path_state.clone(),
@@ -2012,6 +2032,14 @@ impl Studio {
                     return;
                 }
                 self.set_accent_color(rgb, cx);
+            }
+            return;
+        }
+        if id == self.icon_hex_state.entity_id() {
+            match crate::state::parse_hex_color(&raw) {
+                Some(rgb) => self.set_icon_color(Some(rgb), cx),
+                None if raw.trim().is_empty() => self.set_icon_color(None, cx),
+                None => {}
             }
             return;
         }
@@ -2740,8 +2768,6 @@ impl Studio {
         window.set_background_appearance(self.look.material);
         sync_kit_theme(cx, &self.p);
         crate::ui_font::apply_to_theme(cx, &family, text_px);
-        crate::app_icon::set_app_icon(r.accent_base);
-        crate::app_icon::apply_to_windows(r.accent_base);
         cx.notify();
     }
 
@@ -2770,9 +2796,79 @@ impl Studio {
             self.glass_washes_into_palette();
         }
         sync_kit_theme(cx, &self.p);
-        crate::app_icon::set_app_icon(base);
-        crate::app_icon::apply_to_windows(base);
         cx.notify();
+    }
+
+    /// Repaints the app icon from the settings everywhere it is shown.
+    pub(crate) fn apply_app_icon(&mut self, cx: &mut Context<Self>) {
+        crate::brand::apply_settings(&self.settings);
+        crate::app_icon::refresh_all();
+        cx.notify();
+    }
+
+    /// App icon design pick: leaves custom-image mode, saves, repaints.
+    pub(crate) fn set_icon_design(
+        &mut self,
+        design: crate::icon_art::IconDesign,
+        cx: &mut Context<Self>,
+    ) {
+        let name = design.as_str();
+        if self.settings.icon_design == name && self.settings.icon_custom.is_empty() {
+            return;
+        }
+        self.settings.icon_design = name.to_string();
+        self.settings.icon_custom.clear();
+        let _ = save_settings(&self.settings);
+        self.apply_app_icon(cx);
+    }
+
+    /// `None` returns to the default blue (the field stays empty).
+    pub(crate) fn set_icon_color(&mut self, colour: Option<u32>, cx: &mut Context<Self>) {
+        let hex = colour.map(crate::state::to_hex_color).unwrap_or_default();
+        if hex.eq_ignore_ascii_case(&self.settings.icon_color) {
+            return;
+        }
+        self.settings.icon_color = hex;
+        let _ = save_settings(&self.settings);
+        self.apply_app_icon(cx);
+    }
+
+    /// Copies the picked image into the state dir's `icons` folder and makes it
+    /// the app icon.
+    pub(crate) fn use_custom_icon(&mut self, picked: std::path::PathBuf, cx: &mut Context<Self>) {
+        let ext = picked
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or("png")
+            .to_ascii_lowercase();
+        let dir = crate::state::dir().join("icons");
+        let name = format!("icon-custom.{ext}");
+        if std::fs::create_dir_all(&dir).is_err()
+            || std::fs::copy(&picked, dir.join(&name)).is_err()
+        {
+            self.toast(crate::i18n::t("Could not save that image"), cx);
+            return;
+        }
+        for old_ext in ["png", "jpg", "jpeg", "ico", "bmp", "gif", "webp"] {
+            let p = dir.join(format!("icon-custom.{old_ext}"));
+            if old_ext != ext && p.exists() {
+                let _ = std::fs::remove_file(p);
+            }
+        }
+        self.settings.icon_custom = name;
+        let _ = save_settings(&self.settings);
+        self.apply_app_icon(cx);
+        self.toast(crate::i18n::t("App icon updated"), cx);
+    }
+
+    /// Returns from the custom image to the drawn design.
+    pub(crate) fn clear_custom_icon(&mut self, cx: &mut Context<Self>) {
+        if self.settings.icon_custom.is_empty() {
+            return;
+        }
+        self.settings.icon_custom.clear();
+        let _ = save_settings(&self.settings);
+        self.apply_app_icon(cx);
     }
 
     /// Applies a text-size percent (rem base, RF ladder 87/93/100/112/125).
@@ -5462,7 +5558,7 @@ impl Studio {
                                     .flex_none()
                                     .rounded(px(6.))
                                     .overflow_hidden();
-                                match brand::mark_small(self.look.accent_base) {
+                                match brand::mark_small() {
                                     Some(mark) => tile.child(
                                         img(mark).w_full().h_full().object_fit(ObjectFit::Contain),
                                     ),

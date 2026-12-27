@@ -1478,6 +1478,17 @@ pub struct Settings {
     /// to the engine. Drives `Palette` accent + the recolored brand mark.
     #[serde(default)]
     pub accent_color: String,
+    /// Appearance: the app icon design (`r1` | `r2` | `r4` | `r5`); the studio,
+    /// selector and tray draw it live. Studio-side only.
+    #[serde(default = "icon_design_default")]
+    pub icon_design: String,
+    /// Appearance: the app icon tile colour as `#RRGGBB`; empty = the default blue.
+    #[serde(default)]
+    pub icon_color: String,
+    /// Appearance: a user image for the app icon: its file name under the state
+    /// dir's `icons` folder; empty = use the drawn design.
+    #[serde(default)]
+    pub icon_custom: String,
     /// Appearance: UI font family; empty = RustyFiles' default story
     /// (Segoe UI Variable Text when installed, else Segoe UI / system).
     /// `Inal Sans` names the bundled faces in `src/ui_font.rs`.
@@ -1636,6 +1647,10 @@ pub fn four_u32() -> u32 {
     4
 }
 
+pub fn icon_design_default() -> String {
+    crate::icon_art::DEFAULT_DESIGN.to_string()
+}
+
 pub fn anim_system() -> String {
     "system".into()
 }
@@ -1757,6 +1772,9 @@ impl Default for Settings {
             start_with_windows: false,
             autostart_declined: false,
             accent_color: String::new(),
+            icon_design: icon_design_default(),
+            icon_color: String::new(),
+            icon_custom: String::new(),
             font_family: String::new(),
             text_percent: 100,
             animations: "system".into(),

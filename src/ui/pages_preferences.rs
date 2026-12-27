@@ -1504,10 +1504,7 @@ impl Studio {
                         .flex_none()
                         .rounded(px(8.))
                         .overflow_hidden()
-                        .child(match crate::brand::mark_tile(cur) {
-                            Some(m) => img(m).w_full().h_full().object_fit(gpui_kit::ObjectFit::Contain).into_any_element(),
-                            None => div().w_full().h_full().bg(p.accent).into_any_element(),
-                        })
+                        .child(div().w_full().h_full().bg(p.accent))
                         .into_any_element(),
                 )
                 .into_any_element()
@@ -2065,10 +2062,170 @@ impl Studio {
                 .into_any_element(),
         );
 
+        // ---- app icon (Appearance) ----------------------------------
+        let icon_card = {
+            let cur_design = crate::icon_art::IconDesign::parse(&self.settings.icon_design);
+            let cur_colour = crate::state::parse_hex_color(&self.settings.icon_color);
+            let effective = cur_colour.unwrap_or(crate::icon_art::DEFAULT_COLOR);
+            let custom_on = !self.settings.icon_custom.trim().is_empty();
+            let mut design_row: Vec<AnyElement> = Vec::new();
+            for d in crate::icon_art::IconDesign::ALL {
+                let on = !custom_on && d == cur_design;
+                let thumb = match crate::brand::preview(d, cur_colour) {
+                    Some(m) => img(m)
+                        .w_full()
+                        .h_full()
+                        .object_fit(gpui_kit::ObjectFit::Contain)
+                        .into_any_element(),
+                    None => div().w_full().h_full().bg(p.accent).into_any_element(),
+                };
+                design_row.push(
+                    div()
+                        .id(format!("pref-icon-design-{}", d.as_str()))
+                        .w(px(40.))
+                        .h(px(40.))
+                        .flex_none()
+                        .p(px(2.))
+                        .rounded(px(9.))
+                        .border_2()
+                        .border_color(if on { p.accent } else { p.divider })
+                        .hover(|s| s.border_color(p.text_secondary))
+                        .cursor_pointer()
+                        .child(thumb)
+                        .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                            this.set_icon_design(d, cx);
+                        }))
+                        .into_any_element(),
+                );
+            }
+            let mut swatches: Vec<AnyElement> = Vec::new();
+            for (_label, c) in crate::icon_art::PALETTE_CHOICES {
+                let on = !custom_on && effective == c;
+                swatches.push(
+                    div()
+                        .id(format!("pref-icon-colour-{:06X}", c))
+                        .w(px(22.))
+                        .h(px(22.))
+                        .flex_none()
+                        .rounded(px(11.))
+                        .border_2()
+                        .border_color(if on { p.text } else { p.divider })
+                        .bg(crate::palette::hex_for_pref(c))
+                        .hover(|s| s.border_color(p.text_secondary))
+                        .cursor_pointer()
+                        .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+                            this.set_icon_color(Some(c), cx);
+                        }))
+                        .into_any_element(),
+                );
+            }
+            let now = match crate::brand::mark_small() {
+                Some(m) => img(m)
+                    .w_full()
+                    .h_full()
+                    .object_fit(gpui_kit::ObjectFit::Contain)
+                    .into_any_element(),
+                None => div().w_full().h_full().bg(p.accent).into_any_element(),
+            };
+            let body = vec![
+                h_flex()
+                    .w_full()
+                    .gap_3()
+                    .items_center()
+                    .child(
+                        div()
+                            .w(px(56.))
+                            .h(px(56.))
+                            .flex_none()
+                            .rounded(px(14.))
+                            .overflow_hidden()
+                            .child(now),
+                    )
+                    .child(
+                        v_flex()
+                            .flex_1()
+                            .min_w_0()
+                            .gap_2()
+                            .child(
+                                h_flex().gap_2().items_center().children(design_row).child(
+                                    div()
+                                        .pl_1()
+                                        .text_xs()
+                                        .text_color(p.text_secondary)
+                                        .child(crate::i18n::t(cur_design.label()).to_string()),
+                                ),
+                            )
+                            .child(
+                                h_flex()
+                                    .gap_2()
+                                    .items_center()
+                                    .children(swatches)
+                                    .child(
+                                        div().w(px(104.)).flex_none().child(self.pref_field(
+                                            &p,
+                                            "pref-icon-hex",
+                                            self.icon_hex_state.clone(),
+                                        )),
+                                    ),
+                            ),
+                    )
+                    .into_any_element(),
+                h_flex()
+                    .w_full()
+                    .gap_2()
+                    .items_center()
+                    .child(Self::card_button(
+                        &p,
+                        "pref-icon-pick",
+                        crate::i18n::t("Choose image…").into(),
+                        cx,
+                        |_this, cx| {
+                            cx.spawn(async move |this, cx| {
+                                let picked = cx
+                                    .background_executor()
+                                    .spawn(async { crate::we_library::pick_image() })
+                                    .await;
+                                if let Some(path) = picked {
+                                    let _ = this.update(cx, |this, cx| {
+                                        this.use_custom_icon(path, cx);
+                                    });
+                                }
+                            })
+                            .detach();
+                        },
+                    ))
+                    .when(custom_on, |row| {
+                        row.child(Self::card_button(
+                            &p,
+                            "pref-icon-reset",
+                            crate::i18n::t("Use the built-in icon").into(),
+                            cx,
+                            |this, cx| this.clear_custom_icon(cx),
+                        ))
+                    })
+                    .when(custom_on, |row| {
+                        row.child(
+                            div()
+                                .text_xs()
+                                .text_color(p.text_secondary)
+                                .child(crate::i18n::t("Using your own image").to_string()),
+                        )
+                    })
+                    .into_any_element(),
+            ];
+            Self::pref_wide_card(
+                &p,
+                IC[1],
+                crate::i18n::t("App icon"),
+                crate::i18n::t("Shown in the taskbar, the tray and this window. Pick a design and colour, or use your own image."),
+                body,
+            )
+        };
+
         let mut page_cards: Vec<Vec<AnyElement>> =
             (0..nav::PAGES.len()).map(|_| Vec::new()).collect();
         let slot = |id: &str| nav::page_index(id).expect("preferences_nav has the page");
-        page_cards[slot("theme")] = vec![accent_card, font_card, textsize_card];
+        page_cards[slot("theme")] = vec![accent_card, icon_card, font_card, textsize_card];
         page_cards[slot("motion")] = vec![anim_card, transition_card];
         let mut playback = self.perf_playback_cards(cx);
         playback.push(performance_card);

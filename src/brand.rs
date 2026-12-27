@@ -1,40 +1,44 @@
-//! RustyWallpaper's brand mark outside the icon file: ONE master (the
-//! 512px PNG from `assets-logo/`, the same artwork the `.ico` is built
-//! from — squircle, white W, ember accents) recolored at runtime to the
-//! user's accent and drawn everywhere the app shows itself: sidebar
-//! tile, selector header, window icons, tray icon.
-//!
-//! Recolor rule (proofed against the master): pixels in the ember hue
-//! band (hue 0.00–0.16, saturation > 0.30) keep their lightness/saturation
-//! and take the accent's hue; everything else — the white W, the dark
-//! tile, the neutral gloss — is untouched. The house accent (teal
-//! `#2DD4BF` dark / `#0F766E` light base) therefore recolors the mark
-//! to match the UI instead of the ember original.
-//!
-//! The lockup PNGs are retired from UI use: a recolored lockup would
-//! need the wordmark redrawn per accent; the sidebar/selector already
-//! pair the mark with live text, which stays crisp at any DPI.
+//! The app icon the studio shows everywhere it appears: window icons, the tray,
+//! the sidebar tile and the selector header. `icon_art.rs` draws the four designs
+//! (R1, R2, R4, R5) in the chosen colour; a user-supplied image, when set, is the
+//! master instead. One 512 px master per style, cached and re-shared.
 
 use std::collections::HashMap;
+use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock};
 
 use gpui_kit::RenderImage;
 
-/// The single master mark, 512 px.
-static MARK_MASTER: &[u8] = include_bytes!("../assets-logo/png/mark-512.png");
+use crate::icon_art::{self, IconDesign};
+use crate::state::Settings;
 
-/// The accent the shipped `.ico` was built with (ember).
-const EMBER: u32 = 0xFF6A1F;
+pub const MASTER: u32 = icon_art::ART;
 
-fn decode_master() -> Option<image::RgbaImage> {
-    static CELL: OnceLock<Option<image::RgbaImage>> = OnceLock::new();
-    CELL.get_or_init(|| image::load_from_memory(MARK_MASTER).ok().map(|i| i.into_rgba8())).clone()
+struct State {
+    design: IconDesign,
+    colour: Option<u32>,
+    custom: Option<PathBuf>,
+    master: Option<image::RgbaImage>,
+    rendered: Option<Arc<RenderImage>>,
+    previews: HashMap<(IconDesign, Option<u32>), Arc<RenderImage>>,
 }
 
-fn render(img: image::RgbaImage) -> Arc<RenderImage> {
-    // GPUI's RenderImage::new takes frames whose channels are ALREADY
-    // BGRA (image_adapter.rs) — feeding RGBA swaps R/B on screen, which
-    // turned our teal recolor (31,255,211) into chartreuse (211,255,31).
+fn state() -> &'static Mutex<State> {
+    static CELL: OnceLock<Mutex<State>> = OnceLock::new();
+    CELL.get_or_init(|| {
+        Mutex::new(State {
+            design: IconDesign::parse(icon_art::DEFAULT_DESIGN),
+            colour: None,
+            custom: None,
+            master: None,
+            rendered: None,
+            previews: HashMap::new(),
+        })
+    })
+}
+
+/// The master as GPUI's `RenderImage`. GPUI's frames are already BGRA.
+fn render(img: &image::RgbaImage) -> Arc<RenderImage> {
     let (w, h) = img.dimensions();
     let mut bgra = image::RgbaImage::new(w, h);
     for (src, dst) in img.pixels().zip(bgra.pixels_mut()) {
@@ -43,139 +47,117 @@ fn render(img: image::RgbaImage) -> Arc<RenderImage> {
     Arc::new(RenderImage::new(vec![image::Frame::new(bgra)]))
 }
 
-/// HSL of an opaque RGB triple, h in [0,1).
-fn rgb_to_hsl(r: u8, g: u8, b: u8) -> (f32, f32, f32) {
-    let r = r as f32 / 255.0;
-    let g = g as f32 / 255.0;
-    let b = b as f32 / 255.0;
-    let max = r.max(g).max(b);
-    let min = r.min(g).min(b);
-    let l = (max + min) / 2.0;
-    if (max - min).abs() < f32::EPSILON {
-        return (0.0, 0.0, l);
-    }
-    let d = max - min;
-    let s = if l > 0.5 { d / (2.0 - max - min) } else { d / (max + min) };
-    let h = if max == r {
-        (((g - b) / d) % 6.0) / 6.0
-    } else if max == g {
-        ((b - r) / d + 2.0) / 6.0
-    } else {
-        ((r - g) / d + 4.0) / 6.0
-    };
-    ((h % 1.0 + 1.0) % 1.0, s.clamp(0.0, 1.0), l)
+/// Decodes a user image and centre-crops it to a square 512 px master.
+fn load_custom(path: &std::path::Path) -> Option<image::RgbaImage> {
+    let img = image::open(path).ok()?.into_rgba8();
+    let (w, h) = img.dimensions();
+    let side = w.min(h);
+    let (x, y) = ((w - side) / 2, (h - side) / 2);
+    let square = image::imageops::crop_imm(&img, x, y, side, side).to_image();
+    Some(image::imageops::resize(
+        &square,
+        MASTER,
+        MASTER,
+        image::imageops::FilterType::Lanczos3,
+    ))
 }
 
-fn hsl_to_rgb(h: f32, s: f32, l: f32) -> (u8, u8, u8) {
-    let h = h.rem_euclid(1.0);
-    let c = (1.0 - (2.0 * l - 1.0).abs()) * s;
-    let x = c * (1.0 - (((h * 6.0) % 2.0) - 1.0).abs());
-    let m = l - c / 2.0;
-    let (r, g, b) = match (h * 6.0).floor() as i32 {
-        0 | 6 => (c, x, 0.0),
-        1 => (x, c, 0.0),
-        2 => (0.0, c, x),
-        3 => (0.0, x, c),
-        4 => (x, 0.0, c),
-        _ => (c, 0.0, x),
-    };
-    (
-        ((r + m) * 255.0).round().clamp(0.0, 255.0) as u8,
-        ((g + m) * 255.0).round().clamp(0.0, 255.0) as u8,
-        ((b + m) * 255.0).round().clamp(0.0, 255.0) as u8,
-    )
-}
-
-/// Recolors the ember band of `img` to hue `target_hue`, preserving each
-/// pixel's saturation/lightness (the Python-proofed rule).
-fn recolor(img: &image::RgbaImage, target_hue: f32) -> image::RgbaImage {
-    let mut out = img.clone();
-    for px in out.pixels_mut() {
-        let [r, g, b, a] = px.0;
-        if a == 0 {
-            continue;
-        }
-        let (h, s, l) = rgb_to_hsl(r, g, b);
-        if h < 0.16 && s > 0.30 {
-            // Map the ember band [0.00, 0.16] linearly onto a narrow
-            // window around the accent hue, so the amber light stops
-            // land next to the base instead of wrapping past it (the
-            // earlier *0.25 compression around 0.06 flung them to
-            // chartreuse under teal).
-            let nh = (target_hue + (h - 0.08) * 0.5).rem_euclid(1.0);
-            let (nr, ng, nb) = hsl_to_rgb(nh, s, l);
-            px.0 = [nr, ng, nb, a];
+fn build_master(design: IconDesign, colour: Option<u32>, custom: Option<&std::path::Path>) -> Option<image::RgbaImage> {
+    if let Some(p) = custom {
+        if let Some(img) = load_custom(p) {
+            return Some(img);
         }
     }
-    out
+    let raw = icon_art::render_rgba(design, colour);
+    image::RgbaImage::from_raw(MASTER, MASTER, raw)
 }
 
-fn hue_of(rgb: u32) -> f32 {
-    rgb_to_hsl(
-        ((rgb >> 16) & 0xFF) as u8,
-        ((rgb >> 8) & 0xFF) as u8,
-        (rgb & 0xFF) as u8,
-    )
-    .0
+/// Sets the live style (design, tile colour, custom image), dropping the cached
+/// renders so the next call draws the new one. True when the style changed.
+pub fn set_style(design: IconDesign, colour: Option<u32>, custom: Option<PathBuf>) -> bool {
+    let mut st = state().lock().unwrap_or_else(|e| e.into_inner());
+    if st.design == design && st.colour == colour && st.custom == custom {
+        return false;
+    }
+    st.design = design;
+    st.colour = colour;
+    st.custom = custom;
+    st.master = None;
+    st.rendered = None;
+    st.previews.clear();
+    true
 }
 
-/// The master mark recolored to `accent` (0xRRGGBB), cached per hue step
-/// used by the UI/native icons (the settings swatches + custom hex).
-pub fn mark_for_accent(accent: u32) -> Option<Arc<RenderImage>> {
-    static CACHE: OnceLock<Mutex<HashMap<u32, Arc<RenderImage>>>> = OnceLock::new();
-    let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-    if let Ok(map) = cache.lock() {
-        if let Some(hit) = map.get(&accent) {
-            return Some(hit.clone());
+/// Sets the live style from the studio settings (design name, `#RRGGBB` colour,
+/// custom image file name under the state dir's `icons` folder).
+pub fn apply_settings(s: &Settings) -> bool {
+    let design = IconDesign::parse(&s.icon_design);
+    let colour = crate::state::parse_hex_color(&s.icon_color);
+    let custom = if s.icon_custom.trim().is_empty() {
+        None
+    } else {
+        Some(crate::state::dir().join("icons").join(s.icon_custom.trim()))
+    };
+    set_style(design, colour, custom)
+}
+
+/// The current master (custom image when it loads, else the rendered design).
+pub fn master() -> Option<image::RgbaImage> {
+    let mut st = state().lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(m) = &st.master {
+        return Some(m.clone());
+    }
+    let m = build_master(st.design, st.colour, st.custom.as_deref())?;
+    st.master = Some(m.clone());
+    Some(m)
+}
+
+/// The current master as a GPUI image (cached per style).
+pub fn mark() -> Option<Arc<RenderImage>> {
+    let mut st = state().lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(r) = &st.rendered {
+        return Some(r.clone());
+    }
+    let m = match &st.master {
+        Some(m) => m.clone(),
+        None => {
+            let m = build_master(st.design, st.colour, st.custom.as_deref())?;
+            st.master = Some(m.clone());
+            m
         }
-    }
-    let master = decode_master()?;
-    let img = if accent == EMBER {
-        master.clone()
-    } else {
-        recolor(&master, hue_of(accent))
     };
-    let out = render(img);
-    if let Ok(mut map) = cache.lock() {
-        map.insert(accent, out.clone());
+    let img = render(&m);
+    st.rendered = Some(img.clone());
+    Some(img)
+}
+
+/// The favicon-size tile (same master).
+pub fn mark_small() -> Option<Arc<RenderImage>> {
+    mark()
+}
+
+/// A design/colour preview for the App icon picker (cached).
+pub fn preview(design: IconDesign, colour: Option<u32>) -> Option<Arc<RenderImage>> {
+    let mut st = state().lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(hit) = st.previews.get(&(design, colour)) {
+        return Some(hit.clone());
     }
-    Some(out)
+    let m = build_master(design, colour, None)?;
+    let img = render(&m);
+    st.previews.insert((design, colour), img.clone());
+    Some(img)
 }
 
-/// The mark at tile size for `accent`: the master recolored once, then
-/// downscaled by the renderer (one artwork everywhere).
-pub fn mark_tile(accent: u32) -> Option<Arc<RenderImage>> {
-    mark_for_accent(accent)
-}
-
-/// The mark at favicon size for `accent` (same master; GPUI downscales).
-pub fn mark_small(accent: u32) -> Option<Arc<RenderImage>> {
-    mark_for_accent(accent)
-}
-
-/// The full mark (any size) for `accent`.
-pub fn mark(accent: u32) -> Option<Arc<RenderImage>> {
-    mark_for_accent(accent)
-}
-
-/// The recolored master as BGRA rows at `size`×`size` (native HICONs).
-/// Returns (width, height, bgra bytes).
-pub fn mark_bgra(accent: u32, size: u32) -> Option<(u32, u32, Vec<u8>)> {
-    let master = decode_master()?;
-    let recolored = if accent == EMBER {
-        master.clone()
-    } else {
-        recolor(&master, hue_of(accent))
-    };
-    let dyn_img = image::DynamicImage::ImageRgba8(recolored)
-        .resize_exact(size.max(1), size.max(1), image::imageops::FilterType::Lanczos3);
-    let rgba = dyn_img.to_rgba8();
-    let (w, h) = rgba.dimensions();
-    let mut bgra = Vec::with_capacity((w * h * 4) as usize);
-    for px in rgba.pixels() {
+/// The current master as BGRA rows at `size`x`size` (native HICONs).
+pub fn mark_bgra(size: u32) -> Option<(u32, u32, Vec<u8>)> {
+    let master = master()?;
+    let side = size.max(1);
+    let scaled = image::imageops::resize(&master, side, side, image::imageops::FilterType::Lanczos3);
+    let mut bgra = Vec::with_capacity((side * side * 4) as usize);
+    for px in scaled.pixels() {
         bgra.extend_from_slice(&[px[2], px[1], px[0], px[3]]);
     }
-    Some((w, h, bgra))
+    Some((side, side, bgra))
 }
 
 #[cfg(test)]
@@ -183,24 +165,20 @@ mod tests {
     use super::*;
 
     #[test]
-    fn master_decodes_and_recolors() {
-        let m = decode_master().expect("master decodes");
-        assert_eq!(m.dimensions(), (512, 512));
-        // ember identity: no recolor needed
-        assert!(super::mark_for_accent(EMBER).is_some());
-        // teal: center W stays near-white, border pixels go teal
-        let teal = super::mark_bgra(0x2DD4BF, 64).expect("teal bgra");
-        assert_eq!((teal.0, teal.1), (64, 64));
-        // sample the middle: W interior near center-top should be bright
-        let mid = teal.2.len() / 4;
-        let mut saw_bright = false;
-        for chunk in teal.2.chunks_exact(4).skip(mid - 64 * 32).take(64 * 8) {
-            let [b, g, r, a] = [chunk[0], chunk[1], chunk[2], chunk[3]];
-            if a > 200 && r > 200 && g > 200 && b > 200 {
-                saw_bright = true;
-                break;
-            }
+    fn bgra_has_the_requested_size_and_alpha() {
+        set_style(IconDesign::R5, None, None);
+        let (w, h, bytes) = mark_bgra(32).expect("master");
+        assert_eq!((w, h), (32, 32));
+        assert_eq!(bytes.len(), 32 * 32 * 4);
+        assert!(bytes.chunks_exact(4).any(|p| p[3] > 200));
+        assert!(bytes.chunks_exact(4).any(|p| p[3] == 0));
+    }
+
+    #[test]
+    fn previews_exist_for_every_design() {
+        for d in IconDesign::ALL {
+            assert!(preview(d, None).is_some(), "{d:?}");
         }
-        assert!(saw_bright, "white W survives the teal recolor");
+        assert!(preview(IconDesign::R1, Some(0xFFB020)).is_some());
     }
 }

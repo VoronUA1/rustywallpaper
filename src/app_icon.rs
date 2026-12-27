@@ -1,12 +1,12 @@
-//! Native window/tray icons from the accent-recolored brand mark.
+//! Native window/tray icons from the chosen app icon.
 //!
 //! Ported from RustyFiles' `rf-win/src/app_icon.rs` (BGRA → DIB sections →
 //! `CreateIconIndirect` → `WM_SETICON` on spawned windows), with pixel
-//! bytes from `brand::mark_bgra` — the same master the `.ico` ships,
-//! recolored to the user's accent. So the taskbar/Alt-Tab icon, the
-//! in-window title icon and the tray icon all wear the chosen accent;
-//! the OS file icon (ember `.ico`) is the only place the original ember
-//! survives until a rebuild re-embeds it.
+//! bytes from `brand::mark_bgra` — the same master the studio tiles draw and
+//! the `.ico` ships (or the user's own image). So the taskbar/Alt-Tab icon,
+//! the in-window title icon and the tray icon all follow the App icon
+//! setting live; the exe's embedded icon is the default that a rebuild
+//! re-embeds from `assets-logo/rustywallpaper.ico`.
 
 use std::sync::Mutex;
 
@@ -27,16 +27,16 @@ fn icon_mutex() -> &'static Mutex<Option<usize>> {
     &CELL
 }
 
-/// Rebuilds the running icon for `accent` (0xRRGGBB) at 32px. The old
-/// handle is destroyed; the new one is kept alive for the process.
+/// Rebuilds the running icon at 32px from the current style. The old handle
+/// is destroyed; the new one is kept alive for the process.
 #[cfg(windows)]
-pub fn set_app_icon(accent: u32) {
+pub fn set_app_icon() {
     static LOCKCELL: Mutex<()> = Mutex::new(());
     let _guard = match LOCKCELL.lock() {
         Ok(g) => g,
         Err(p) => p.into_inner(),
     };
-    let Some(icon) = make_icon(accent, 32) else {
+    let Some(icon) = make_icon(32) else {
         return;
     };
     let mut cur = match icon_mutex().lock() {
@@ -53,12 +53,12 @@ pub fn set_app_icon(accent: u32) {
 }
 
 #[cfg(not(windows))]
-pub fn set_app_icon(_accent: u32) {}
+pub fn set_app_icon() {}
 
-/// The accent's HICON at `size` px (caller owns it).
+/// The current style's HICON at `size` px (caller owns it).
 #[cfg(windows)]
-fn make_icon(accent: u32, size: u32) -> Option<HICON> {
-    let (w, h, bgra) = crate::brand::mark_bgra(accent, size)?;
+fn make_icon(size: u32) -> Option<HICON> {
+    let (w, h, bgra) = crate::brand::mark_bgra(size)?;
     let (color, mask) = dib_pair(w, h, &bgra)?;
     let info = ICONINFO {
         fIcon: true.into(),
@@ -141,47 +141,34 @@ fn make_dib(w: u32, h: u32, bits_init: &[u8]) -> Option<HBITMAP> {
     Some(bmp)
 }
 
-/// The accent's HICON for GPUI's `window_options.window_icon` (32px).
-/// GPUI duplicates the handle; we forget ours.
+/// The current style's HICON at tray size (16px), caller-owned.
 #[cfg(windows)]
-pub fn hicon_for_accent(accent: u32) -> Option<HICON> {
-    make_icon(accent, 32)
+pub fn tray_hicon() -> Option<HICON> {
+    make_icon(16)
 }
 
 #[cfg(not(windows))]
-pub fn hicon_for_accent(_accent: u32) -> Option<()> {
+pub fn tray_hicon() -> Option<()> {
     None
 }
-
-/// The accent's HICON at tray size (16px), caller-owned.
+/// The current style's HICON at the shell's tray size for a DPI (`16 * dpi / 96`,
+/// so 16/20/24/32 px at 100/125/150/200%), caller-owned. The shell does not scale
+/// a 16px handle crisply, so the stub asks for the size it will draw at.
 #[cfg(windows)]
-pub fn tray_hicon(accent: u32) -> Option<HICON> {
-    make_icon(accent, 16)
-}
-
-/// The accent's HICON at the shell's tray size for a DPI (`16 * dpi / 96`, so
-/// 16/20/24/32 px at 100/125/150/200%), caller-owned. The shell does not scale a
-/// 16px handle crisply, so the stub asks for the size it will draw at.
-#[cfg(windows)]
-pub fn tray_hicon_at(accent: u32, size: u32) -> Option<HICON> {
-    make_icon(accent, size.clamp(16, 64))
+pub fn tray_hicon_at(size: u32) -> Option<HICON> {
+    make_icon(size.clamp(16, 64))
 }
 
 #[cfg(not(windows))]
-pub fn tray_hicon_at(_accent: u32, _size: u32) -> Option<()> {
+pub fn tray_hicon_at(_size: u32) -> Option<()> {
     None
 }
 
-#[cfg(not(windows))]
-pub fn tray_hicon(_accent: u32) -> Option<()> {
-    None
-}
-
-/// Sends `WM_SETICON` (small + big) with the accent icons to every
-/// top-level window owned by this process (studio, selector, drawer).
+/// Sends `WM_SETICON` (small + big) with the current icon to every top-level
+/// window owned by this process (studio, selector, drawer).
 #[cfg(windows)]
-pub fn apply_to_windows(accent: u32) {
-    let (Some(small), Some(big)) = (make_icon(accent, 32), make_icon(accent, 64)) else {
+pub fn apply_to_windows() {
+    let (Some(small), Some(big)) = (make_icon(32), make_icon(64)) else {
         return;
     };
     std::mem::forget(small);
@@ -195,7 +182,15 @@ pub fn apply_to_windows(accent: u32) {
 }
 
 #[cfg(not(windows))]
-pub fn apply_to_windows(_accent: u32) {}
+pub fn apply_to_windows() {}
+
+/// Repaints the app icon everywhere it is visible right now: the in-process
+/// tray, the studio's windows (the selector and drawer get it when they show).
+pub fn refresh_all() {
+    set_app_icon();
+    apply_to_windows();
+    crate::tray::refresh();
+}
 
 #[cfg(windows)]
 fn windows_of_pid() -> Vec<HWND> {

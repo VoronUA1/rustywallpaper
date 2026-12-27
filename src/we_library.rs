@@ -100,3 +100,47 @@ fn pick_folder_blocking() -> Option<PathBuf> {
         text.map(PathBuf::from)
     }
 }
+
+/// Asks the user for one image file (png, jpg, ico, bmp) for the App icon, with the
+/// Windows file picker. Runs off the UI thread like `pick_folder`.
+pub fn pick_image() -> Option<PathBuf> {
+    use windows::Win32::System::Com::{CoInitializeEx, CoUninitialize, COINIT_APARTMENTTHREADED};
+    let hr = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
+    let picked = pick_image_blocking();
+    if hr.is_ok() {
+        unsafe { CoUninitialize() };
+    }
+    picked
+}
+
+fn pick_image_blocking() -> Option<PathBuf> {
+    use windows::core::{w, HSTRING};
+    use windows::Win32::System::Com::{CoCreateInstance, CoTaskMemFree, CLSCTX_INPROC_SERVER};
+    use windows::Win32::UI::Shell::{
+        FOS_FILEMUSTEXIST, FOS_FORCEFILESYSTEM, FOS_PATHMUSTEXIST, FileOpenDialog, IFileOpenDialog,
+        SIGDN_FILESYSPATH,
+    };
+    use windows::Win32::UI::Shell::Common::COMDLG_FILTERSPEC;
+    use windows::Win32::UI::WindowsAndMessaging::FindWindowW;
+    unsafe {
+        let dialog: IFileOpenDialog =
+            CoCreateInstance(&FileOpenDialog, None, CLSCTX_INPROC_SERVER).ok()?;
+        let options = dialog.GetOptions().ok()?;
+        dialog
+            .SetOptions(options | FOS_FILEMUSTEXIST | FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST)
+            .ok()?;
+        let _ = dialog.SetTitle(&HSTRING::from("Choose an image for the app icon"));
+        let types = [
+            COMDLG_FILTERSPEC { pszName: w!("Images"), pszSpec: w!("*.png;*.jpg;*.jpeg;*.ico;*.bmp") },
+            COMDLG_FILTERSPEC { pszName: w!("All files"), pszSpec: w!("*.*") },
+        ];
+        let _ = dialog.SetFileTypes(&types);
+        let owner = FindWindowW(None, w!("RustyWallpaper")).ok();
+        dialog.Show(owner).ok()?;
+        let item = dialog.GetResult().ok()?;
+        let path = item.GetDisplayName(SIGDN_FILESYSPATH).ok()?;
+        let text = path.to_string().ok();
+        CoTaskMemFree(Some(path.0 as *const _));
+        text.map(PathBuf::from)
+    }
+}

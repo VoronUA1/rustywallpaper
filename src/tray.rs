@@ -27,10 +27,6 @@ static TX: OnceLock<Sender<Action>> = OnceLock::new();
 static TRAY_HWND: AtomicIsize = AtomicIsize::new(0);
 static TASKBAR_CREATED: AtomicU32 = AtomicU32::new(0);
 static ADDED: AtomicBool = AtomicBool::new(false);
-/// The accent base (0xRRGGBB) the tray icon is drawn with; 0 = unset
-/// (falls back to the exe icon until `set_icon` runs).
-static ACCENT: AtomicU32 = AtomicU32::new(0);
-
 const CALLBACK_MSG: u32 = 0x8000 + 1; // WM_APP + 1
 const TRAY_ID: u32 = 1;
 
@@ -38,11 +34,9 @@ fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain(std::iter::once(0)).collect()
 }
 
-/// Registers the tray icon on its own thread. Safe to call more than once.
-/// Sets the accent the tray icon is drawn with (0xRRGGBB) and repaints
-/// it if the tray is already up. Safe from any thread.
-pub fn set_icon(accent: u32) {
-    ACCENT.store(accent & 0xFF_FFFF, Ordering::Relaxed);
+/// Repaints the tray icon from the current app icon if the tray is already up.
+/// Safe from any thread.
+pub fn refresh() {
     let h = TRAY_HWND.load(Ordering::Relaxed);
     if h != 0 {
         unsafe {
@@ -55,11 +49,6 @@ pub fn set_icon(accent: u32) {
             );
         }
     }
-}
-
-/// Seeds the accent before the tray thread starts (Studio thread).
-pub fn seed_icon(accent: u32) {
-    ACCENT.store(accent & 0xFF_FFFF, Ordering::Relaxed);
 }
 
 pub fn start() {
@@ -124,12 +113,9 @@ fn send(action: Action) {
 }
 
 unsafe fn tray_icon() -> windows::Win32::UI::WindowsAndMessaging::HICON {
-    // the accent-recolored brand mark (anywhere the app shows itself)
-    let accent = ACCENT.load(Ordering::Relaxed);
-    if accent != 0 {
-        if let Some(icon) = crate::app_icon::tray_hicon(accent) {
-            return icon;
-        }
+    // the chosen app icon (the same master as the window icons)
+    if let Some(icon) = crate::app_icon::tray_hicon() {
+        return icon;
     }
     use windows::core::PCWSTR;
     use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
@@ -240,7 +226,7 @@ unsafe extern "system" fn wnd_proc(
         DefWindowProcW, PostQuitMessage, WM_DESTROY, WM_LBUTTONUP, WM_RBUTTONUP,
     };
     if msg == CALLBACK_MSG + 0x100 {
-        // accent changed: repaint the tray icon (NIM_MODIFY)
+        // the app icon changed: repaint the tray icon (NIM_MODIFY)
         unsafe fn modify_icon(hwnd: windows::Win32::Foundation::HWND) {
             use windows::Win32::UI::Shell::{Shell_NotifyIconW, NIM_MODIFY, NOTIFYICONDATAW};
             let mut nid = NOTIFYICONDATAW::default();

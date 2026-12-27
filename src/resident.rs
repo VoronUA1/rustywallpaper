@@ -114,7 +114,7 @@ fn settings_hotkey() -> String {
 
 static HWND_CELL: AtomicIsize = AtomicIsize::new(0);
 static ICON_ADDED: AtomicBool = AtomicBool::new(false);
-/// The tray icon handle in use (ours to destroy when the accent changes).
+/// The tray icon handle in use (ours to destroy when the app icon changes).
 static ICON_HANDLE: AtomicIsize = AtomicIsize::new(0);
 static ICON_OWNED: AtomicBool = AtomicBool::new(false);
 /// The look the icon and menu are drawn with: resolved at start and refreshed on
@@ -123,11 +123,6 @@ static LOOK: std::sync::Mutex<Option<crate::look_file::Resolved>> = std::sync::M
 
 fn look() -> Option<crate::look_file::Resolved> {
     LOOK.lock().unwrap_or_else(|e| e.into_inner()).clone()
-}
-
-/// The accent base the tray is drawn with (the studio's default teal until a look is set).
-fn current_accent() -> u32 {
-    look().map(|r| r.accent_base).unwrap_or(0x2DD4BF)
 }
 
 fn set_look(resolved: crate::look_file::Resolved) {
@@ -176,13 +171,13 @@ fn look_key(theme: Option<&str>) -> String {
     key
 }
 
-/// The RustyWallpaper mark in the user's accent at the shell's tray size, or the
-/// exe's own icon / the stock application icon when the mark cannot be built.
-unsafe fn tray_icon_handle(accent: u32) -> (windows::Win32::UI::WindowsAndMessaging::HICON, bool) {
+/// The chosen app icon at the shell's tray size, or the exe's own icon / the
+/// stock application icon when the mark cannot be built.
+unsafe fn tray_icon_handle() -> (windows::Win32::UI::WindowsAndMessaging::HICON, bool) {
     use windows::Win32::UI::WindowsAndMessaging::HICON;
     let dpi = windows::Win32::UI::HiDpi::GetDpiForSystem().max(96);
     let size = ((16 * dpi + 48) / 96).clamp(16, 64);
-    if let Some(icon) = crate::app_icon::tray_hicon_at(accent, size) {
+    if let Some(icon) = crate::app_icon::tray_hicon_at(size) {
         return (icon, true);
     }
     use windows::core::PCWSTR;
@@ -234,9 +229,9 @@ unsafe fn notify_data(
     nid
 }
 
-unsafe fn add_icon(hwnd: windows::Win32::Foundation::HWND, accent: u32) {
+unsafe fn add_icon(hwnd: windows::Win32::Foundation::HWND) {
     use windows::Win32::UI::Shell::{Shell_NotifyIconW, NIM_ADD};
-    let (icon, owned) = tray_icon_handle(accent);
+    let (icon, owned) = tray_icon_handle();
     remember_icon(icon, owned);
     let nid = notify_data(hwnd, icon);
     if Shell_NotifyIconW(NIM_ADD, &nid).as_bool() {
@@ -246,14 +241,14 @@ unsafe fn add_icon(hwnd: windows::Win32::Foundation::HWND, accent: u32) {
     }
 }
 
-/// Swaps the icon in place (new accent, new tooltip): the notification entry keeps
+/// Swaps the icon in place (new app icon, new tooltip): the notification entry keeps
 /// its position in the tray, the way the studio's own windows re-theme live.
-unsafe fn refresh_icon(hwnd: windows::Win32::Foundation::HWND, accent: u32) {
+unsafe fn refresh_icon(hwnd: windows::Win32::Foundation::HWND) {
     use windows::Win32::UI::Shell::{Shell_NotifyIconW, NIM_MODIFY};
     if !ICON_ADDED.load(Ordering::Relaxed) {
         return;
     }
-    let (icon, owned) = tray_icon_handle(accent);
+    let (icon, owned) = tray_icon_handle();
     let nid = notify_data(hwnd, icon);
     let _ = Shell_NotifyIconW(NIM_MODIFY, &nid);
     remember_icon(icon, owned);
@@ -407,7 +402,7 @@ unsafe extern "system" fn wnd_proc(
     let created = TASKBAR_CREATED.load(Ordering::Relaxed);
     if created != 0 && msg == created {
         ICON_ADDED.store(false, Ordering::Relaxed);
-        add_icon(hwnd, current_accent());
+        add_icon(hwnd);
         return LRESULT(0);
     }
     // Expose the TaskbarCreated id once (first message after creation).
@@ -453,8 +448,8 @@ unsafe fn run_inner() -> i32 {
     );
     let theme = theme_arg();
     let resolved = crate::look_file::resolve_now(theme.as_deref());
-    let mut accent = resolved.accent_base;
     set_look(resolved);
+    crate::brand::apply_settings(&crate::state::load_settings());
 
     let mutex_w = wide(RESIDENT_MUTEX);
     let mutex = match CreateMutexW(None, false, PCWSTR(mutex_w.as_ptr())) {
@@ -512,7 +507,7 @@ unsafe fn run_inner() -> i32 {
     }
     HWND_CELL.store(hwnd.0 as isize, Ordering::Relaxed);
 
-    add_icon(hwnd, accent);
+    add_icon(hwnd);
     // Boot path: a resident started by the Logon Run entry (or a
     // manual `--resident` after a reboot) brings the wallpaper up
     // too. A resident spawned by a running studio finds the pipe
@@ -583,7 +578,9 @@ unsafe fn run_inner() -> i32 {
                 let next = settings_hotkey();
                 if next != binding {
                     binding = next;
-                    refresh_icon(hwnd, accent);
+                }
+                if crate::brand::apply_settings(&crate::state::load_settings()) {
+                    refresh_icon(hwnd);
                 }
             }
             all_registered = hotkeys.apply(hwnd, &binding);
@@ -601,18 +598,13 @@ unsafe fn run_inner() -> i32 {
                 look_watch = None;
             }
         }
-        // The tray icon and menu follow look.json / the studio's accent the way
+        // The tray menu follows look.json and the app icon follows settings.json, the way
         // the studio window does (issue #5: the menu in the app's own colours).
         let key = look_key(theme.as_deref());
         if key != last_look_key {
             last_look_key = key;
             let resolved = crate::look_file::resolve_now(theme.as_deref());
-            let new_accent = resolved.accent_base;
             set_look(resolved);
-            if new_accent != accent {
-                accent = new_accent;
-                refresh_icon(hwnd, accent);
-            }
         }
     }
 }
