@@ -46,8 +46,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-3F8FE8?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
-  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.2/rustywallpaper-0.6.2-setup-x64.exe"><img src="https://img.shields.io/badge/Download_for_Windows-3F8FE8?style=for-the-badge&logo=windows11&logoColor=white" alt="Download the installer"></a>
+  <a href="https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.2/rustywallpaper-0.6.2-x64.zip"><img src="https://img.shields.io/badge/Portable_zip-232326?style=for-the-badge" alt="Download the portable zip"></a>
 </p>
 
 <p align="center">
@@ -67,11 +67,11 @@
 
 > **Needs:** Windows 10 (version 2004 or newer) or Windows 11, x64, and a Direct3D 11 GPU. Web wallpapers use WebView2.
 
-Download from the [v0.6.1 release](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.6.1):
+Download from the [v0.6.2 release](https://github.com/pham-noah/rustywallpaper/releases/tag/v0.6.2):
 
-| [Installer](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-setup-x64.exe) | [Portable zip](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.1/rustywallpaper-0.6.1-x64.zip) |
+| [Installer](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.2/rustywallpaper-0.6.2-setup-x64.exe) | [Portable zip](https://github.com/pham-noah/rustywallpaper/releases/download/v0.6.2/rustywallpaper-0.6.2-x64.zip) |
 |---|---|
-| `rustywallpaper-0.6.1-setup-x64.exe` | `rustywallpaper-0.6.1-x64.zip` |
+| `rustywallpaper-0.6.2-setup-x64.exe` | `rustywallpaper-0.6.2-x64.zip` |
 | Per-user install to `%LOCALAPPDATA%\Programs\RustyWallpaper`, Start menu shortcut, optional desktop icon and an uninstall entry. No administrator rights. | Unzip anywhere and run `rustywallpaper.exe`. Keep `rustywallpaper.exe` and `rustywallpaper-engine.exe` together; the studio starts the engine itself. |
 
 > Your library and settings in `%LOCALAPPDATA%\RustyWallpaper` survive an uninstall. The binaries are not code-signed, so SmartScreen may ask once.
@@ -137,6 +137,15 @@ Download from the [v0.6.1 release](https://github.com/pham-noah/rustywallpaper/r
 **Diagnostics.** `studio.log`, `crash.log` and `glass.log` sit in `%LOCALAPPDATA%\RustyWallpaper`; Preferences has **Open log folder**, and the repository carries bug and feature issue forms.
 
 </details>
+
+### New in 0.6.2
+
+- Playback speeds with two decimals like 0.95 apply again instead of failing as an unknown engine command.
+- Span and Per Display survive an Apply or a mode click while the engine is stopped: the studio now sends its display mode with every wallpaper.
+- When the engine refuses a wallpaper, its reason shows as a toast instead of nothing happening.
+- Korean is a studio language now.
+- Ctrl+Alt+W is no longer registered always, so AltGr+W types `?` again on ABNT2 and other AltGr layouts. Win+T opens the selector; another shortcut can be set under Preferences → Hotkeys.
+- The tab count picks an installed monospace font (Cascadia Mono or Consolas).
 
 ### New in 0.6.1
 
@@ -298,7 +307,7 @@ The benchmarks are runs measured on the one machine named above. The frame-rust 
 
 ## Status
 
-0.6.1 is the current release. Built and tested on Windows 11 x64; on Windows 10 the studio falls back to a solid window and has not been run on Windows 10 hardware yet. Bug reports and pull requests are welcome.
+0.6.2 is the current release. Built and tested on Windows 11 x64; on Windows 10 the studio falls back to a solid window and has not been run on Windows 10 hardware yet. Bug reports and pull requests are welcome.
 
 ## Build
 
@@ -306,7 +315,7 @@ The benchmarks are runs measured on the one machine named above. The frame-rust 
 cargo build --release
 ```
 
-Produces `rustywallpaper.exe` (studio, the root package) and `rustywallpaper-engine.exe` (`rustywallpaper-runtime`). `python tools/make_installer.py --version 0.6.1` builds the setup exe from those two binaries (needs Inno Setup 6); `python tools/package_addon.py` builds the zip. `--selector`, `--resident`, `--export-setup` and `--import-setup` are the studio's flags; `rustywallpaper-engine.exe --status` prints the build and state and `--help` lists the engine's verbs.
+Produces `rustywallpaper.exe` (studio, the root package) and `rustywallpaper-engine.exe` (`rustywallpaper-runtime`). `python tools/make_installer.py --version 0.6.2` builds the setup exe from those two binaries (needs Inno Setup 6); `python tools/package_addon.py` builds the zip. `--selector`, `--resident`, `--export-setup` and `--import-setup` are the studio's flags; `rustywallpaper-engine.exe --status` prints the build and state and `--help` lists the engine's verbs.
 
 ## Community
 
