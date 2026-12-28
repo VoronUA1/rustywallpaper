@@ -1294,4 +1294,37 @@ mod tests {
             );
         }
     }
+
+    #[test]
+    fn simplified_chinese_placeholders_match_keys() {
+        fn placeholders(s: &str) -> Vec<&str> {
+            let mut out = Vec::new();
+            let mut rest = s;
+            while let Some(start) = rest.find('{') {
+                let after = &rest[start..];
+                if let Some(end) = after.find('}') {
+                    out.push(&after[..=end]);
+                    rest = &after[end + 1..];
+                } else {
+                    break;
+                }
+            }
+            out.sort_unstable();
+            out
+        }
+        for (idx, (en, zh)) in KEYS.iter().zip(zh_cn::TEXT.iter()).enumerate() {
+            // Chinese does not inflect nouns or verbs by English plural rules, so
+            // English-only grammar slots ({plural}, {verb}) are intentionally omitted.
+            let en_ph: Vec<&str> = placeholders(en)
+                .into_iter()
+                .filter(|p| !matches!(*p, "{plural}" | "{verb}"))
+                .collect();
+            let zh_ph = placeholders(zh);
+            assert_eq!(
+                en_ph,
+                zh_ph,
+                "placeholder mismatch at index {idx}: en={en:?}, zh={zh:?}"
+            );
+        }
+    }
 }
