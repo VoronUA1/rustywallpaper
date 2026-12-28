@@ -2992,6 +2992,19 @@ impl Studio {
         cx.notify();
     }
 
+    /// Says why the engine refused a command. `note` is not drawn anywhere, so without
+    /// this a refused Apply looked like a button that did nothing.
+    pub(crate) fn toast_engine_error(&mut self, error: &str, cx: &mut Context<Self>) {
+        let text = crate::i18n::tf(
+            "{label}: {reason}",
+            &[
+                ("label", crate::i18n::t("Engine error").to_string()),
+                ("reason", error.to_string()),
+            ],
+        );
+        self.toast_to_read(text, cx);
+    }
+
     /// The window keeps pictures in memory, also ones that have been drawn again since.
     fn forget_picture(&self, video: &Path, cx: &mut Context<Self>) {
         gpui::ImageSource::from(poster_path(video)).remove_asset(cx);
@@ -3610,7 +3623,7 @@ impl Studio {
                             } else {
                                 fit
                             };
-                            let _ = crate::engine::play_to(&path, &poster, &fit, &settings, "");
+                            let _ = crate::engine::play_to(&path, &poster, &fit, &settings, "", &mode);
                         }
                         if paused {
                             let _ = crate::engine::pause();
@@ -4189,6 +4202,7 @@ impl Studio {
         let path = video.to_string_lossy().into_owned();
         let settings = crate::state::engine_settings(&self.settings);
         let fit = self.fit.name().to_string();
+        let mode = self.settings.monitor_mode.clone();
         self.busy = Some("apply");
         cx.notify();
         cx.spawn(async move |this, cx| {
@@ -4197,7 +4211,7 @@ impl Studio {
                 .spawn(async move {
                     let result = crate::state::poster_for(&orig)
                         .and_then(|poster| {
-                            engine::play_to(&path, &poster, &fit, &settings, "")
+                            engine::play_to(&path, &poster, &fit, &settings, "", &mode)
                         })
                         .map(|_| ());
                     (result, engine::status())
@@ -4378,7 +4392,9 @@ impl Studio {
                 let _ = this.update(cx, |this, cx| {
                     this.busy = None;
                     this.note = result.err();
-                    if this.note.is_none() {
+                    if let Some(error) = this.note.clone() {
+                        this.toast_engine_error(&error, cx);
+                    } else {
                         this.toast(crate::i18n::t("Settings applied"), cx);
                     }
                     this.playing = now;
@@ -4390,7 +4406,7 @@ impl Studio {
         }
         let Some(i) = self.selected else {
             self.note = Some(crate::i18n::t("Pick a video from the library first").into());
-            cx.notify();
+            self.toast(crate::i18n::t("Pick a video from the library first"), cx);
             return;
         };
         let video = self.videos[i].clone();
@@ -4408,6 +4424,7 @@ impl Studio {
         let path = video.to_string_lossy().into_owned();
         let settings = engine_settings(&self.settings);
         let fit = self.fit.name().to_string();
+        let mode = self.settings.monitor_mode.clone();
         // TARGET picker -> engine --output (monitor device name), "" = all displays
         let output = {
             let monitors: Vec<(String, u32, u32, bool, i32, i32)> = self
@@ -4455,7 +4472,7 @@ impl Studio {
                 .background_executor()
                 .spawn(async move {
                     let result = poster_for(&video)
-                        .and_then(|poster| engine::play_to(&path, &poster, &fit, &settings, &output))
+                        .and_then(|poster| engine::play_to(&path, &poster, &fit, &settings, &output, &mode))
                         .map(|_| ());
                     (result, engine::status())
                 })
@@ -4475,6 +4492,8 @@ impl Studio {
                         &[("problem", problem.to_string())],
                     );
                     this.toast_to_read(text, cx);
+                } else if let Some(error) = this.note.clone() {
+                    this.toast_engine_error(&error, cx);
                 }
                 if let Some(shader) = &shader {
                     this.forget_picture(shader, cx);
@@ -4642,7 +4661,9 @@ impl Studio {
             let _ = this.update(cx, |this, cx| {
                 this.busy = None;
                 this.note = result.err();
-                if this.note.is_none() {
+                if let Some(error) = this.note.clone() {
+                    this.toast_engine_error(&error, cx);
+                } else {
                     this.monitor_fits_dirty = false;
                     this.toast(crate::i18n::t("Per-monitor wallpapers applied"), cx);
                 }
@@ -5069,6 +5090,7 @@ impl Studio {
                         == crate::state::light_path_for(&src).as_path()
                 })
                 .unwrap_or(false);
+        let mode = self.settings.monitor_mode.clone();
         let opts = self.settings.lighten_opts(max_w);
         self.busy = Some("lighten");
         self.light_pct = Some(0);
@@ -5101,6 +5123,7 @@ impl Studio {
                                 "fill",
                                 &serde_json::json!({}),
                                 "",
+                                &mode,
                             );
                             published
                         } else {
@@ -7126,7 +7149,7 @@ impl Render for Studio {
                                     .when_some(count, |d, n| {
                                         d.child(
                                             div()
-                                                .font_family("Cascadia Mono, Consolas, monospace")
+                                                .font_family(mono_family(cx))
                                                 .text_size(px(11.))
                                                 .text_color(muted)
                                                 .child(format!("{n}")),
@@ -7569,6 +7592,27 @@ fn sync_kit_theme(cx: &mut App, p: &Palette) {
     // so the root-plugin paint above is preserved.
     t.tokens = t.colors.clone().into();
     t.tokens.background = p.window_bg.into();
+}
+
+/// The monospace family for small counts, the first of Cascadia Mono, Consolas that is
+/// installed. GPUI takes one family name, not a CSS list: "Cascadia Mono, Consolas,
+/// monospace" matched no font, logged a warning in studio.log and fell back to a UI font.
+/// GPUI's per-font fallbacks only fill in missing characters, so the choice is made here,
+/// once, since listing the system's fonts is not free. Windows has no generic "monospace"
+/// family; Consolas ships with Windows 10 and 11 and is the last resort.
+fn mono_family(cx: &App) -> &'static str {
+    static FAMILY: std::sync::OnceLock<&'static str> = std::sync::OnceLock::new();
+    FAMILY.get_or_init(|| {
+        let installed = cx.text_system().all_font_names();
+        first_installed(&["Cascadia Mono", "Consolas"], &installed).unwrap_or("Consolas")
+    })
+}
+
+fn first_installed(wanted: &[&'static str], installed: &[String]) -> Option<&'static str> {
+    wanted
+        .iter()
+        .copied()
+        .find(|w| installed.iter().any(|name| name.eq_ignore_ascii_case(w)))
 }
 
 /// A logger for the studio, like rustyfiles' `logfile::Tee`: a windows-subsystem binary has no

@@ -2043,7 +2043,10 @@ pub fn engine_settings(s: &Settings) -> serde_json::Value {
         obj.insert("night_hour".into(), serde_json::json!(s.night_hour));
     }
     serde_json::json!({
-        "speed": s.speed,
+        // The slider works in f32, so 0.95 arrives here as 0.949999988079071 and the
+        // engine refuses a speed with more than three decimals (Apply then does nothing).
+        // Snap to the engine's thousandths, which also heals values saved that way.
+        "speed": (s.speed * 1000.0).round() / 1000.0,
         "fps_cap": s.max_fps.unwrap_or(0),
         "visual": {
             "brightness": s.visual[0],
@@ -2383,6 +2386,16 @@ mod settings_tests {
         let mut keys: Vec<&str> = obj.keys().map(|k| k.as_str()).collect();
         keys.sort();
         assert_eq!(keys, vec!["audio", "behavior", "fps_cap", "speed", "visual"]);
+    }
+
+    #[test]
+    fn engine_document_speed_has_at_most_three_decimals() {
+        // A slider value widened from f32 must not reach the engine as 0.949999988...
+        let mut s = Settings::default();
+        s.speed = 0.95_f32 as f64;
+        let speed = engine_settings(&s)["speed"].as_f64().unwrap();
+        assert_eq!(speed, 0.95);
+        assert!((speed * 1000.0 - (speed * 1000.0).round()).abs() <= 0.000001);
     }
 
     #[test]
