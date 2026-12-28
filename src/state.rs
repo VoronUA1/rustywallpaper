@@ -1435,6 +1435,14 @@ pub struct Settings {
     /// behavior.only_output = "primary".
     #[serde(default)]
     pub single_output: bool,
+    /// Updates: install a newer release at boot without asking. Standalone
+    /// copies only — RustyFiles copies are updated by RustyFiles.
+    #[serde(default = "yes")]
+    pub auto_update: bool,
+    /// Version the automatic install last started for; the boot check skips
+    /// it so a failing install cannot loop the app.
+    #[serde(default)]
+    pub update_tried_version: String,
     /// Behavior: global hotkeys master switch (the four bindings below)
     #[serde(default)]
     pub hotkeys: bool,
@@ -1756,6 +1764,8 @@ impl Default for Settings {
             preload_neighbors: true,
             trim_on_pause: true,
             single_output: false,
+            auto_update: true,
+            update_tried_version: String::new(),
             hotkeys: false,
             hotkey_selector: String::new(),
             hotkey_pause: String::new(),

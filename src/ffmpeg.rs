@@ -199,7 +199,7 @@ fn parse_digest(text: &str) -> Option<[u8; 32]> {
     None
 }
 
-fn sha256_file(path: &Path) -> Result<[u8; 32], String> {
+pub(crate) fn sha256_file(path: &Path) -> Result<[u8; 32], String> {
     use sha2::{Digest, Sha256};
     use std::io::Read;
     let mut file = std::fs::File::open(path).map_err(|e| format!("cannot read the download ({e})"))?;

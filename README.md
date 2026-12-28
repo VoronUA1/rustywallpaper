@@ -111,7 +111,8 @@ Download from the [v0.6.2 release](https://github.com/pham-noah/rustywallpaper/r
 - **Performance.** The page opens with a live cost card: engine CPU (% of one core) over the last minute, present rate, memory, decoders and uptime, with the quality preset this PC supports.
 - **Lighter copies.** Make a lighter ffmpeg copy for oversized videos and play that instead.
 - **Undo mistakes.** Deleting or clearing a playlist, removing a playlist item and Reset defaults leave a six-second Undo toast.
-- **Keep a setup portable.** Assign wallpapers, save a playlist, export a setup file and import it on another PC. The update check only reports a newer version; nothing downloads or installs itself.
+- **Keep a setup portable.** Assign wallpapers, save a playlist, export a setup file and import it on another PC.
+- **Update itself.** A standalone copy checks for a newer release at start and installs it on its own; copies installed through RustyFiles update through RustyFiles. Every release is listed in [CHANGELOG.md](CHANGELOG.md).
 
 <details>
 <summary><b>Every feature in detail</b></summary>
@@ -241,9 +242,9 @@ Real Wallpaper Engine scene: "Stray Feline" (Workshop 3085606089: 13 layers, 2 e
 - **Add wallpapers** with **+ Add** or by dropping files or folders on the window.
 - **Apply** puts the selected wallpaper on screen. Each display can have its own wallpaper or a playlist; Clone and Span modes work too.
 - <kbd>Win</kbd>+<kbd>T</kbd> opens the full-screen wallpaper picker from anywhere. The tray icon brings the studio back.
-- **Preferences:** crossfade or circle-reveal transition, speed, fit, five visual adjustments, audio, fps cap and pause rules, day/night wallpaper, accent colour, startup and update check.
+- **Preferences:** crossfade or circle-reveal transition, speed, fit, five visual adjustments, audio, fps cap and pause rules, day/night wallpaper, accent colour, startup and updates.
 - **Extras:** 31 desktop widgets, scene user properties edited in the Inspector, an ffmpeg "light" copy for oversized videos, quality presets and live counters on the Performance page.
-- The update check only reports a newer version; nothing downloads or installs itself.
+- **Updates:** a standalone copy checks at start and installs a newer release without asking (Preferences → Updates turns that off). A copy installed through RustyFiles is updated by RustyFiles. `update.log` in `%LOCALAPPDATA%\RustyWallpaper` records each install attempt.
 
 ## Limits
 
@@ -307,7 +308,7 @@ The benchmarks are runs measured on the one machine named above. The frame-rust 
 
 ## Status
 
-0.6.2 is the current release. Built and tested on Windows 11 x64; on Windows 10 the studio falls back to a solid window and has not been run on Windows 10 hardware yet. Bug reports and pull requests are welcome.
+0.6.2 is the current release. Built and tested on Windows 11 x64; on Windows 10 the studio falls back to a solid window and has not been run on Windows 10 hardware yet. Bug reports and pull requests are welcome. Release history: [CHANGELOG.md](CHANGELOG.md).
 
 ## Build
 

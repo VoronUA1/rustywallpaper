@@ -35,7 +35,7 @@ mod ml;
 mod gu;
 
 /// The English strings, sorted so `t` can binary-search them.
-static KEYS: [&str; 960] = [
+static KEYS: [&str; 966] = [
     " (primary)",
     " · Primary",
     " · live",
@@ -228,6 +228,7 @@ static KEYS: [&str; 960] = [
     "Distance fog",
     "Dot-matrix Nothing OS digital clock",
     "Downloaded wallpapers",
+    "Downloading update…",
     "Drag a wallpaper from above onto a display; or set it on the card below.",
     "Drag it on the desktop, or type X and Y and press Enter.",
     "Drag one onto a display below, or click one to pick it.",
@@ -382,6 +383,7 @@ static KEYS: [&str; 960] = [
     "Install",
     "Install ffmpeg",
     "Install it for RustyWallpaper only. About 120 MB.",
+    "Install updates automatically",
     "Installed",
     "Installing ffmpeg…",
     "Installing…",
@@ -804,6 +806,8 @@ static KEYS: [&str; 960] = [
     "These monitors come from the studio because the engine isn't hosting video right now. Assignments apply once a wallpaper is playing.",
     "This build is version {version}. No update channel is configured yet, so there is nothing to check against.",
     "This build is version {version}. Nothing downloads or installs on its own.",
+    "This build is version {version}. RustyFiles updates this copy.",
+    "This build is version {version}. Updates download and install when a newer version is out.",
     "This shader cannot be shown: {problem}",
     "Threshold",
     "Thumbnails, posters, previews and browser data. Your wallpapers, playlists and settings stay as they are.",
@@ -845,6 +849,8 @@ static KEYS: [&str; 960] = [
     "Unmute wallpaper",
     "Update",
     "Update available",
+    "Update failed: {error}",
+    "Update now",
     "Updated {date}",
     "Updates",
     "Uptime",

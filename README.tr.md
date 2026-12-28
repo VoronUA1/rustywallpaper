@@ -113,7 +113,7 @@
 - **Performans.** Sayfa, canlı maliyet kartıyla açılır: son dakikadaki motor CPU'su (bir çekirdeğin yüzdesi), mevcut hız, bellek, kod çözücüler ve çalışma süresi, bu bilgisayarın desteklediği kalite ön ayarıyla.
 - **Daha hafif kopyalar.** Büyük boyutlu videolar için daha hafif bir ffmpeg kopyası oluşturun ve onun yerine onu oynatın.
 - **Hataları geri alın.** Bir çalma listesini silmek veya temizlemek, bir çalma listesi öğesini kaldırmak ve Varsayılanları sıfırlamak, altı saniyelik Geri Alma işlemine neden olur.
-- **Kurulumu taşınabilir tutun.** Duvar kağıtları atayın, bir çalma listesi kaydedin, bir kurulum dosyasını dışa aktarın ve başka bir bilgisayara aktarın. Güncelleme kontrolü yalnızca daha yeni bir sürümü bildirir; hiçbir şey kendi kendine indirilmez veya kurulmaz.
+- **Kurulumu taşınabilir tutun.** Duvar kağıtları atayın, bir çalma listesi kaydedin, bir kurulum dosyasını dışa aktarın ve başka bir bilgisayara aktarın.
 
 <details>
 <summary><b>Tüm özellikler ayrıntılı olarak</b></summary>
@@ -246,7 +246,7 @@ Gerçek Wallpaper Engine sahnesi: "Başıboş Kedi" (Atölye 3085606089: 13 katm
 - <kbd>Win</kbd>+<kbd>T</kbd>, tam ekran duvar kağıdı seçiciyi her yerden açar. Tepsi simgesi stüdyoyu geri getirir.
 - **Tercihler:** çapraz geçiş veya daire ortaya çıkarma geçişi, hız, uyum, beş görsel ayar, ses, fps sınırı ve duraklatma kuralları, gündüz/gece duvar kağıdı, vurgu rengi, başlatma ve güncelleme kontrolü.
 - **Ekstralar:** 31 masaüstü widget'ı, Inspector'da düzenlenen sahne kullanıcı özellikleri, büyük boyutlu videolar için bir ffmpeg "hafif" kopya, kalite ön ayarları ve Performans sayfasındaki canlı sayaçlar.
-- Güncelleme kontrolü yalnızca daha yeni bir sürümü bildirir; hiçbir şey kendi kendine indirilmez veya kurulmaz.
+- **Güncellemeler:** bağımsız bir kopya açılışta denetler ve yeni bir sürümü sormadan yükler (tercihlerden kapatılabilir). RustyFiles üzerinden kurulan kopyayı RustyFiles günceller.
 
 ## Sınırlar
 

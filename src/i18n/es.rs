@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 960] = [
+pub static TEXT: [&str; 966] = [
     " (principal)",
     " · Principal",
     " · activo",
@@ -193,6 +193,7 @@ pub static TEXT: [&str; 960] = [
     "Niebla por distancia",
     "Reloj digital de matriz de puntos Nothing OS",
     "Fondos descargados",
+    "Descargando actualización…",
     "Arrastra un fondo desde arriba a una pantalla o fíjalo en la tarjeta de abajo.",
     "Arrástralo en el escritorio o escribe X e Y y pulsa Intro.",
     "Arrastra uno abajo a una pantalla o haz clic para elegirlo.",
@@ -347,6 +348,7 @@ pub static TEXT: [&str; 960] = [
     "Instalar",
     "Instalar ffmpeg",
     "Se instala solo para RustyWallpaper. Unos 120 MB.",
+    "Instalar actualizaciones automáticamente",
     "Instalado",
     "Instalando ffmpeg…",
     "Instalando…",
@@ -769,6 +771,8 @@ pub static TEXT: [&str; 960] = [
     "Estos monitores vienen del estudio porque el motor no aloja vídeo ahora mismo. Las asignaciones se aplican cuando se reproduce un fondo.",
     "Esta versión es {version}. Aún no hay canal de actualizaciones configurado, así que no hay nada que comprobar.",
     "Esta versión es {version}. Nada se descarga ni se instala por su cuenta.",
+    "Esta compilación es la versión {version}. RustyFiles actualiza esta copia.",
+    "Esta compilación es la versión {version}. Las actualizaciones se descargan e instalan cuando sale una versión más nueva.",
     "Este shader no se puede mostrar: {problem}",
     "Umbral",
     "Miniaturas, pósteres, vistas previas y datos del navegador. Tus fondos, listas de reproducción y ajustes no se tocan.",
@@ -810,6 +814,8 @@ pub static TEXT: [&str; 960] = [
     "Activar sonido del fondo",
     "Actualización",
     "Actualización disponible",
+    "La actualización falló: {error}",
+    "Actualizar ahora",
     "Actualizado {date}",
     "Actualizaciones",
     "Tiempo activo",

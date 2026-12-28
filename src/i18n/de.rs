@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 960] = [
+pub static TEXT: [&str; 966] = [
     " (primär)",
     " · Primär",
     " · aktiv",
@@ -193,6 +193,7 @@ pub static TEXT: [&str; 960] = [
     "Distanznebel",
     "Punktmatrix-Digitaluhr Nothing OS",
     "Heruntergeladene Hintergrundbilder",
+    "Update wird geladen…",
     "Ziehe ein Hintergrundbild von oben auf einen Bildschirm oder lege es auf der Karte unten fest.",
     "Auf dem Desktop ziehen oder X und Y eingeben und Enter drücken.",
     "Ziehe eines auf einen Bildschirm unten oder klicke es zum Auswählen an.",
@@ -347,6 +348,7 @@ pub static TEXT: [&str; 960] = [
     "Installieren",
     "ffmpeg installieren",
     "Wird nur für RustyWallpaper installiert. Etwa 120 MB.",
+    "Updates automatisch installieren",
     "Installiert",
     "ffmpeg wird installiert…",
     "Installiere…",
@@ -769,6 +771,8 @@ pub static TEXT: [&str; 960] = [
     "Diese Monitore stammen aus dem Studio, weil die Engine gerade keinen Videohost bereitstellt. Zuweisungen gelten, sobald ein Hintergrundbild läuft.",
     "Diese Version ist {version}. Noch kein Update-Kanal konfiguriert, daher gibt es nichts zu prüfen.",
     "Diese Version ist {version}. Nichts wird automatisch heruntergeladen oder installiert.",
+    "Dieser Build ist Version {version}. RustyFiles aktualisiert diese Kopie.",
+    "Dieser Build ist Version {version}. Updates werden geladen und installiert, sobald eine neuere Version erscheint.",
     "Dieser Shader kann nicht angezeigt werden: {problem}",
     "Schwellenwert",
     "Thumbnails, Poster, Vorschauen und Browserdaten. Deine Hintergrundbilder, Playlists und Einstellungen bleiben, wie sie sind.",
@@ -810,6 +814,8 @@ pub static TEXT: [&str; 960] = [
     "Hintergrundbild-Ton einschalten",
     "Update",
     "Update verfügbar",
+    "Update fehlgeschlagen: {error}",
+    "Jetzt aktualisieren",
     "Aktualisiert {date}",
     "Updates",
     "Laufzeit",

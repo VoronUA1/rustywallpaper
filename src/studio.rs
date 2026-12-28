@@ -509,6 +509,8 @@ pub(crate) struct Studio {
     pub(crate) update_checking: bool,
     /// Last update check result (None = not checked this session).
     pub(crate) update_result: Option<crate::updater::UpdateCheck>,
+    /// An update download/install is running in the background.
+    pub(crate) update_installing: bool,
     /// Command palette (Ctrl+K / Ctrl+Shift+P / F1): overlay up + query + highlight.
     pub(crate) palette_open: bool,
     pub(crate) palette_query: String,
@@ -1611,6 +1613,7 @@ impl Studio {
             ffmpeg_error: None,
             update_checking: false,
             update_result: None,
+            update_installing: false,
             palette_open: false,
             palette_query: String::new(),
             palette_cursor: 0,
@@ -1689,6 +1692,9 @@ impl Studio {
         // Boot reconcile: the visibility switches must reach the live
         // desktop even when the studio starts after they were set.
         this.apply_desktop_visibility(cx);
+        // Boot update check: standalone copies look for a newer release, and
+        // with automatic updates on the install starts on its own.
+        this.boot_update_check(cx);
         // `--selector` launch (resident hotkey/tray): the picker is
         // the whole point of this launch — open it after first paint.
         if SELECTOR_AT_BOOT.load(std::sync::atomic::Ordering::Relaxed) {
@@ -2979,6 +2985,97 @@ impl Studio {
         let now = StdInstant::now();
         self.widget_dying
             .retain(|_, (_, _, at)| now.saturating_duration_since(*at) < Duration::from_millis(190));
+    }
+
+    /// Boot update check. Standalone copies check once and, when automatic
+    /// updates are on, start the download and install without asking.
+    /// RustyFiles copies are updated by RustyFiles, so they stay out of it.
+    pub(crate) fn boot_update_check(&mut self, cx: &mut Context<Self>) {
+        if crate::updater::is_rustyfiles_copy() {
+            return;
+        }
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_executor()
+                .spawn(async { crate::updater::check_now() })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                if this.update_result.is_none() {
+                    this.update_result = Some(result);
+                }
+                this.start_auto_update(cx);
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// Starts the install when the last check found a newer version, this
+    /// copy is ours to update, automatic updates are on, and this version
+    /// was not already tried (a failed install must not loop the app).
+    fn start_auto_update(&mut self, cx: &mut Context<Self>) {
+        if crate::updater::is_rustyfiles_copy() || !self.settings.auto_update {
+            return;
+        }
+        let Some(crate::updater::UpdateCheck::Available { latest, asset: Some(_), .. }) =
+            self.update_result.clone()
+        else {
+            return;
+        };
+        if self.settings.update_tried_version == latest {
+            return;
+        }
+        self.install_update_now(&latest, cx);
+    }
+
+    /// Downloads, verifies and stages the update for `latest`, then hands off
+    /// to the helper that swaps the executables once this process exits.
+    /// Runs off the UI thread; exits the app on success.
+    pub(crate) fn install_update_now(&mut self, latest: &str, cx: &mut Context<Self>) {
+        if self.update_installing {
+            return;
+        }
+        let Some(crate::updater::UpdateCheck::Available {
+            latest: v,
+            asset: Some(asset),
+            ..
+        }) = self.update_result.clone()
+        else {
+            return;
+        };
+        if v != latest {
+            return;
+        }
+        self.update_installing = true;
+        self.settings.update_tried_version = v.clone();
+        save_settings(&self.settings);
+        cx.notify();
+        cx.spawn(async move |this, cx| {
+            let version = v.clone();
+            let res = cx
+                .background_executor()
+                .spawn(async move { crate::updater::apply_update(&asset, &version) })
+                .await;
+            match res {
+                Ok(()) => {
+                    crate::updater::log_line(&format!("update {v}: exiting for the helper"));
+                    std::process::exit(0);
+                }
+                Err(error) => {
+                    crate::updater::log_line(&format!("update {v}: failed: {error}"));
+                    let _ = this.update(cx, |this, cx| {
+                        this.update_installing = false;
+                        let msg = crate::i18n::tf(
+                            "Update failed: {error}",
+                            &[("error", error.clone())],
+                        );
+                        this.toast(&msg, cx);
+                        cx.notify();
+                    });
+                }
+            }
+        })
+        .detach();
     }
 
     pub(crate) fn toast(&mut self, text: impl Into<String>, cx: &mut Context<Self>) {

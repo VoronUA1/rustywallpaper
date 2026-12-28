@@ -246,7 +246,7 @@ Escena real Wallpaper Engine: "Stray Feline" (Taller 3085606089: 13 capas, 2 efe
 - <kbd>Win</kbd>+<kbd>T</kbd> abre el selector de fondos de pantalla de pantalla completa desde cualquier lugar. El icono de la bandeja devuelve el estudio.
 - **Preferencias:** transición de fundido cruzado o de revelación de círculos, velocidad, ajuste, cinco ajustes visuales, audio, reglas de pausa y límite de fps, fondo de pantalla día/noche, color de acento, verificación de inicio y actualización.
 - **Extras:** 31 widgets de escritorio, propiedades de usuario de escena editadas en el Inspector, una copia "ligera" de ffmpeg para videos de gran tamaño, ajustes preestablecidos de calidad y contadores en vivo en la página de Rendimiento.
-- La verificación de actualización solo informa una versión más reciente; nada se descarga ni se instala solo.
+- **Actualizaciones:** una copia independiente comprueba al iniciar e instala una versión más reciente sin preguntar (se puede desactivar en las preferencias). Una copia instalada mediante RustyFiles se actualiza desde RustyFiles.
 
 ## Límites
 

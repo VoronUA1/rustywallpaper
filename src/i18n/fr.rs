@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 960] = [
+pub static TEXT: [&str; 966] = [
     " (principal)",
     " · Principal",
     " · actif",
@@ -193,6 +193,7 @@ pub static TEXT: [&str; 960] = [
     "Brouillard de distance",
     "Horloge numérique à matrice de points Nothing OS",
     "Fonds téléchargés",
+    "Téléchargement de la mise à jour…",
     "Glissez un fond depuis le haut vers un écran, ou définissez-le sur la carte ci-dessous.",
     "Glissez-le sur le bureau, ou saisissez X et Y puis Entrée.",
     "Glissez-en un vers un écran ci-dessous, ou cliquez pour le choisir.",
@@ -347,6 +348,7 @@ pub static TEXT: [&str; 960] = [
     "Installer",
     "Installer ffmpeg",
     "Installé uniquement pour RustyWallpaper. Environ 120 Mo.",
+    "Installer les mises à jour automatiquement",
     "Installé",
     "Installation de ffmpeg…",
     "Installation…",
@@ -769,6 +771,8 @@ pub static TEXT: [&str; 960] = [
     "Ces moniteurs viennent du studio car le moteur n'héberge pas de vidéo en ce moment. Les attributions s'appliquent dès qu'un fond joue.",
     "Cette version est {version}. Aucun canal de mise à jour configuré, rien à vérifier.",
     "Cette version est {version}. Rien ne se télécharge ni ne s'installe tout seul.",
+    "Cette compilation est la version {version}. RustyFiles met à jour cette copie.",
+    "Cette compilation est la version {version}. Les mises à jour se téléchargent et s'installent dès qu'une version plus récente sort.",
     "Ce shader ne peut pas être affiché : {problem}",
     "Seuil",
     "Miniatures, affiches, aperçus et données du navigateur. Vos fonds d'écran, playlists et réglages restent tels quels.",
@@ -810,6 +814,8 @@ pub static TEXT: [&str; 960] = [
     "Rétablir le son du fond",
     "Mise à jour",
     "Mise à jour disponible",
+    "La mise à jour a échoué : {error}",
+    "Mettre à jour",
     "Mis à jour le {date}",
     "Mises à jour",
     "Durée",

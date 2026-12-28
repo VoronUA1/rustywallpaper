@@ -113,7 +113,7 @@ Faça download da [versão v0.6.2](https://github.com/pham-noah/rustywallpaper/r
 - **Desempenho.** A página abre com um cartão de custo ao vivo: CPU do mecanismo (% de um núcleo) no último minuto, taxa atual, memória, decodificadores e tempo de atividade, com a predefinição de qualidade que este PC suporta.
 - **Cópias mais claras.** Faça uma cópia ffmpeg mais leve para vídeos grandes e reproduza-a.
 - **Desfazer erros.** Excluir ou limpar uma lista de reprodução, remover um item da lista de reprodução e redefinir padrões deixa um brinde de desfazer de seis segundos.
-- **Mantenha uma configuração portátil.** Atribua papéis de parede, salve uma lista de reprodução, exporte um arquivo de configuração e importe-o para outro PC. A verificação de atualização informa apenas uma versão mais recente; nada é baixado ou instalado sozinho.
+- **Mantenha uma configuração portátil.** Atribua papéis de parede, salve uma lista de reprodução, exporte um arquivo de configuração e importe-o para outro PC.
 
 <details>
 <summary><b>Todos os recursos em detalhes</b></summary>
@@ -246,7 +246,7 @@ Cena Wallpaper Engine real: "Stray Feline" (Workshop 3085606089: 13 camadas, 2 e
 - <kbd>Win</kbd>+<kbd>T</kbd> abre o seletor de papel de parede em tela cheia de qualquer lugar. O ícone da bandeja traz o estúdio de volta.
 - **Preferências:** transição crossfade ou círculo revelador, velocidade, ajuste, cinco ajustes visuais, áudio, limite de fps e regras de pausa, papel de parede dia/noite, cor de destaque, inicialização e verificação de atualização.
 - **Extras:** 31 widgets de desktop, propriedades de usuário de cena editadas no Inspector, uma cópia "leve" ffmpeg para vídeos grandes, predefinições de qualidade e contadores ao vivo na página Performance.
-- A verificação de atualização informa apenas uma versão mais recente; nada é baixado ou instalado sozinho.
+- **Atualizações:** uma cópia autônoma verifica ao iniciar e instala uma versão mais recente sem perguntar (pode ser desligado nas preferências). Uma cópia instalada pelo RustyFiles é atualizada pelo RustyFiles.
 
 ## Limites
 

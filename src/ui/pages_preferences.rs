@@ -1673,68 +1673,108 @@ impl Studio {
         };
 
         // ---- Updates (Behavior tab) ----------------------------------
+        let upd_managed = crate::updater::is_rustyfiles_copy();
         let update_card = {
             let version = crate::updater::CURRENT_VERSION;
-            let mut desc = crate::i18n::tf("This build is version {version}. Nothing downloads or installs on its own.", &[("version", format!("{}", version))]);
+            let mut desc = if upd_managed {
+                crate::i18n::tf(
+                    "This build is version {version}. RustyFiles updates this copy.",
+                    &[("version", format!("{version}"))],
+                )
+            } else {
+                crate::i18n::tf(
+                    "This build is version {version}. Updates download and install when a newer version is out.",
+                    &[("version", format!("{version}"))],
+                )
+            };
             let mut buttons: Vec<AnyElement> = Vec::new();
             let mut release_url: Option<String> = None;
+            let mut install_ready: Option<String> = None;
             match self.update_result.clone() {
                 None => {}
                 Some(crate::updater::UpdateCheck::NotConfigured) => {
-                    desc = crate::i18n::tf("This build is version {version}. No update channel is configured yet, so there is nothing to check against.", &[("version", format!("{}", version))]);
+                    desc = crate::i18n::tf("This build is version {version}. No update channel is configured yet, so there is nothing to check against.", &[("version", format!("{version}"))]);
                 }
                 Some(crate::updater::UpdateCheck::UpToDate { current }) => {
-                    desc = crate::i18n::tf("Version {current} is the latest on the channel.", &[("current", format!("{}", current))]);
+                    desc = crate::i18n::tf("Version {current} is the latest on the channel.", &[("current", format!("{current}"))]);
                 }
-                Some(crate::updater::UpdateCheck::Available { current, latest, url, notes }) => {
+                Some(crate::updater::UpdateCheck::Available { current, latest, url, notes, details, asset }) => {
                     desc = if notes.is_empty() {
-                        crate::i18n::tf("Version {latest} is out. This build is {current}.", &[("latest", format!("{}", latest)), ("current", format!("{}", current))])
+                        crate::i18n::tf("Version {latest} is out. This build is {current}.", &[("latest", format!("{latest}")), ("current", format!("{current}"))])
                     } else {
-                        crate::i18n::tf("Version {latest} is out (this build is {current}). {notes}", &[("latest", format!("{}", latest)), ("current", format!("{}", current)), ("notes", format!("{}", notes))])
+                        crate::i18n::tf("Version {latest} is out (this build is {current}). {notes}", &[("latest", format!("{latest}")), ("current", format!("{current}")), ("notes", format!("{notes}"))])
                     };
+                    if !details.is_empty() {
+                        desc.push(' ');
+                        desc.push_str(&details.join(" · "));
+                    }
                     release_url = Some(url);
+                    if asset.is_some() && !upd_managed {
+                        install_ready = Some(latest);
+                    }
                 }
                 Some(crate::updater::UpdateCheck::Failed { error, .. }) => {
-                    desc = crate::i18n::tf("Could not check for updates: {error}", &[("error", format!("{}", error))]);
+                    desc = crate::i18n::tf("Could not check for updates: {error}", &[("error", format!("{error}"))]);
                 }
             }
-            buttons.push(Self::card_button(
-                &p,
-                "pref-update-check",
-                if self.update_checking { crate::i18n::t("Checking…").into() } else { crate::i18n::t("Check now").into() },
-                cx,
-                |this, cx| {
-                    if this.update_checking {
-                        return;
-                    }
-                    this.update_checking = true;
-                    cx.notify();
-                    cx.spawn(async move |this, cx| {
-                        let result = cx
-                            .background_executor()
-                            .spawn(async { crate::updater::check_now() })
-                            .await;
-                        let _ = this.update(cx, |this, cx| {
-                            this.update_checking = false;
-                            this.update_result = Some(result);
-                            cx.notify();
-                        });
-                    })
-                    .detach();
-                },
-            ));
-            if let Some(url) = release_url {
+            if !upd_managed {
                 buttons.push(Self::card_button(
                     &p,
-                    "pref-update-open",
-                    crate::i18n::t("Open release page").into(),
+                    "pref-update-check",
+                    if self.update_checking { crate::i18n::t("Checking…").into() } else { crate::i18n::t("Check now").into() },
                     cx,
-                    move |this, cx| {
-                        Self::open_url(&url);
+                    |this, cx| {
+                        if this.update_checking {
+                            return;
+                        }
+                        this.update_checking = true;
                         cx.notify();
-                        let _ = this;
+                        cx.spawn(async move |this, cx| {
+                            let result = cx
+                                .background_executor()
+                                .spawn(async { crate::updater::check_now() })
+                                .await;
+                            let _ = this.update(cx, |this, cx| {
+                                this.update_checking = false;
+                                this.update_result = Some(result);
+                                cx.notify();
+                            });
+                        })
+                        .detach();
                     },
                 ));
+                if let Some(latest) = install_ready {
+                    let label = if self.update_installing {
+                        crate::i18n::t("Downloading update…").into()
+                    } else {
+                        crate::i18n::t("Update now").into()
+                    };
+                    buttons.push(Self::card_button(
+                        &p,
+                        "pref-update-install",
+                        label,
+                        cx,
+                        move |this, cx| {
+                            if this.update_installing {
+                                return;
+                            }
+                            this.install_update_now(&latest, cx);
+                        },
+                    ));
+                }
+                if let Some(url) = release_url {
+                    buttons.push(Self::card_button(
+                        &p,
+                        "pref-update-open",
+                        crate::i18n::t("Open release page").into(),
+                        cx,
+                        move |this, cx| {
+                            Self::open_url(&url);
+                            cx.notify();
+                            let _ = this;
+                        },
+                    ));
+                }
             }
             Self::card(
                 &p,
@@ -1743,6 +1783,21 @@ impl Studio {
                 &desc,
                 h_flex().w_full().gap_1().children(buttons).into_any_element(),
             )
+        };
+        let update_auto_card = if upd_managed {
+            None
+        } else {
+            Some(Self::card(
+                &p,
+                Some(IC[22]),
+                crate::i18n::t("Install updates automatically"),
+                "",
+                self.switch_control(&p, "pref-update-auto", self.settings.auto_update, cx, |this, cx| {
+                    this.settings.auto_update = !this.settings.auto_update;
+                    save_settings(&this.settings);
+                    cx.notify();
+                }),
+            ))
         };
 
         // ---- Creator Links + sources (Links tab) ---------------------
@@ -2242,7 +2297,11 @@ impl Studio {
         pause.extend(self.perf_pause_rule_cards(cx));
         page_cards[slot("pause")] = pause;
         page_cards[slot("startup")] = vec![startup_card];
-        page_cards[slot("updates")] = vec![update_card];
+        let mut updates_cards = vec![update_card];
+        if let Some(card) = update_auto_card {
+            updates_cards.push(card);
+        }
+        page_cards[slot("updates")] = updates_cards;
         page_cards[slot("diagnostics")] = vec![cache_card, logs_card, report_card, reset_card];
         page_cards[slot("backup")] = vec![setup_card];
         page_cards[slot("links")] = link_rows;

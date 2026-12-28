@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 960] = [
+pub static TEXT: [&str; 966] = [
     " (birincil)",
     " · Birincil",
     " · etkin",
@@ -193,6 +193,7 @@ pub static TEXT: [&str; 960] = [
     "Uzaklık sisi",
     "Nokta vuruşlu Nothing OS dijital saat",
     "İndirilen duvar kâğıtları",
+    "Güncelleme indiriliyor…",
     "Yukarıdan bir duvar kağıdını ekrana sürükle; ya da aşağıdaki karttan ata.",
     "Masaüstünde sürükle, ya da X ve Y yaz ve Enter'a bas.",
     "Aşağıdaki bir ekrana sürükle, ya da seçmek için tıkla.",
@@ -347,6 +348,7 @@ pub static TEXT: [&str; 960] = [
     "Yükle",
     "ffmpeg'i yükle",
     "Yalnızca RustyWallpaper için yükleyin. Yaklaşık 120 MB.",
+    "Güncellemeleri otomatik yükle",
     "Yüklü",
     "ffmpeg yükleniyor…",
     "Yükleniyor…",
@@ -769,6 +771,8 @@ pub static TEXT: [&str; 960] = [
     "Bu monitörler studio'dan geliyor çünkü motor şu anda video sunmuyor. Atamalar bir duvar kağıdı oynarken uygulanır.",
     "Bu yapı {version} sürümü. Henüz güncelleme kanalı ayarlanmadı, bu yüzden denetlenecek bir şey yok.",
     "Bu yapı {version} sürümü. Hiçbir şey kendiliğinden indirilmez ya da kurulmaz.",
+    "Bu derleme {version} sürümüdür. Bu kopyayı RustyFiles günceller.",
+    "Bu derleme {version} sürümüdür. Yeni bir sürüm çıkınca güncellemeler indirilip yüklenir.",
     "Bu shader gösterilemiyor: {problem}",
     "Eşik",
     "Küçük resimler, afişler, önizlemeler ve tarayıcı verileri. Duvar kağıtların, çalma listelerin ve ayarların olduğu gibi kalır.",
@@ -810,6 +814,8 @@ pub static TEXT: [&str; 960] = [
     "Duvar kağıdının sesini aç",
     "Güncelleme",
     "Güncelleme var",
+    "Güncelleme başarısız: {error}",
+    "Şimdi güncelle",
     "Güncellendi: {date}",
     "Güncellemeler",
     "Çalışma süresi",

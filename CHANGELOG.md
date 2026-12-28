@@ -1,0 +1,69 @@
+# Changelog
+
+What changed in each RustyWallpaper release, newest first. The GitHub release page has the same notes, and the app shows them under Preferences → Updates.
+
+## 0.6.2 - 2026-12-28
+
+- Playback speeds with two decimals like 0.95 apply again instead of failing as an unknown engine command.
+- Span and Per Display survive an Apply or a mode click while the engine is stopped: the studio now sends its display mode with every wallpaper.
+- When the engine refuses a wallpaper, its reason shows as a toast instead of nothing happening.
+- Korean is a studio language now.
+- Ctrl+Alt+W is no longer registered always, so AltGr+W types `?` again on ABNT2 and other AltGr layouts. Win+T opens the selector; another shortcut can be set under Preferences → Hotkeys.
+- The tab count picks an installed monospace font (Cascadia Mono or Consolas).
+
+## 0.6.1 - 2026-12-27
+
+- Clear cache under Preferences → Advanced settings → Diagnostics removes cached posters, Store previews, Workshop thumbnails and the old App Wheel files. Updates from earlier versions offer to clear the wheel files once.
+- Two optional switches under Preferences → Desktop → Show on desktop keep the Windows desktop background and the lock screen on the static frame of the wallpaper you are playing.
+- Pick a new app icon in Preferences: four designs, six colours, or your own image.
+- The Store searches NASA, Wikimedia Commons and Openverse at the same time, with previews that load and installs that work.
+- The Workshop grid appears first and fills in thumbnails in the background; subscribed items in your library get an Apply button.
+- The ffmpeg download is checked against gyan.dev's published SHA-256 before anything runs.
+
+## 0.6.0 - 2026-12-26
+
+- The built-in Store browses and installs wallpapers without leaving the studio.
+- Scene options cover the full Wallpaper Engine set, including HDR bloom, height fog and per-bone puppet physics. The inspector edits bloom, fog, wind, gravity and camera settings for a scene.
+- Scene and web properties show every `project.json` property, and edits go straight to the running wallpaper.
+- Workshop items already in the Steam library show creator, tags, last update and removed state, refreshed on demand.
+- HUD settings sit above the live stats so clicks register reliably; switch tracks no longer swallow their own clicks.
+- Quitting from the tray stops the engine as well.
+- The App Wheel is gone and ffmpeg can be installed from Preferences.
+
+## 0.5.3 - 2026-12-25
+
+- Preferences has a category rail in the RustyFiles style: Appearance, Playback, Desktop, Automation, Advanced settings and About, each with pages and cards. The search box in the rail finds a setting by its name or description and jumps to the card.
+- Performance shows only the numbers, the charts and the live cost. The playback dials moved to Preferences > Playback > Frame rate, size and memory, and the when-to-pause rules to Preferences > Pause.
+- The Displays page scrolls to its lower controls again.
+- Dragging a wallpaper onto a display highlights the display under the pointer, and a wallpaper never shown before applies on the first drop.
+
+## 0.5.2 - 2026-12-25
+
+- The whole studio speaks 12 languages: Turkish, German, Spanish, French, Brazilian Portuguese, Russian, Simplified and Traditional Chinese, Japanese, Hindi, Malayalam and Gujarati. It follows `look.json`'s `language`, then `--lang`, then Windows; unknown languages fall back to English.
+- The studio follows rustyfiles' `look.json`: theme and colours, accent, font and text size, language, window material and HyperGlass. Without a file it still reads an older RustyFiles `settings.toml`. Windows 10 2004 and newer is supported, with a solid window where Mica is not available.
+- Web and scene wallpapers pause while windows cover them, and a fully covered output advances no frames. Visible monitors in one renderer share a decode and a single advance.
+- The selected glass tab gets a clearer lens and sits flat when the window is maximized.
+- Lighter copies encode at below-normal priority on half the cores, and a confirm appears before a copy is made when asked.
+- Live cost reports the engine's own CPU and private memory as a share of this PC, with total RAM and core count.
+- Diagnostics: `studio.log`, `crash.log` and `glass.log`, an Open log folder button, and GitHub bug and feature forms.
+- Windows 10 classic shell detection is fixed, so a Progman that lost its DefView still counts as the shell.
+- The README has a new front page with a logo, screenshots and highlights, translated into all 12 languages.
+
+## 0.5.1 - 2026-12-23
+
+- The title bar pill says why the wallpaper is paused ("Paused · fullscreen on this display", "Paused · paused by app rule") and lists each display on hover.
+- Library tiles wear a kind badge (Video, Scene, Web, GIF, Image) with the file's size on hover.
+- **Ctrl+K** opens the command palette beside **Ctrl+Shift+P**; typing a wallpaper's name lists it and Enter applies it. Adds Go to Displays and Mute / unmute sounds.
+- Deleting or clearing a playlist, removing a playlist item and Reset defaults leave a toast with an Undo for six seconds.
+- On the Displays page the Wallpapers card above the map is draggable: drop a wallpaper on a monitor to give it that display.
+- Performance opens with a Live cost card: the engine's own CPU sampled every 2 s as a bar trace over the last minute, and the quality preset this PC's tier supports with one click.
+- An empty library invites a drop instead of going blank.
+
+## 0.5.0 - 2026-12-23
+
+First public release.
+
+- Video, image, GIF, web page and scene wallpapers, one shared decoder per file across outputs, fade and circle-reveal transitions.
+- Scenes: SceneScript, live user properties, WASAPI audio spectrum, the system media feed and cursor tracking.
+- Studio on gpui-kit with the rustyfiles palette and glass, widgets, playlists, tray, global hotkey and Lighten video copies.
+- Update check against this repository (check only at that time; the download and install half arrived later).

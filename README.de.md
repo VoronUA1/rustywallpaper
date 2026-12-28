@@ -113,7 +113,7 @@ Download von der [Version v0.6.2](https://github.com/pham-noah/rustywallpaper/re
 - **Leistung.** Die Seite wird mit einer Live-Kostenkarte geöffnet: Engine-CPU (% eines Kerns) in der letzten Minute, aktuelle Rate, Speicher, Decoder und Betriebszeit, mit der von diesem PC unterstützten Qualitätsvoreinstellung.
 - **Leichtere Kopien.** Erstellen Sie eine leichtere ffmpeg-Kopie für übergroße Videos und spielen Sie diese stattdessen ab.
 - **Fehler rückgängig machen.** Das Löschen oder Löschen einer Wiedergabeliste, das Entfernen eines Wiedergabelistenelements und das Zurücksetzen auf Standardeinstellungen hinterlassen einen sechs Sekunden langen Rückgängig-Toast.
-- **Halten Sie ein Setup portabel.** Weisen Sie Hintergrundbilder zu, speichern Sie eine Wiedergabeliste, exportieren Sie eine Setup-Datei und importieren Sie sie auf einem anderen PC. Die Update-Prüfung meldet nur eine neuere Version; Nichts lädt herunter oder installiert sich.
+- **Halten Sie ein Setup portabel.** Weisen Sie Hintergrundbilder zu, speichern Sie eine Wiedergabeliste, exportieren Sie eine Setup-Datei und importieren Sie sie auf einem anderen PC.
 
 <details>
 <summary><b>Alle Funktionen im Detail</b></summary>
@@ -246,7 +246,7 @@ Echte Wallpaper Engine-Szene: "Stray Feline" (Workshop 3085606089: 13 Ebenen, 2 
 - <kbd>Win</kbd>+<kbd>T</kbd> öffnet die Vollbild-Hintergrundauswahl von überall aus. Das Tray-Icon bringt das Studio zurück.
 - **Einstellungen:** Crossfade- oder Circle-Reveal-Übergang, Geschwindigkeit, Passform, fünf visuelle Anpassungen, Audio, FPS-Begrenzungs- und Pausenregeln, Tag/Nacht-Hintergrundbild, Akzentfarbe, Start- und Update-Prüfung.
 - **Extras:** 31 Desktop-Widgets, im Inspektor bearbeitete Szenenbenutzereigenschaften, eine ffmpeg "leichte" Kopie für übergroße Videos, Qualitätsvoreinstellungen und Live-Zähler auf der Leistungsseite.
-- Die Update-Prüfung meldet nur eine neuere Version; Nichts lädt herunter oder installiert sich.
+- **Updates:** Eine eigenständige Kopie prüft beim Start und installiert eine neuere Version ohne Nachfrage (in den Einstellungen lässt sich das abschalten). Eine über RustyFiles installierte Kopie wird von RustyFiles aktualisiert.
 
 ## Grenzen
 

@@ -1,6 +1,6 @@
 // UI strings in the same sorted order as KEYS in ../i18n.rs.
 
-pub static TEXT: [&str; 960] = [
+pub static TEXT: [&str; 966] = [
     " (principal)",
     " · Principal",
     " · ativo",
@@ -193,6 +193,7 @@ pub static TEXT: [&str; 960] = [
     "Névoa por distância",
     "Relógio digital de matriz de pontos Nothing OS",
     "Papéis de parede baixados",
+    "Baixando atualização…",
     "Arraste um papel de parede de cima para uma tela ou defina no cartão abaixo.",
     "Arraste-o na área de trabalho ou digite X e Y e pressione Enter.",
     "Arraste um para uma tela abaixo ou clique para escolher.",
@@ -347,6 +348,7 @@ pub static TEXT: [&str; 960] = [
     "Instalar",
     "Instalar o ffmpeg",
     "Fica só para o RustyWallpaper. Cerca de 120 MB.",
+    "Instalar atualizações automaticamente",
     "Instalado",
     "Instalando o ffmpeg…",
     "Instalando…",
@@ -769,6 +771,8 @@ pub static TEXT: [&str; 960] = [
     "Estes monitores vêm do estúdio porque o mecanismo não hospeda vídeo agora. As atribuições valem quando um papel de parede estiver tocando.",
     "Esta compilação é a versão {version}. Ainda sem canal de atualização configurado, então não há o que verificar.",
     "Esta compilação é a versão {version}. Nada baixa ou instala sozinho.",
+    "Esta compilação é a versão {version}. O RustyFiles atualiza esta cópia.",
+    "Esta compilação é a versão {version}. As atualizações são baixadas e instaladas quando sai uma versão mais nova.",
     "Este shader não pode ser exibido: {problem}",
     "Limite",
     "Miniaturas, pôsteres, prévias e dados do navegador. Seus papéis de parede, playlists e configurações continuam como estão.",
@@ -810,6 +814,8 @@ pub static TEXT: [&str; 960] = [
     "Reativar som do papel de parede",
     "Atualização",
     "Atualização disponível",
+    "Falha na atualização: {error}",
+    "Atualizar agora",
     "Atualizado em {date}",
     "Atualizações",
     "Tempo ativo",
