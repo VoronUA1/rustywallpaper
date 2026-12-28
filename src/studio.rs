@@ -2992,6 +2992,19 @@ impl Studio {
         cx.notify();
     }
 
+    /// Says why the engine refused a command. `note` is not drawn anywhere, so without
+    /// this a refused Apply looked like a button that did nothing.
+    pub(crate) fn toast_engine_error(&mut self, error: &str, cx: &mut Context<Self>) {
+        let text = crate::i18n::tf(
+            "{label}: {reason}",
+            &[
+                ("label", crate::i18n::t("Engine error").to_string()),
+                ("reason", error.to_string()),
+            ],
+        );
+        self.toast_to_read(text, cx);
+    }
+
     /// The window keeps pictures in memory, also ones that have been drawn again since.
     fn forget_picture(&self, video: &Path, cx: &mut Context<Self>) {
         gpui::ImageSource::from(poster_path(video)).remove_asset(cx);
@@ -4378,7 +4391,9 @@ impl Studio {
                 let _ = this.update(cx, |this, cx| {
                     this.busy = None;
                     this.note = result.err();
-                    if this.note.is_none() {
+                    if let Some(error) = this.note.clone() {
+                        this.toast_engine_error(&error, cx);
+                    } else {
                         this.toast(crate::i18n::t("Settings applied"), cx);
                     }
                     this.playing = now;
@@ -4390,7 +4405,7 @@ impl Studio {
         }
         let Some(i) = self.selected else {
             self.note = Some(crate::i18n::t("Pick a video from the library first").into());
-            cx.notify();
+            self.toast(crate::i18n::t("Pick a video from the library first"), cx);
             return;
         };
         let video = self.videos[i].clone();
@@ -4475,6 +4490,8 @@ impl Studio {
                         &[("problem", problem.to_string())],
                     );
                     this.toast_to_read(text, cx);
+                } else if let Some(error) = this.note.clone() {
+                    this.toast_engine_error(&error, cx);
                 }
                 if let Some(shader) = &shader {
                     this.forget_picture(shader, cx);
@@ -4642,7 +4659,9 @@ impl Studio {
             let _ = this.update(cx, |this, cx| {
                 this.busy = None;
                 this.note = result.err();
-                if this.note.is_none() {
+                if let Some(error) = this.note.clone() {
+                    this.toast_engine_error(&error, cx);
+                } else {
                     this.monitor_fits_dirty = false;
                     this.toast(crate::i18n::t("Per-monitor wallpapers applied"), cx);
                 }
