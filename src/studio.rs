@@ -3623,7 +3623,7 @@ impl Studio {
                             } else {
                                 fit
                             };
-                            let _ = crate::engine::play_to(&path, &poster, &fit, &settings, "");
+                            let _ = crate::engine::play_to(&path, &poster, &fit, &settings, "", &mode);
                         }
                         if paused {
                             let _ = crate::engine::pause();
@@ -4202,6 +4202,7 @@ impl Studio {
         let path = video.to_string_lossy().into_owned();
         let settings = crate::state::engine_settings(&self.settings);
         let fit = self.fit.name().to_string();
+        let mode = self.settings.monitor_mode.clone();
         self.busy = Some("apply");
         cx.notify();
         cx.spawn(async move |this, cx| {
@@ -4210,7 +4211,7 @@ impl Studio {
                 .spawn(async move {
                     let result = crate::state::poster_for(&orig)
                         .and_then(|poster| {
-                            engine::play_to(&path, &poster, &fit, &settings, "")
+                            engine::play_to(&path, &poster, &fit, &settings, "", &mode)
                         })
                         .map(|_| ());
                     (result, engine::status())
@@ -4423,6 +4424,7 @@ impl Studio {
         let path = video.to_string_lossy().into_owned();
         let settings = engine_settings(&self.settings);
         let fit = self.fit.name().to_string();
+        let mode = self.settings.monitor_mode.clone();
         // TARGET picker -> engine --output (monitor device name), "" = all displays
         let output = {
             let monitors: Vec<(String, u32, u32, bool, i32, i32)> = self
@@ -4470,7 +4472,7 @@ impl Studio {
                 .background_executor()
                 .spawn(async move {
                     let result = poster_for(&video)
-                        .and_then(|poster| engine::play_to(&path, &poster, &fit, &settings, &output))
+                        .and_then(|poster| engine::play_to(&path, &poster, &fit, &settings, &output, &mode))
                         .map(|_| ());
                     (result, engine::status())
                 })
@@ -5088,6 +5090,7 @@ impl Studio {
                         == crate::state::light_path_for(&src).as_path()
                 })
                 .unwrap_or(false);
+        let mode = self.settings.monitor_mode.clone();
         let opts = self.settings.lighten_opts(max_w);
         self.busy = Some("lighten");
         self.light_pct = Some(0);
@@ -5120,6 +5123,7 @@ impl Studio {
                                 "fill",
                                 &serde_json::json!({}),
                                 "",
+                                &mode,
                             );
                             published
                         } else {
