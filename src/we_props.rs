@@ -37,6 +37,7 @@ fn we_language() -> &'static str {
         "zh-CN" => "zh-chs",
         "zh-TW" => "zh-cht",
         "ja" => "ja-jp",
+        "ko" => "ko-kr",
         _ => "en-us",
     }
 }
