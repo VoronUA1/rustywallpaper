@@ -118,6 +118,10 @@ fn command_for(args: &[&str]) -> Option<litewall_core::config::Command> {
                         cmd.fit = args.get(i + 1)?.to_string();
                         i += 2;
                     }
+                    "--monitor-mode" => {
+                        cmd.monitor_mode = args.get(i + 1)?.to_string();
+                        i += 2;
+                    }
                     "--settings-file" => {
                         let text = std::fs::read_to_string(args.get(i + 1)?).ok()?;
                         let json = litewall_core::Json::parse(&text).ok()?;
@@ -155,6 +159,31 @@ fn command_for(args: &[&str]) -> Option<litewall_core::config::Command> {
     Some(cmd)
 }
 
+/// Verbs that only mutate an already-running runtime (playlist/next/previous/settings)
+/// refuse to self-start ("No active runtime"). Boot one with `--start` (restores the
+/// saved assignment), wait for its pipe, then send the real command over it.
+/// `--monitor-mode` is one of them: sent to a stopped engine it was refused, and the
+/// studio's Span or Clone choice never reached the engine.
+fn needs_boot(verb: &str) -> bool {
+    matches!(
+        verb,
+        "--playlist"
+            | "--next"
+            | "--previous"
+            | "--settings"
+            | "--monitor-mode"
+            | "--assign-file"
+            | "--taskbar-config"
+            | "--taskbar-restore"
+            | "--taskbar-hud-config"
+            | "--taskbar-hud-restore"
+            | "--start-menu-config"
+            | "--start-menu-restore"
+            | "--widgets-config"
+            | "--widgets-restore"
+    )
+}
+
 /// Direct pipe call into the resident runtime.
 fn send_direct(id: &litewall_win::ipc::Identity, cmd: &litewall_core::config::Command) -> Result<Value, String> {
     let response = litewall_win::ipc::send_command(id, cmd).map_err(|e| e.to_string())?;
@@ -185,25 +214,7 @@ pub fn call(args: &[&str]) -> Result<Value, String> {
     }
     let exe = engine_path()
         .ok_or_else(|| "rustywallpaper-engine.exe is not next to the studio".to_string())?;
-    // Verbs that only mutate an already-running runtime (playlist/next/previous/settings)
-    // refuse to self-start ("No active runtime"). Boot one with `--start` (restores the
-    // saved assignment), wait for its pipe, then send the real command over it.
-    let needs_boot = matches!(
-        args[0],
-        "--playlist"
-            | "--next"
-            | "--previous"
-            | "--settings"
-            | "--assign-file"
-            | "--taskbar-config"
-            | "--taskbar-restore"
-            | "--taskbar-hud-config"
-            | "--taskbar-hud-restore"
-            | "--start-menu-config"
-            | "--start-menu-restore"
-            | "--widgets-config"
-            | "--widgets-restore"
-    );
+    let needs_boot = needs_boot(args[0]);
     let mut child = Command::new(exe);
     if needs_boot {
         child.arg("--start");
@@ -504,17 +515,20 @@ pub fn send_config(verb: &str, payload: Option<&Value>) -> Result<Value, String>
 /// `settings` is the full `PlaybackSettings` document (speed, fps cap, visual, behaviour,
 /// audio); the runtime replaces its stored settings with it.
 pub fn play(video: &str, poster: &str, fit: &str, settings: &Value) -> Result<Value, String> {
-    play_to(video, poster, fit, settings, "")
+    play_to(video, poster, fit, settings, "", "")
 }
 
 /// Like [`play`], but targeted at one output (monitor name) when `output` is non-empty:
-/// the runtime then assigns the wallpaper to that display only.
+/// the runtime then assigns the wallpaper to that display only. `monitor_mode` is the
+/// studio's display mode, sent with every apply: an engine started by this call begins in
+/// per-monitor and would save that over the user's Span or Clone. Empty keeps the engine's.
 pub fn play_to(
     video: &str,
     poster: &str,
     fit: &str,
     settings: &Value,
     output: &str,
+    monitor_mode: &str,
 ) -> Result<Value, String> {
     let file = write_settings(settings)?;
     let file = file.to_string_lossy().into_owned();
@@ -537,6 +551,10 @@ pub fn play_to(
     if !output.is_empty() {
         args.push("--output");
         args.push(output);
+    }
+    if !monitor_mode.is_empty() {
+        args.push("--monitor-mode");
+        args.push(monitor_mode);
     }
     call(&args)
 }
@@ -644,5 +662,17 @@ mod tests {
         assert!(!later.same_apart_from_counters(&paused));
         let covered = Now { blocker: "covered".into(), ..later.clone() };
         assert!(!later.same_apart_from_counters(&covered));
+    }
+
+    #[test]
+    fn monitor_mode_reaches_a_stopped_engine() {
+        // A stopped engine refuses a bare --monitor-mode, so it must be booted first.
+        assert!(needs_boot("--monitor-mode"));
+        // Apply carries the studio's mode on the pipe as well as on the command line.
+        let cmd = command_for(&["--set-image", "a.png", "--fit", "fill", "--monitor-mode", "span"])
+            .expect("set-image with a monitor mode is a known command");
+        assert_eq!(cmd.verb, "set-image");
+        assert_eq!(cmd.monitor_mode, "span");
+        assert_eq!(cmd.fit, "fill");
     }
 }
