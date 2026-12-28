@@ -883,7 +883,7 @@ pub static TEXT: [&str; 960] = [
     "coberto nesta tela",
     "tela desligada",
     "ex. Ctrl+Alt+M",
-    "ex. Ctrl+Alt+W",
+    "ex. Ctrl+Shift+W",
     "ffmpeg falhou (código {status})",
     "ffmpeg falhou (código {status}): {tail}",
     "ffmpeg pronto",

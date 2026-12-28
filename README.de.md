@@ -241,7 +241,7 @@ Echte Wallpaper Engine-Szene: "Stray Feline" (Workshop 3085606089: 13 Ebenen, 2 
 
 ## Grenzen
 
-- Kein Workshop- oder Community-Browser; Das Teilen eines Setups bedeutet, dass die Mediendateien mit einer exportierten Setup-Datei gesendet werden.
+- Die Workshop-Seite listet, durchsucht und zeigt Vorschauen, aber Abonnieren und Herunterladen bleiben bei Steam; das Teilen eines Setups bedeutet, die Mediendateien mit einer exportierten Setup-Datei zu senden.
 - Wallpaper Engine-Projekte vom App-Typ werden nicht ausgeführt; Web- und Szenenprojekte schon.
 - Gebaut und getestet auf Windows 11 x64. Auf Windows 10 greift das Studio auf den Solid-Look zurück und wurde noch nicht auf echter Windows 10-Hardware ausgeführt.
 
@@ -253,7 +253,7 @@ Echte Wallpaper Engine-Szene: "Stray Feline" (Workshop 3085606089: 13 Ebenen, 2 
 
 | Schlüssel | Aktion |
 |---|---|
-| <kbd>Win</kbd>+<kbd>T</kbd> | Hintergrundbildauswahl von überall aus; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd> funktioniert auch, wenn eine andere App Win+T besitzt |
+| <kbd>Win</kbd>+<kbd>T</kbd> | Hintergrundbildauswahl von überall aus; eine andere Tastenkombination lässt sich in den Einstellungen festlegen |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> oder <kbd>F1</kbd> | Befehlspalette (Hintergrundbilder und Studiobefehle) |
 | <kbd>/</kbd> | Fokussieren Sie die Bibliothekssuche (außerhalb eines Textfelds) |
 | <kbd>Space</kbd> | Anhalten oder Fortsetzen der Wiedergabe des Hintergrundbilds (außerhalb eines Textfelds) |

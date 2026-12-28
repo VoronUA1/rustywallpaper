@@ -241,7 +241,7 @@ Scène réelle Wallpaper Engine : "Stray Feline" (Atelier 3085606089 : 13 calqu
 
 ## Limites
 
-- Pas d'atelier ni de navigateur communautaire ; partager une configuration signifie envoyer les fichiers multimédias avec un fichier de configuration exporté.
+- La page Atelier liste, recherche et affiche des aperçus, mais l'abonnement et le téléchargement restent dans Steam ; partager une configuration signifie envoyer les fichiers multimédias avec un fichier de configuration exporté.
 - Les projets Wallpaper Engine de type application ne s'exécutent pas ; les projets Web et de scène le font.
 - Construit et testé sur Windows 11 x64. Sur Windows 10, le studio revient au look Solid et n'a pas encore fonctionné sur du vrai matériel Windows 10.
 
@@ -253,7 +253,7 @@ Scène réelle Wallpaper Engine : "Stray Feline" (Atelier 3085606089 : 13 calqu
 
 | Clés | Action |
 |---|---|
-| <kbd>Win</kbd>+<kbd>T</kbd> | Sélecteur de papier peint, de n'importe où ; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd> fonctionne également lorsqu'une autre application possède Win+T |
+| <kbd>Win</kbd>+<kbd>T</kbd> | Sélecteur de papier peint, de n'importe où ; un autre raccourci se règle dans les préférences |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> ou <kbd>F1</kbd> | Palette de commandes (fonds d'écran et commandes de studio) |
 | <kbd>/</kbd> | Concentrer la recherche dans la bibliothèque (en dehors d'un champ de texte) |
 | <kbd>Space</kbd> | Mettre en pause ou reprendre la lecture du fond d'écran (en dehors d'un champ de texte) |

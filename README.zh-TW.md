@@ -241,7 +241,7 @@
 
 ## 限制
 
-- 沒有研討會或社群瀏覽器；分享設定意味著發送帶有匯出的設定檔的媒體檔案。
+- 創意工作坊頁面可以列出、搜尋和預覽項目，但訂閱和下載仍在 Steam 中進行；分享設定意味著傳送媒體檔案和匯出的設定檔。
 - App類型的Wallpaper Engine專案無法運作； Web 和場景專案都可以。
 - 在 Windows 11 x64 上建置並測試。在 Windows 10 上，工作室退回到 Solid 外觀，並且尚未在真正的 Windows 10 硬體上運行。
 
@@ -253,7 +253,7 @@
 
 | 按鍵 | 行動 |
 |---|---|
-| <kbd>Win</kbd>+<kbd>T</kbd> | 壁紙選擇器，隨時隨地；當另一個應用程式擁有 Win+T 時，<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd> 也可以工作 |
+| <kbd>Win</kbd>+<kbd>T</kbd> | 壁紙選擇器，隨時隨地；可在偏好設定中設定其他快速鍵 |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> 或 <kbd>F1</kbd> | 命令調色板（壁紙和工作室命令） |
 | <kbd>/</kbd> | 集中庫搜尋（在文字欄位之外） |
 | <kbd>Space</kbd> | 暫停或恢復播放壁紙（在文字欄位之外） |

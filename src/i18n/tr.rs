@@ -883,7 +883,7 @@ pub static TEXT: [&str; 960] = [
     "bu ekran örtüldü",
     "ekran kapalı",
     "örn. Ctrl+Alt+M",
-    "örn. Ctrl+Alt+W",
+    "örn. Ctrl+Shift+W",
     "ffmpeg başarısız (çıkış {status})",
     "ffmpeg başarısız (çıkış {status}): {tail}",
     "ffmpeg hazır",

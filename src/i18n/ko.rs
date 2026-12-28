@@ -883,7 +883,7 @@ pub static TEXT: [&str; 960] = [
     "이 디스플레이가 가려짐",
     "디스플레이 꺼짐",
     "예: Ctrl+Alt+M",
-    "예: Ctrl+Alt+W",
+    "예: Ctrl+Shift+W",
     "FFmpeg 실패 (종료 코드 {status})",
     "FFmpeg 실패 (종료 코드 {status}): {tail}",
     "FFmpeg가 준비되었습니다",

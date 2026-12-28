@@ -883,7 +883,7 @@ pub static TEXT: [&str; 960] = [
     "覆蓋在該螢幕上",
     "顯示關閉",
     "例如Ctrl+Alt+M",
-    "例如Ctrl+Alt+W",
+    "例如Ctrl+Shift+W",
     "ffmpeg失敗（退出{status}）",
     "ffmpeg 失敗（退出 {status}）：{tail}",
     "ffmpeg 已就緒",

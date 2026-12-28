@@ -241,7 +241,7 @@ Gerçek Wallpaper Engine sahnesi: "Başıboş Kedi" (Atölye 3085606089: 13 katm
 
 ## Sınırlar
 
-- Atölye veya topluluk tarayıcısı yok; bir kurulumun paylaşılması, medya dosyalarının dışa aktarılan bir kurulum dosyasıyla birlikte gönderilmesi anlamına gelir.
+- Atölye sayfası öğeleri listeler, arar ve önizler, ancak abone olma ve indirme Steam'de kalır; bir kurulumu paylaşmak, medya dosyalarını dışa aktarılan bir kurulum dosyasıyla göndermek anlamına gelir.
 - Uygulama tipi Wallpaper Engine projeleri çalışmıyor; web ve sahne projeleri bunu yapar.
 - Windows 11 x64 üzerinde oluşturulmuş ve test edilmiştir. Windows 10'de stüdyo Sağlam görünüme geri dönüyor ve henüz gerçek Windows 10 donanımı üzerinde çalıştırılmadı.
 
@@ -253,7 +253,7 @@ Gerçek Wallpaper Engine sahnesi: "Başıboş Kedi" (Atölye 3085606089: 13 katm
 
 | Anahtarlar | Aksiyon |
 |---|---|
-| <kbd>Win</kbd>+<kbd>T</kbd> | Her yerden duvar kağıdı seçici; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd>, başka bir uygulama Win+T'ye sahip olduğunda da çalışır |
+| <kbd>Win</kbd>+<kbd>T</kbd> | Her yerden duvar kağıdı seçici; başka bir kısayol Tercihler bölümünde ayarlanabilir |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> veya <kbd>F1</kbd> | Komut paleti (duvar kağıtları ve stüdyo komutları) |
 | <kbd>/</kbd> | Kütüphane aramasına odaklanın (metin alanının dışında) |
 | <kbd>Space</kbd> | Oynatılan duvar kağıdını duraklatın veya devam ettirin (metin alanının dışında) |

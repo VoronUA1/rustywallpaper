@@ -883,7 +883,7 @@ pub static TEXT: [&str; 960] = [
     "couvert sur cet écran",
     "écran éteint",
     "ex. Ctrl+Alt+M",
-    "ex. Ctrl+Alt+W",
+    "ex. Ctrl+Shift+W",
     "ffmpeg a échoué (code {status})",
     "ffmpeg a échoué (code {status}) : {tail}",
     "ffmpeg est prêt",

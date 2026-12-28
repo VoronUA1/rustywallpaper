@@ -883,7 +883,7 @@ pub static TEXT: [&str; 960] = [
     "આ ડિસ્પ્લે પર આવરી લેવામાં આવે છે",
     "ડિસ્પ્લે બંધ",
     "દા.ત. Ctrl+Alt+M",
-    "દા.ત. Ctrl+Alt+W",
+    "દા.ત. Ctrl+Shift+W",
     "ffmpeg નિષ્ફળ ({status} બહાર નીકળો)",
     "ffmpeg નિષ્ફળ થયું ({status} થી બહાર નીકળો): {tail}",
     "ffmpeg તૈયાર છે",

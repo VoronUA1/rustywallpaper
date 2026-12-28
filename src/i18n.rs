@@ -918,7 +918,7 @@ static KEYS: [&str; 960] = [
     "covered on this display",
     "display off",
     "e.g. Ctrl+Alt+M",
-    "e.g. Ctrl+Alt+W",
+    "e.g. Ctrl+Shift+W",
     "ffmpeg failed (exit {status})",
     "ffmpeg failed (exit {status}): {tail}",
     "ffmpeg is ready",

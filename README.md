@@ -238,7 +238,7 @@ Real Wallpaper Engine scene: "Stray Feline" (Workshop 3085606089: 13 layers, 2 e
 
 ## Limits
 
-- No Workshop or community browser; sharing a setup means sending the media files with an exported setup file.
+- The Workshop page lists, searches and previews items, but subscribing and downloading stays in Steam; sharing a setup means sending the media files with an exported setup file.
 - Shader files (`.glsl`, `.frag`) need a Shadertoy `mainImage` function and get `iResolution`, `iTime`, `iTimeDelta`, `iFrame`, `iFrameRate`, `iMouse` and `iDate`. `iChannel0` to `iChannel3` can read the sound or a helper shader; pictures, video, cube maps and the raw sound wave do not work yet.
 - App-type Wallpaper Engine projects do not run; web and scene projects do.
 - Built and tested on Windows 11 x64. On Windows 10 the studio falls back to the Solid look and has not been run on real Windows 10 hardware yet.
@@ -250,7 +250,7 @@ Real Wallpaper Engine scene: "Stray Feline" (Workshop 3085606089: 13 layers, 2 e
 
 | Keys | Action |
 |---|---|
-| <kbd>Win</kbd>+<kbd>T</kbd> | Wallpaper selector, from anywhere; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd> also works when another app owns Win+T |
+| <kbd>Win</kbd>+<kbd>T</kbd> | Wallpaper selector, from anywhere. Another shortcut can be set under Preferences → Hotkeys |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> or <kbd>F1</kbd> | Command palette (wallpapers and studio commands) |
 | <kbd>/</kbd> | Focus the library search (outside a text field) |
 | <kbd>Space</kbd> | Pause or resume the playing wallpaper (outside a text field) |

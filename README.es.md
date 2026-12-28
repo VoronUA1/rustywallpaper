@@ -241,7 +241,7 @@ Escena real Wallpaper Engine: "Stray Feline" (Taller 3085606089: 13 capas, 2 efe
 
 ## Límites
 
-- Sin taller ni navegador comunitario; compartir una configuración significa enviar los archivos multimedia con un archivo de configuración exportado.
+- La página de Workshop lista, busca y muestra vistas previas, pero suscribirse y descargar sigue en Steam; compartir una configuración significa enviar los archivos multimedia con un archivo de configuración exportado.
 - Los proyectos Wallpaper Engine de tipo aplicación no se ejecutan; Los proyectos web y de escena sí lo hacen.
 - Construido y probado en Windows 11 x64. En Windows 10, el estudio vuelve al aspecto Solid y aún no se ha ejecutado en hardware Windows 10 real.
 
@@ -253,7 +253,7 @@ Escena real Wallpaper Engine: "Stray Feline" (Taller 3085606089: 13 capas, 2 efe
 
 | Llaves | Acción |
 |---|---|
-| <kbd>Win</kbd>+<kbd>T</kbd> | Selector de fondos de pantalla, desde cualquier lugar; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd> también funciona cuando otra aplicación posee Win+T |
+| <kbd>Win</kbd>+<kbd>T</kbd> | Selector de fondos de pantalla, desde cualquier lugar; otra combinación se configura en Preferencias |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> o <kbd>F1</kbd> | Paleta de comandos (fondos de pantalla y comandos de estudio) |
 | <kbd>/</kbd> | Centrar la búsqueda en la biblioteca (fuera de un campo de texto) |
 | <kbd>Space</kbd> | Pausa o reanuda la reproducción del fondo de pantalla (fuera de un campo de texto) |

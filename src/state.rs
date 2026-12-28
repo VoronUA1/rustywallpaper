@@ -1438,7 +1438,7 @@ pub struct Settings {
     /// Behavior: global hotkeys master switch (the four bindings below)
     #[serde(default)]
     pub hotkeys: bool,
-    /// Selector shortcut (`Win+T` default, `Ctrl+Alt+W` also always lives).
+    /// Selector shortcut (`Win+T` is also always registered).
     /// Studio-side only: never enters the engine doc. Empty = defaults.
     #[serde(default)]
     pub hotkey_selector: String,

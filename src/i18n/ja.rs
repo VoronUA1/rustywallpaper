@@ -883,7 +883,7 @@ pub static TEXT: [&str; 960] = [
     "このディスプレイでカバーされている",
     "ディスプレイオフ",
     "例えばCtrl+Alt+M",
-    "例えばCtrl+Alt+W",
+    "例えばCtrl+Shift+W",
     "ffmpeg が失敗しました ({status} を終了)",
     "ffmpeg が失敗しました ({status} 終了): {tail}",
     "ffmpeg の準備ができました",

@@ -1,9 +1,8 @@
 //! Global hotkeys for the wallpaper selector, anywhere on the desktop.
 //! The resident registers them on its own message window, so a hit
 //! arrives as `WM_HOTKEY` in the loop it already runs. The user binding
-//! (Preferences) always lives alongside the baked-in fallbacks
-//! (`Win+T` default, `Ctrl+Alt+W` fallback) so the selector stays reachable whatever
-//! the field holds.
+//! (Preferences) always lives alongside the baked-in fallback (`Win+T`)
+//! so the selector stays reachable whatever the field holds.
 
 use windows::Win32::Foundation::HWND;
 use windows::Win32::UI::Input::KeyboardAndMouse::{RegisterHotKey, UnregisterHotKey, HOT_KEY_MODIFIERS};
@@ -12,7 +11,10 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{RegisterHotKey, UnregisterHotK
 /// Win+W is NOT here: Windows 11 owns it (Widgets panel), so binds
 /// there are flaky and fight the shell. Win+T (taskbar focus) is the
 /// default instead; Win+W stays available only if the user picks it.
-pub const ALWAYS: [&str; 2] = ["Win+T", "Ctrl+Alt+W"];
+/// Ctrl+Alt+W is NOT here either: AltGr sends Ctrl+Alt, so a global
+/// Ctrl+Alt+W hotkey takes AltGr+W away from layouts that type `?` with
+/// it (issue #45, ABNT2). A user who wants it can set it in Preferences.
+pub const ALWAYS: [&str; 1] = ["Win+T"];
 /// The shortcut shown in the UI when no user binding is set.
 pub const LABEL: &str = "Win+T";
 pub const DEFAULT_LABEL: &str = "Win+T";

@@ -241,7 +241,7 @@
 
 ## 限制
 
-- 没有研讨会或社区浏览器；共享设置意味着发送带有导出的设置文件的媒体文件。
+- 创意工坊页面可以列出、搜索和预览项目，但订阅和下载仍在 Steam 中进行；共享设置意味着发送媒体文件和导出的设置文件。
 - App类型的Wallpaper Engine项目无法运行； Web 和场景项目都可以。
 - 在 Windows 11 x64 上构建并测试。在 Windows 10 上，工作室退回到 Solid 外观，并且尚未在真正的 Windows 10 硬件上运行。
 
@@ -253,7 +253,7 @@
 
 | 按键 | 行动 |
 |---|---|
-| <kbd>Win</kbd>+<kbd>T</kbd> | 壁纸选择器，随时随地；当另一个应用程序拥有 Win+T 时，<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd> 也可以工作 |
+| <kbd>Win</kbd>+<kbd>T</kbd> | 壁纸选择器，随时随地；可在偏好设置中设置其他快捷键 |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> 或 <kbd>F1</kbd> | 命令调色板（壁纸和工作室命令） |
 | <kbd>/</kbd> | 集中库搜索（在文本字段之外） |
 | <kbd>Space</kbd> | 暂停或恢复播放壁纸（在文本字段之外） |

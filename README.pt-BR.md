@@ -241,7 +241,7 @@ Cena Wallpaper Engine real: "Stray Feline" (Workshop 3085606089: 13 camadas, 2 e
 
 ## Limites
 
-- Sem Workshop ou navegador de comunidade; compartilhar uma configuração significa enviar os arquivos de mídia com um arquivo de configuração exportado.
+- A página do Workshop lista, pesquisa e mostra prévias, mas assinar e baixar continua no Steam; compartilhar uma configuração significa enviar os arquivos de mídia com um arquivo de configuração exportado.
 - Projetos Wallpaper Engine do tipo aplicativo não são executados; projetos de web e cena sim.
 - Construído e testado em Windows 11 x64. No Windows 10 o estúdio recorre ao visual Solid e ainda não foi executado no hardware Windows 10 real.
 
@@ -253,7 +253,7 @@ Cena Wallpaper Engine real: "Stray Feline" (Workshop 3085606089: 13 camadas, 2 e
 
 | Chaves | Ação |
 |---|---|
-| <kbd>Win</kbd>+<kbd>T</kbd> | Seletor de papel de parede, de qualquer lugar; <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd> também funciona quando outro aplicativo possui Win+T |
+| <kbd>Win</kbd>+<kbd>T</kbd> | Seletor de papel de parede, de qualquer lugar; outro atalho pode ser definido em Preferências |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> ou <kbd>F1</kbd> | Paleta de comandos (papéis de parede e comandos de estúdio) |
 | <kbd>/</kbd> | Concentre a pesquisa na biblioteca (fora de um campo de texto) |
 | <kbd>Space</kbd> | Pausar ou retomar o papel de parede em reprodução (fora de um campo de texto) |
