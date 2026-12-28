@@ -1259,7 +1259,7 @@ impl Studio {
                 settings0.hotkey_selector.clone()
             };
             InputState::new(window, cx)
-                .placeholder(crate::i18n::t("e.g. Ctrl+Alt+W"))
+                .placeholder(crate::i18n::t("e.g. Ctrl+Shift+W"))
                 .default_value(cur)
         });
         let selector_hotkey_sub = cx.subscribe(

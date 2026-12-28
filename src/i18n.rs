@@ -1253,6 +1253,16 @@ mod tests {
     }
 
     #[test]
+    fn the_hotkey_placeholder_names_ctrl_shift_w() {
+        // Issue #45: the selector no longer registers Ctrl+Alt+W always, so the
+        // example the hotkey field shows must not suggest it. The call site passes
+        // this key to t(); the key has to exist or the English text leaks through.
+        assert!(KEYS.contains(&"e.g. Ctrl+Shift+W"));
+        assert!(!KEYS.contains(&"e.g. Ctrl+Alt+W"));
+        assert!(include_str!("studio.rs").contains(r#"t("e.g. Ctrl+Shift+W")"#));
+    }
+
+    #[test]
     fn korean_placeholders_match_keys() {
         fn placeholders(s: &str) -> Vec<&str> {
             let mut out = Vec::new();
