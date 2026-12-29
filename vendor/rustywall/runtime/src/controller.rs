@@ -478,6 +478,11 @@ pub(crate) struct Controller {
     pub(crate) hotkeys: GlobalHotkeys,
     pub(crate) foreground_app: String,
     pub(crate) paused_by_app_rule: bool,
+    /// UTC day number the OLED on-time total belongs to.
+    pub(crate) oled_day: u64,
+    /// Seconds the wallpaper has been on screen today.
+    pub(crate) oled_seconds: f64,
+    pub(crate) oled_tick: Option<Instant>,
     pub(crate) auto_switch_slot: String,
     pub(crate) last_auto_switch_applied_slot: String,
     pub(crate) last_auto_switch_check: Option<Instant>,
@@ -656,6 +661,9 @@ impl Controller {
             hotkeys: GlobalHotkeys::new(),
             foreground_app: String::new(),
             paused_by_app_rule: false,
+            oled_day: 0,
+            oled_seconds: 0.0,
+            oled_tick: None,
             auto_switch_slot: String::new(),
             last_auto_switch_applied_slot: String::new(),
             last_auto_switch_check: None,
@@ -1979,11 +1987,45 @@ impl Controller {
         }
     }
 
+    /// Adds the wall time since the last tick to today's on-screen total while playback is not
+    /// gated, and reports whether the configured daily OLED limit has been reached. A limit of
+    /// zero clears the total.
+    fn tick_oled_limit(&mut self, global: policy::GateBits) -> bool {
+        let limit_minutes = self.config.settings.behavior.oled_limit_minutes;
+        let now = Instant::now();
+        let day = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.as_secs() / 86_400);
+        if day != self.oled_day {
+            self.oled_day = day;
+            self.oled_seconds = 0.0;
+        }
+        if limit_minutes == 0 {
+            self.oled_seconds = 0.0;
+            self.oled_tick = Some(now);
+            return false;
+        }
+        if let Some(last) = self.oled_tick {
+            if now >= last {
+                let dt = now.duration_since(last).as_secs_f64();
+                let gated = global
+                    & (policy::PAUSED | policy::LOCKED | policy::SUSPENDING | policy::DISPLAY_OFF);
+                // Only gaps between neighbouring ticks count; a long pause of the loop is not on-time.
+                if dt <= 5.0 && gated == 0 {
+                    self.oled_seconds += dt;
+                }
+            }
+        }
+        self.oled_tick = Some(now);
+        self.oled_seconds >= f64::from(limit_minutes) * 60.0
+    }
+
     pub(crate) fn publish_policy(&mut self, acknowledge: bool) {
         if self.shutdown {
             return;
         }
         let global = self.global_mask();
+        let oled_limit = self.tick_oled_limit(global);
         let foreground = unsafe { GetForegroundWindow() };
         self.foreground = foreground;
         let own_pid = unsafe { GetCurrentProcessId() };
@@ -2022,6 +2064,7 @@ impl Controller {
                     focused: app_focused,
                     conserving,
                     app_rule,
+                    oled_limit,
                 },
             );
             // A web or scene output has no media presenter to release (the
@@ -5809,6 +5852,7 @@ pub(crate) fn pause_reason_for(output_gates: policy::GateBits, global_gates: pol
     let named = [
         (policy::PAUSED, "paused"),
         (policy::APP_RULE, "paused by app rule"),
+        (policy::OLED_LIMIT, "OLED limit reached"),
         (policy::FULLSCREEN, "fullscreen on this display"),
         (policy::DESKTOP_COVERED, "covered on this display"),
         (policy::FOCUSED_APP, "focused app covering this display"),

@@ -66,6 +66,9 @@ pub struct BehaviorSettings {
     /// Keep the Windows lock screen on the current wallpaper's static
     /// poster (off by default).
     pub sync_lock_screen: bool,
+    /// Turn playback off after this many minutes on screen per day (0 = no limit).
+    /// Meant for OLED panels where static bright areas would wear unevenly.
+    pub oled_limit_minutes: u32,
 }
 
 impl Default for BehaviorSettings {
@@ -103,6 +106,7 @@ impl Default for BehaviorSettings {
             only_output: String::new(),
             sync_windows_wallpaper: false,
             sync_lock_screen: false,
+            oled_limit_minutes: 0,
         }
     }
 }
@@ -252,6 +256,7 @@ pub fn sync_global_behavior(dst: &mut BehaviorSettings, src: &BehaviorSettings) 
     dst.only_output = src.only_output.clone();
     dst.sync_windows_wallpaper = src.sync_windows_wallpaper;
     dst.sync_lock_screen = src.sync_lock_screen;
+    dst.oled_limit_minutes = src.oled_limit_minutes;
 }
 
 pub fn auto_switch_signature(
@@ -491,6 +496,12 @@ impl PlaybackSettings {
         if self.behavior.sync_lock_screen {
             behavior.set("sync_lock_screen", true);
         }
+        if self.behavior.oled_limit_minutes > 0 {
+            behavior.set(
+                "oled_limit_minutes",
+                f64::from(self.behavior.oled_limit_minutes),
+            );
+        }
         if !self.behavior.hotkey_pause.is_empty() {
             behavior.set("hotkey_pause", self.behavior.hotkey_pause.clone());
         }
@@ -622,6 +633,7 @@ impl PlaybackSettings {
                     "only_output",
                     "sync_windows_wallpaper",
                     "sync_lock_screen",
+                    "oled_limit_minutes",
                 ],
             )?;
             settings.behavior.fullscreen = field(behavior, "fullscreen", "pause")?;
@@ -745,6 +757,15 @@ impl PlaybackSettings {
                     .as_bool()
                     .ok_or_else(|| crate::Error::new("invalid sync_lock_screen"))?;
             }
+            if let Some(x) = behavior.get("oled_limit_minutes") {
+                let v = x
+                    .as_f64()
+                    .ok_or_else(|| crate::Error::new("invalid oled_limit_minutes"))?;
+                if !v.is_finite() || v != v.round() || !(0.0..=10080.0).contains(&v) {
+                    return Err(crate::Error::new("oled_limit_minutes must be 0 to 10080"));
+                }
+                settings.behavior.oled_limit_minutes = v as u32;
+            }
             if !matches!(
                 settings.behavior.fullscreen.as_str(),
                 "pause" | "keep" | "release"
@@ -842,4 +863,30 @@ pub fn performance_preset(name: &str) -> Result<PlaybackSettings> {
         _ => return Err(crate::Error::new("Unknown performance preset")),
     }
     Ok(settings)
+}
+
+#[cfg(test)]
+mod oled_limit_settings_tests {
+    use super::*;
+
+    #[test]
+    fn oled_limit_round_trips_and_stays_out_when_zero() {
+        let defaults = PlaybackSettings::default().json();
+        assert!(
+            defaults
+                .get("behavior")
+                .and_then(|b| b.get("oled_limit_minutes"))
+                .is_none()
+        );
+        let mut settings = PlaybackSettings::default();
+        settings.behavior.oled_limit_minutes = 90;
+        let json = settings.json();
+        let saved = json
+            .get("behavior")
+            .and_then(|b| b.get("oled_limit_minutes"))
+            .and_then(Json::as_f64);
+        assert_eq!(saved, Some(90.0));
+        let back = PlaybackSettings::parse(&json).expect("parse");
+        assert_eq!(back.behavior.oled_limit_minutes, 90);
+    }
 }

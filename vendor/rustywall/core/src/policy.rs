@@ -18,6 +18,8 @@ pub const DESKTOP_COVERED: GateBits = 512;
 pub const FOCUSED_APP: GateBits = 1024;
 pub const RESOURCE_PRESSURE: GateBits = 2048;
 pub const APP_RULE: GateBits = 4096;
+/// Daily on-screen time for the panel has passed its configured OLED limit.
+pub const OLED_LIMIT: GateBits = 8192;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Generations {
