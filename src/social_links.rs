@@ -134,7 +134,7 @@ mod tests {
     #[test]
     fn every_profile_url_passes_the_external_link_guard() {
         for link in SocialLinks::all {
-            assert!(litewall_core::build::safe_link(link.url), "{}", link.url);
+            assert!(rustywall_core::build::safe_link(link.url), "{}", link.url);
         }
     }
 
@@ -154,7 +154,7 @@ mod tests {
         );
         assert_eq!(WallpaperSources::all[1].url, "https://motionbgs.com/");
         for src in WallpaperSources::all {
-            assert!(litewall_core::build::safe_link(src.url), "{}", src.url);
+            assert!(rustywall_core::build::safe_link(src.url), "{}", src.url);
         }
         assert_ne!(WallpaperSources::all[0].url, WallpaperSources::all[1].url);
     }
@@ -166,7 +166,7 @@ mod tests {
             SUPPORT_LINK.url,
             "https://github.com/pham-noah/rustywallpaper"
         );
-        assert!(litewall_core::build::safe_link(SUPPORT_LINK.url));
+        assert!(rustywall_core::build::safe_link(SUPPORT_LINK.url));
         assert!(!SocialLinks::all.iter().any(|link| link.url == SUPPORT_LINK.url));
     }
 }

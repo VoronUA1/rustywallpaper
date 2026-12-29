@@ -39,7 +39,7 @@ run locally:
 
 ```
 cargo build --release -p rustywallpaper -p rustywallpaper-runtime
-cargo test -p litewall-core
+cargo test -p rustywall-core
 cargo test --release -p frame-web --lib
 ```
 

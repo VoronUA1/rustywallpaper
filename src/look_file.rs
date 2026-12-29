@@ -424,8 +424,8 @@ pub fn fallback(
 /// RustyFiles `settings.toml`, else the `--theme` argument / Windows' own light or
 /// dark with the studio's own accent, font and text size.
 pub fn resolve_now(theme_arg: Option<&str>) -> Resolved {
-    let build = litewall_win::session::windows_build();
-    let system_dark = !litewall_win::session::system_uses_light_theme();
+    let build = rustywall_win::session::windows_build();
+    let system_dark = !rustywall_win::session::system_uses_light_theme();
     let exe_dir = std::env::current_exe()
         .ok()
         .and_then(|p| p.parent().map(|d| d.to_path_buf()));

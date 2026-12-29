@@ -10,8 +10,9 @@ use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use serde_json::Value;
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
 use windows::Win32::UI::WindowsAndMessaging::{
-    EnumChildWindows, GetClassNameW, IsWindow, PostMessageW, WM_LBUTTONDOWN, WM_LBUTTONUP,
-    WM_MOUSEMOVE,
+    EnumChildWindows, GWL_EXSTYLE, GetClassNameW, GetWindowLongPtrW, IsWindow, PostMessageW,
+    SetWindowLongPtrW, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WS_EX_NOACTIVATE,
+    WS_EX_TRANSPARENT,
 };
 use windows::core::BOOL;
 use wry::dpi::{PhysicalPosition, PhysicalSize};
@@ -35,6 +36,8 @@ use crate::shim::{
 pub enum WebIpcMessage {
     /// Page finished parsing and `window.__frameBridge` is ready.
     DomReady,
+    /// Wallpaper contains a cross-origin `<iframe>` (OOPIF) that requires native Win32 mouse routing.
+    CrossOriginIframe,
     /// Wallpaper registered a Wallpaper Engine audio (`"audio"`) or media (`"media"`) listener.
     ListenerRegistered {
         /// Listener family (`"audio"` or `"media"`).
@@ -84,6 +87,8 @@ pub struct WebWallpaperConfig {
     /// Monitor DPI scale factor (`dpi_x / 96.0`, e.g. `1.0`, `1.25`, `1.5`, `2.0`) used to
     /// convert physical monitor pixels into Chromium CSS viewport coordinates for native CDP input.
     pub dpi_scale: f32,
+    /// Optional CSS `filter` string for per-wallpaper color/tone adjustments (#11).
+    pub css_filter: Option<String>,
 }
 
 /// Hosted WebView2 child view rendering a Wallpaper Engine HTML/JS wallpaper inside a monitor HWND.
@@ -93,6 +98,7 @@ pub struct WebWallpaperView {
     _web_context: WebContext,
     parent_hwnd: isize,
     render_host_hwnd: Cell<isize>,
+    has_cross_origin_iframe: bool,
     dpi_scale: f32,
     paused: bool,
     muted: bool,
@@ -157,12 +163,20 @@ impl WebWallpaperView {
         .map_err(|e| WebError::Serialization(e.to_string()))?;
 
         let render_scale = (f32::from(config.render_scale_percent.clamp(50, 100))) / 100.0;
-        let preload_js = build_preload_shim_js_with_options(
+        let mut preload_js = build_preload_shim_js_with_options(
             &initial_user_json,
             &initial_general_json,
             render_scale,
             !config.high_perf_gpu,
         );
+        if let Some(ref filter) = config.css_filter
+            && !filter.trim().is_empty()
+        {
+            let filter_json = serde_json::to_string(filter).unwrap_or_else(|_| "\"\"".into());
+            preload_js.push_str(&format!(
+                "\n;(function(){{var f={filter_json};function applyFilter(){{if(document.documentElement)document.documentElement.style.filter=f;}}applyFilter();document.addEventListener('DOMContentLoaded',applyFilter,{{once:true}});}})();\n"
+            ));
+        }
         let root_for_protocol = config.root_dir.clone();
         let entry_url = build_entry_url(&config.entry_file);
 
@@ -207,7 +221,18 @@ impl WebWallpaperView {
                     if let Ok(val) = serde_json::from_str::<Value>(req.body()) {
                         let msg_type = val.get("type").and_then(Value::as_str).unwrap_or("");
                         let parsed = match msg_type {
-                            "domReady" => Some(WebIpcMessage::DomReady),
+                            "domReady" => {
+                                if val
+                                    .get("hasCrossOriginIframe")
+                                    .and_then(Value::as_bool)
+                                    .unwrap_or(false)
+                                    && let Ok(mut guard) = ipc_sink.lock()
+                                {
+                                    guard.push(WebIpcMessage::CrossOriginIframe);
+                                }
+                                Some(WebIpcMessage::DomReady)
+                            }
+                            "crossOriginIframe" => Some(WebIpcMessage::CrossOriginIframe),
                             "listenerRegistered" => Some(WebIpcMessage::ListenerRegistered {
                                 kind: val
                                     .get("kind")
@@ -276,12 +301,16 @@ impl WebWallpaperView {
                 _ => None,
             })
             .unwrap_or(0);
+        if parent_hwnd != 0 {
+            make_webview_children_clickthrough(HWND(parent_hwnd as *mut core::ffi::c_void));
+        }
 
         Ok(Self {
             webview,
             _web_context: web_context,
             parent_hwnd,
             render_host_hwnd: Cell::new(0),
+            has_cross_origin_iframe: false,
             dpi_scale: config.dpi_scale.max(0.5),
             paused: false,
             muted: config.muted,
@@ -392,6 +421,14 @@ impl WebWallpaperView {
                         // Paused before the page existed, so the script had nothing to pause.
                         let _ = self.webview.evaluate_script(&build_set_paused_js(true));
                     }
+                    if self.parent_hwnd != 0 {
+                        make_webview_children_clickthrough(HWND(
+                            self.parent_hwnd as *mut core::ffi::c_void,
+                        ));
+                    }
+                }
+                WebIpcMessage::CrossOriginIframe => {
+                    self.has_cross_origin_iframe = true;
                 }
                 WebIpcMessage::ListenerRegistered { kind } => match kind.as_str() {
                     "audio" => self.wants_audio = true,
@@ -549,6 +586,12 @@ impl WebWallpaperView {
             }
         });
         if let Some(hwnd) = found {
+            make_hwnd_clickthrough(hwnd);
+            if self.parent_hwnd != 0 {
+                make_webview_children_clickthrough(HWND(
+                    self.parent_hwnd as *mut core::ffi::c_void,
+                ));
+            }
             self.render_host_hwnd.set(hwnd.0 as isize);
         }
         found
@@ -577,16 +620,23 @@ impl WebWallpaperView {
     }
 
     /// Forwards a monitor-local mouse move event with active button state (`1` = primary button held).
+    ///
+    /// Same-origin web wallpapers use the pure JS bridge (`window.__frameBridge`) so Chromium never
+    /// receives native Win32 mouse messages that could steal `SetCapture` from Explorer's desktop
+    /// icon marquee selection (`#38`). Cross-origin `<iframe>` wallpapers (OOPIF) use `PostMessageW`
+    /// into `Chrome_RenderWidgetHostHWND` so nested cross-origin frames remain interactive.
     pub fn forward_mouse_move_with_buttons(
         &self,
         local_x: i32,
         local_y: i32,
         buttons: u8,
     ) -> Result<()> {
-        const MK_LBUTTON_FLAG: usize = 0x0001;
-        let wparam = if buttons != 0 { MK_LBUTTON_FLAG } else { 0 };
-        if self.post_native_mouse_message(WM_MOUSEMOVE, wparam, local_x, local_y) {
-            return Ok(());
+        if self.has_cross_origin_iframe {
+            const MK_LBUTTON_FLAG: usize = 0x0001;
+            let wparam = if buttons != 0 { MK_LBUTTON_FLAG } else { 0 };
+            if self.post_native_mouse_message(WM_MOUSEMOVE, wparam, local_x, local_y) {
+                return Ok(());
+            }
         }
         let js = format!(
             "window.__frameBridge && window.__frameBridge.dispatchMouseMove({local_x}, {local_y}, {buttons});"
@@ -597,15 +647,21 @@ impl WebWallpaperView {
     }
 
     /// Forwards a primary mouse button press or release (plus `click` on release) into the DOM.
+    ///
+    /// Uses pure JS DOM events for standard web wallpapers so Chromium never calls Win32
+    /// `SetCapture` / `SetFocus` (which would otherwise cancel Explorer's desktop bulk icon
+    /// selection rectangle on the shared desktop input queue).
     pub fn forward_mouse_button(&self, local_x: i32, local_y: i32, is_down: bool) -> Result<()> {
-        const MK_LBUTTON_FLAG: usize = 0x0001;
-        let (msg, wparam) = if is_down {
-            (WM_LBUTTONDOWN, MK_LBUTTON_FLAG)
-        } else {
-            (WM_LBUTTONUP, 0)
-        };
-        if self.post_native_mouse_message(msg, wparam, local_x, local_y) {
-            return Ok(());
+        if self.has_cross_origin_iframe {
+            const MK_LBUTTON_FLAG: usize = 0x0001;
+            let (msg, wparam) = if is_down {
+                (WM_LBUTTONDOWN, MK_LBUTTON_FLAG)
+            } else {
+                (WM_LBUTTONUP, 0)
+            };
+            if self.post_native_mouse_message(msg, wparam, local_x, local_y) {
+                return Ok(());
+            }
         }
         let flag = if is_down { "true" } else { "false" };
         let js = format!(
@@ -623,6 +679,37 @@ fn pack_mouse_lparam(x: i32, y: i32) -> LPARAM {
     let lo = (x as i16) as u16 as usize;
     let hi = ((y as i16) as u16 as usize) << 16;
     LPARAM((hi | lo) as isize)
+}
+
+/// Applies `WS_EX_TRANSPARENT | WS_EX_NOACTIVATE` to a WebView2 child HWND so it never
+/// intercepts native desktop hit-testing or steals drag-selection from Explorer's `SysListView32`,
+/// while still accepting explicitly posted `WM_MOUSE*` messages via `PostMessageW`.
+fn make_hwnd_clickthrough(hwnd: HWND) {
+    if hwnd.0.is_null() {
+        return;
+    }
+    // SAFETY: Reading and updating `GWL_EXSTYLE` on a validated live WebView2 child HWND.
+    unsafe {
+        let ex = GetWindowLongPtrW(hwnd, GWL_EXSTYLE) as u32;
+        let wanted = ex | WS_EX_TRANSPARENT.0 | WS_EX_NOACTIVATE.0;
+        if wanted != ex {
+            let _ = SetWindowLongPtrW(hwnd, GWL_EXSTYLE, wanted as isize);
+        }
+    }
+}
+
+fn make_webview_children_clickthrough(root: HWND) {
+    if root.0.is_null() {
+        return;
+    }
+    unsafe extern "system" fn enum_proc(hwnd: HWND, _lparam: LPARAM) -> BOOL {
+        make_hwnd_clickthrough(hwnd);
+        BOOL(1)
+    }
+    // SAFETY: `EnumChildWindows` synchronously visits live descendant HWNDs under `root`.
+    unsafe {
+        let _ = EnumChildWindows(Some(root), Some(enum_proc), LPARAM(0));
+    }
 }
 
 fn find_chrome_render_widget_host(root: HWND) -> Option<HWND> {

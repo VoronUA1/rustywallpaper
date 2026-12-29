@@ -102,7 +102,7 @@ pub fn style_from(r: &crate::look_file::Resolved) -> Style {
     let under = over(p.window_bg, ground);
     let bg = over(p.card_bg, under);
     let accent = over(p.accent, bg);
-    let build = litewall_win::session::windows_build();
+    let build = rustywall_win::session::windows_build();
     let family = r
         .font_family
         .clone()

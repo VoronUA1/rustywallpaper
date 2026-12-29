@@ -1,0 +1,128 @@
+use std::fs;
+use std::path::PathBuf;
+use std::process::Command;
+
+fn git(args: &[&str], root: &PathBuf) -> String {
+    Command::new("git")
+        .args(args)
+        .current_dir(root)
+        .output()
+        .ok()
+        .filter(|o| o.status.success())
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
+        .unwrap_or_default()
+}
+
+fn main() {
+    let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
+    // The workspace root is the nearest ancestor whose Cargo.toml declares
+    // [workspace]; in this vendored tree the crate sits three levels deep.
+    let root = manifest
+        .ancestors()
+        .find(|dir| {
+            fs::read_to_string(dir.join("Cargo.toml"))
+                .map(|text| text.contains("[workspace]"))
+                .unwrap_or(false)
+        })
+        .map(|dir| dir.to_path_buf())
+        .or_else(|| manifest.ancestors().nth(2).map(|p| p.to_path_buf()))
+        .unwrap_or_else(|| manifest.clone());
+    let identity = root.join("release/identity.json");
+    println!("cargo:rerun-if-changed=build.rs");
+    println!("cargo:rerun-if-env-changed=RUSTYWALL_VERSION");
+    println!("cargo:rerun-if-env-changed=RUSTYWALL_COMMIT");
+    println!("cargo:rerun-if-env-changed=RUSTYWALL_AUTHOR");
+    println!("cargo:rerun-if-env-changed=RUSTYWALL_COPYRIGHT");
+    println!("cargo:rerun-if-env-changed=RUSTYWALL_REPOSITORY");
+    println!("cargo:rerun-if-env-changed=RUSTYWALL_SUPPORT");
+    println!("cargo:rerun-if-env-changed=RUSTYWALL_UPDATE_URL");
+    println!("cargo:rerun-if-changed={}", identity.display());
+
+    let version = std::env::var("RUSTYWALL_VERSION")
+        .or_else(|_| std::env::var("CARGO_PKG_VERSION"))
+        .unwrap_or_else(|_| "3.0.0".into());
+    let commit =
+        std::env::var("RUSTYWALL_COMMIT").unwrap_or_else(|_| git(&["rev-parse", "HEAD"], &root));
+    let mut author = String::from("RustyWallpaper");
+    let mut copyright = String::from("RustyWallpaper");
+    let mut repository = String::from("https://github.com/pham-noah/rustywallpaper");
+    let mut support = String::from("");
+    let mut update_url =
+        String::from("");
+    if let Ok(text) = fs::read_to_string(root.join("release/identity.json")) {
+        // Minimal extraction: the file is tiny, stable JSON written by the owner.
+        if let Some(value) = json_string(&text, "author") {
+            if !value.is_empty() {
+                author = value;
+            }
+        }
+        if let Some(value) = json_string(&text, "copyright") {
+            if !value.is_empty() {
+                copyright = value;
+            }
+        }
+        if let Some(value) = json_string(&text, "repository") {
+            repository = value;
+        }
+        if let Some(value) = json_string(&text, "support_url") {
+            support = value;
+        }
+        if let Some(value) = json_string(&text, "update_url") {
+            if !value.is_empty() {
+                update_url = value;
+            }
+        }
+    }
+    if let Ok(value) = std::env::var("RUSTYWALL_AUTHOR") {
+        author = value;
+    }
+    if let Ok(value) = std::env::var("RUSTYWALL_COPYRIGHT") {
+        copyright = value;
+    }
+    if let Ok(value) = std::env::var("RUSTYWALL_REPOSITORY") {
+        repository = value;
+    }
+    if let Ok(value) = std::env::var("RUSTYWALL_SUPPORT") {
+        support = value;
+    }
+    if let Ok(value) = std::env::var("RUSTYWALL_UPDATE_URL") {
+        update_url = value;
+    }
+    println!("cargo:rustc-env=RUSTYWALL_VERSION={version}");
+    println!("cargo:rustc-env=RUSTYWALL_COMMIT={commit}");
+    println!("cargo:rustc-env=RUSTYWALL_AUTHOR={author}");
+    println!("cargo:rustc-env=RUSTYWALL_COPYRIGHT={copyright}");
+    println!("cargo:rustc-env=RUSTYWALL_REPOSITORY={repository}");
+    println!("cargo:rustc-env=RUSTYWALL_SUPPORT={support}");
+    println!("cargo:rustc-env=RUSTYWALL_UPDATE_URL={update_url}");
+    println!("cargo:rustc-env=RUSTYWALL_ROOT={}", root.display());
+}
+
+fn json_string(text: &str, key: &str) -> Option<String> {
+    let needle = format!("\"{key}\"");
+    let start = text.find(&needle)? + needle.len();
+    let rest = &text[start..];
+    let colon = rest.find(':')?;
+    let rest = rest[colon + 1..].trim_start();
+    if !rest.starts_with('"') {
+        return None;
+    }
+    let mut out = String::new();
+    let mut chars = rest[1..].chars();
+    while let Some(c) = chars.next() {
+        match c {
+            '"' => return Some(out),
+            '\\' => match chars.next()? {
+                '"' => out.push('"'),
+                '\\' => out.push('\\'),
+                '/' => out.push('/'),
+                'n' => out.push('\n'),
+                'r' => out.push('\r'),
+                't' => out.push('\t'),
+                other => out.push(other),
+            },
+            other => out.push(other),
+        }
+    }
+    None
+}

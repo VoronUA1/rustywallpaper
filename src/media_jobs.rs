@@ -1,15 +1,15 @@
 //! One-frame preview and the explicit offline optimizer. Both run on the
 //! bounded UI worker; no decode happens while browsing.
 
-use litewall_core::adaptive::optimizer_caps_for_tier;
-use litewall_core::json::Json;
-use litewall_core::optimizer::{
+use rustywall_core::adaptive::optimizer_caps_for_tier;
+use rustywall_core::json::Json;
+use rustywall_core::optimizer::{
     is_partial_copy_for, optimizer_target_for_tier, partial_copy_name, stale_partial_copy,
 };
-use litewall_core::{Error, Result};
-use litewall_media::capability;
-use litewall_win::fileio::file_facts;
-use litewall_win::imaging;
+use rustywall_core::{Error, Result};
+use rustywall_media::capability;
+use rustywall_win::fileio::file_facts;
+use rustywall_win::imaging;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use windows::core::{Interface, PCWSTR};
@@ -346,8 +346,8 @@ pub fn is_scene_project(path: &Path) -> bool {
 }
 
 pub fn query_startup_status() -> bool {
-    litewall_win::startup_task::task_startup_enabled()
-        || litewall_win::startup_task::legacy_startup_enabled()
+    rustywall_win::startup_task::task_startup_enabled()
+        || rustywall_win::startup_task::legacy_startup_enabled()
 }
 
 /// Frame-rust's hover-animated tile preview: frames sampled across
@@ -370,7 +370,7 @@ pub fn make_animated_thumb(video: &Path, out: &Path) -> Result<()> {
         attributes.SetUINT32(&MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING, 1)?;
         attributes.SetUINT32(&MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS, 0)?;
     }
-    let wide = litewall_win::strings::to_wide(&video.to_string_lossy());
+    let wide = rustywall_win::strings::to_wide(&video.to_string_lossy());
     let reader = unsafe { MFCreateSourceReaderFromURL(PCWSTR(wide.as_ptr()), &attributes)? };
     unsafe {
         let _ = reader.SetStreamSelection(MF_SOURCE_READER_ALL_STREAMS.0 as u32, false);
@@ -696,7 +696,7 @@ pub fn make_preview(video: &Path, image: &Path) -> Result<Json> {
                 u32::from(hardware),
             )?;
         }
-        let wide = litewall_win::strings::to_wide(&video.to_string_lossy());
+        let wide = rustywall_win::strings::to_wide(&video.to_string_lossy());
         let created = unsafe { MFCreateSourceReaderFromURL(PCWSTR(wide.as_ptr()), &attributes) };
         let Ok(created) = created else {
             continue;
@@ -773,7 +773,7 @@ pub fn make_preview(video: &Path, image: &Path) -> Result<Json> {
                     attributes.SetUINT32(&MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING, 1)?;
                     attributes.SetUINT32(&MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS, 1)?;
                 }
-                let wide = litewall_win::strings::to_wide(&video.to_string_lossy());
+                let wide = rustywall_win::strings::to_wide(&video.to_string_lossy());
                 let created =
                     unsafe { MFCreateSourceReaderFromURL(PCWSTR(wide.as_ptr()), &attributes) }?;
                 unsafe {
@@ -946,7 +946,7 @@ pub fn optimization_plan(
         return Err(Error::new("Optimizer local source"));
     }
     let _media = ComMedia::new()?;
-    let wide = litewall_win::strings::to_wide(&source.to_string_lossy());
+    let wide = rustywall_win::strings::to_wide(&source.to_string_lossy());
     let reader = unsafe { MFCreateSourceReaderFromURL(PCWSTR(wide.as_ptr()), None) }?;
     let native =
         unsafe { reader.GetNativeMediaType(MF_SOURCE_READER_FIRST_VIDEO_STREAM.0 as u32, 0) }?;
@@ -1181,7 +1181,7 @@ pub fn optimize_copy_with_lock(
     cancel: &AtomicBool,
     require_runtime_stopped: bool,
 ) -> Result<Json> {
-    struct Release(litewall_win::OwnedHandle);
+    struct Release(rustywall_win::OwnedHandle);
     impl Drop for Release {
         fn drop(&mut self) {
             unsafe {
@@ -1190,7 +1190,7 @@ pub fn optimize_copy_with_lock(
         }
     }
     let _release = if require_runtime_stopped {
-        let identity = litewall_win::ipc::local_identity()?;
+        let identity = rustywall_win::ipc::local_identity()?;
         let mutex =
             unsafe { CreateMutexW(None, false, PCWSTR(identity.mutex.as_ptr())) }.map_err(
                 |error| {
@@ -1200,7 +1200,7 @@ pub fn optimize_copy_with_lock(
                     ))
                 },
             )?;
-        let mutex = litewall_win::OwnedHandle::new(mutex)
+        let mutex = rustywall_win::OwnedHandle::new(mutex)
             .ok_or_else(|| Error::new("Optimizer instance ownership"))?;
         if unsafe { WaitForSingleObject(mutex.get(), 0) } != WAIT_OBJECT_0 {
             return Err(Error::new("Stop runtime before offline conversion"));
@@ -1278,7 +1278,7 @@ pub fn optimize_copy_with_lock(
     let partial_name = partial_copy_name(
         &stem,
         unsafe { GetCurrentProcessId() },
-        litewall_win::session::now_filetime() as i64,
+        rustywall_win::session::now_filetime() as i64,
     );
     let partial = destination.with_file_name(partial_name);
     if partial.exists() {
@@ -1291,7 +1291,7 @@ pub fn optimize_copy_with_lock(
         }
     }
     let cleanup = Cleanup(partial.clone());
-    let source_wide = litewall_win::strings::to_wide(&source.to_string_lossy());
+    let source_wide = rustywall_win::strings::to_wide(&source.to_string_lossy());
     let open_optimizer_reader = |hw_transforms: u32| -> Result<(IMFSourceReader, IMFMediaType)> {
         let mut attributes: Option<IMFAttributes> = None;
         unsafe {
@@ -1329,7 +1329,7 @@ pub fn optimize_copy_with_lock(
         Ok((reader, actual))
     };
     let (reader, actual) = open_optimizer_reader(0).or_else(|_| open_optimizer_reader(1))?;
-    let partial_wide = litewall_win::strings::to_wide(&partial.to_string_lossy());
+    let partial_wide = rustywall_win::strings::to_wide(&partial.to_string_lossy());
     let encoded = unsafe { MFCreateMediaType() }?;
     video_type(
         &encoded,

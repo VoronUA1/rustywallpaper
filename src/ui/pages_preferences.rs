@@ -2044,7 +2044,7 @@ impl Studio {
                 cx.notify();
             }),
         );
-        let build = litewall_win::session::windows_build();
+        let build = rustywall_win::session::windows_build();
         let theme_word = if self.p.dark { "dark" } else { "light" };
         let material_word = if self.glass_shown {
             "glass"

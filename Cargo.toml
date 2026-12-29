@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = [".", "vendor/litewall/core", "vendor/litewall/win", "vendor/litewall/media", "vendor/litewall/runtime", "vendor/frame-rust/scene", "vendor/frame-rust/web", "vendor/frame-rust/audio", "vendor/frame-rust/pkg", "vendor/frame-rust/script", "vendor/frame-rust/render"]
+members = [".", "vendor/rustywall/core", "vendor/rustywall/win", "vendor/rustywall/media", "vendor/rustywall/runtime", "vendor/frame-rust/scene", "vendor/frame-rust/web", "vendor/frame-rust/audio", "vendor/frame-rust/pkg", "vendor/frame-rust/script", "vendor/frame-rust/render"]
 
 [workspace.package]
 version = "0.6.2"
@@ -8,9 +8,9 @@ edition = "2021"
 rust-version = "1.85"
 
 [workspace.dependencies]
-litewall-core = { path = "vendor/litewall/core" }
-litewall-win = { path = "vendor/litewall/win" }
-litewall-media = { path = "vendor/litewall/media" }
+rustywall-core = { path = "vendor/rustywall/core" }
+rustywall-win = { path = "vendor/rustywall/win" }
+rustywall-media = { path = "vendor/rustywall/media" }
 frame-scene = { path = "vendor/frame-rust/scene" }
 frame-web = { path = "vendor/frame-rust/web" }
 frame-render = { path = "vendor/frame-rust/render" }
@@ -42,9 +42,9 @@ path = "tests/studio_logic.rs"
 
 [dependencies]
 # the vendored engine crates: the engine, and their poster/preview codec path
-litewall-core = { workspace = true }
-litewall-win = { workspace = true }
-litewall-media = { workspace = true }
+rustywall-core = { workspace = true }
+rustywall-win = { workspace = true }
+rustywall-media = { workspace = true }
 # the Wallpaper Engine library scanner (also vendored from frame-rust 2.3.3)
 frame-scene = { workspace = true }
 # the ffmpeg download is checked against gyan.dev's published SHA-256

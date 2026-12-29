@@ -161,7 +161,7 @@ fn look_key(theme: Option<&str>) -> String {
         key.push_str(&std::fs::read_to_string(legacy).unwrap_or_default());
     }
     key.push('\u{1f}');
-    key.push_str(if litewall_win::session::system_uses_light_theme() {
+    key.push_str(if rustywall_win::session::system_uses_light_theme() {
         "light"
     } else {
         "dark"

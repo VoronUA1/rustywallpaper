@@ -20,7 +20,7 @@ is [CONTRIBUTING.md](CONTRIBUTING.md); where the two differ, this file is the st
   pages, selector, tray and the pipe to the engine.
 - `src/look_file.rs`: follows rustyfiles' `look.json` (theme, colours, accent, font, text
   size, language, material and HyperGlass values) when the add-on runs under rustyfiles.
-- `vendor/litewall/{core,win,media,runtime}`: the engine. Its binary lives in
+- `vendor/rustywall/{core,win,media,runtime}`: the engine. Its binary lives in
   `rustywallpaper-runtime` (`rustywallpaper-engine.exe`), not in the root package. Video, stills,
   GIFs, media sessions and the desktop host are here.
 - `vendor/frame-rust/{scene,web,audio,pkg,script,render}`: Wallpaper Engine scene support
@@ -72,7 +72,7 @@ cargo build --release -p rustywallpaper -p rustywallpaper-runtime
 The suites CI runs:
 
 ```
-cargo test -p litewall-core
+cargo test -p rustywall-core
 cargo test-studio
 cargo test --release -p frame-web --lib
 ```
@@ -95,7 +95,7 @@ unrelated change.
   first: there is one engine per user, and the studio talks to it.
 - `rustywallpaper-engine.exe --status` prints the engine state and baked version/commit
   without starting it. `--stop`, `--pause` and `--resume` do what they say.
-- The version and commit baked into the engine come from `vendor/litewall/core/build.rs`.
+- The version and commit baked into the engine come from `vendor/rustywall/core/build.rs`.
   Cargo reruns it only when `build.rs` or `release/identity.json` changes, so after a commit
   whose hash should show in `--status`, touch that file and rebuild.
 - Add a test for logic that can break (parsing, layout math, transitions, file formats).

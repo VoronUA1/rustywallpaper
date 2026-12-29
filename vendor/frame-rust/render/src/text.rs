@@ -436,6 +436,10 @@ impl TextQuadRenderer {
                     bind_group_layouts: &[Some(&bgl)],
                     immediate_size: 0,
                 });
+        // Color text can ask for additive or another hardware blend mode like any other layer.
+        let text_blend = crate::scene_renderer::blend_state_from_we(
+            crate::scene_renderer::effective_we_blending(obj.color_blend_mode, None),
+        );
         let pipeline = gpu
             .device()
             .create_render_pipeline(&wgpu::RenderPipelineDescriptor {
@@ -468,7 +472,7 @@ impl TextQuadRenderer {
                     compilation_options: wgpu::PipelineCompilationOptions::default(),
                     targets: &[Some(wgpu::ColorTargetState {
                         format: target_format,
-                        blend: Some(wgpu::BlendState::ALPHA_BLENDING),
+                        blend: Some(text_blend),
                         write_mask: wgpu::ColorWrites::ALL,
                     })],
                 }),
@@ -695,6 +699,7 @@ fn build_text_gpu_resources(
         sampler: gpu_sampler,
         texture_size: (tex_width, tex_height),
         image_size: (tex_width, tex_height),
+        natural_size: (tex_width, tex_height),
         uv_scale: [1.0, 1.0],
         is_bc_compressed: false,
         format: wgpu::TextureFormat::Rgba8Unorm,
@@ -940,6 +945,16 @@ pub fn rasterize_text_rgba(
 }
 
 #[cfg(not(target_os = "linux"))]
+pub(crate) fn load_system_font_candidates(candidates: &[&str]) -> Option<Vec<u8>> {
+    for path in candidates {
+        if let Ok(bytes) = std::fs::read(path) {
+            return Some(bytes);
+        }
+    }
+    None
+}
+
+#[cfg(not(target_os = "linux"))]
 fn load_font_bytes(assets: &SceneAssetSource, font_path: Option<&str>) -> Result<Vec<u8>, String> {
     if let Some(rel) = font_path {
         if let Some(bytes) = assets.read_bytes(rel) {
@@ -952,19 +967,31 @@ fn load_font_bytes(assets: &SceneAssetSource, font_path: Option<&str>) -> Result
             }
         }
     }
-    for fallback in [
+    if let Some(bytes) = load_system_font_candidates(&[
         r"C:\Windows\Fonts\segoeui.ttf",
         r"C:\Windows\Fonts\arial.ttf",
         r"C:\Windows\Fonts\consola.ttf",
-    ] {
-        if let Ok(bytes) = std::fs::read(fallback) {
-            return Ok(bytes);
-        }
+    ]) {
+        return Ok(bytes);
     }
     Err(format!(
         "could not locate requested font `{}` or Windows system fallback font",
         font_path.unwrap_or("<default>")
     ))
+}
+
+#[cfg(target_os = "linux")]
+pub(crate) fn load_system_font_candidates(candidates: &[&str]) -> Option<Vec<u8>> {
+    let font_dirs = [
+        Path::new("/usr/share/fonts/TTF"),
+        Path::new("/usr/share/fonts/truetype/dejavu"),
+        Path::new("/usr/share/fonts/truetype/liberation2"),
+        Path::new("/usr/share/fonts/Adwaita"),
+        Path::new("/usr/share/fonts/noto"),
+    ];
+    candidates
+        .iter()
+        .find_map(|name| read_system_font(&font_dirs, name))
 }
 
 #[cfg(target_os = "linux")]
@@ -986,15 +1013,13 @@ fn load_font_bytes(assets: &SceneAssetSource, font_path: Option<&str>) -> Result
     if let Some(bytes) = font_path.and_then(|p| read_system_font(&font_dirs, p)) {
         return Ok(bytes);
     }
-    for name in [
+    if let Some(bytes) = load_system_font_candidates(&[
         "DejaVuSans.ttf",
         "LiberationSans-Regular.ttf",
         "AdwaitaSans-Regular.ttf",
         "NotoSans-Regular.ttf",
-    ] {
-        if let Some(bytes) = read_system_font(&font_dirs, name) {
-            return Ok(bytes);
-        }
+    ]) {
+        return Ok(bytes);
     }
     Err(format!(
         "could not locate requested font `{}` or Linux system fallback font (install ttf-dejavu)",

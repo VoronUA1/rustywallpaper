@@ -9,21 +9,22 @@ Copyright (c) 2026 frame-rust Contributors: <https://github.com/aliumutidiz/fram
 
 Ported files (verbatim or adapted, each carrying an attribution header):
 
-- `vendor/litewall/media/src/fft.rs`: from `crates/audio/src/fft.rs` (2048-point radix-2
+- `vendor/rustywall/media/src/fft.rs`: from `crates/audio/src/fft.rs` (2048-point radix-2
   FFT + 64-band logarithmic stereo spectrum).
-- `vendor/litewall/win/src/pause_signals.rs`: probes adapted from
+- `vendor/rustywall/win/src/pause_signals.rs`: probes adapted from
   `crates/desktop-host/src/pause.rs` (exclusive-fullscreen signal, DWM frame-bounds
   coverage, cloaked/overlay filtering). Policy evaluation stays in the engine's own
   policy code.
-- `vendor/litewall/win/src/app_embed.rs`: adapted from `crates/desktop-host/src/app_embed.rs`
+- `vendor/rustywall/win/src/app_embed.rs`: adapted from `crates/desktop-host/src/app_embed.rs`
   (kill-on-close Job Object + window reparenting).
 - `src/instance.rs`: adapted from `crates/ui/src/instance.rs` (named-mutex single-instance
   guard + activation event).
 - `src/updater.rs`: check pattern adapted from `crates/ui/src/updater.rs` (GitHub Releases
   SemVer comparison; download/install intentionally not ported, see the module header).
-- `vendor/frame-rust/`: six crates from frame-rust 2.3.3 at commit c373be0, with every
-  manifest rewritten to explicit `version`/`edition`/`license` fields and source files
-  unchanged:
+- `vendor/frame-rust/`: six crates from frame-rust 2.5.0 (commit 2db4929, the last release
+  before upstream relicensed to GPL-3.0-only), with every manifest rewritten to explicit
+  `version`/`edition`/`license` fields and the local changes listed in
+  `vendor/frame-rust/ORIGIN.md`:
   - `web/` (`frame-web`): the WebView2 wallpaper host (host.rs, media_host.rs, protocol.rs,
     shim.rs, error.rs; Wallpaper Engine Web API compatibility shim; `wallpaper://` and
     `media://` schemes).
