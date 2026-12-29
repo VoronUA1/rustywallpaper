@@ -66,6 +66,7 @@ pub fn serve_local_asset(
                 .header(header::ACCEPT_RANGES, "bytes")
                 .header(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*")
                 .header(header::CACHE_CONTROL, "public, max-age=3600")
+                .header("x-content-type-options", "nosniff")
                 .body(Cow::Owned(bytes))
                 .unwrap_or_else(|_| {
                     text_response(StatusCode::INTERNAL_SERVER_ERROR, "Response error")
@@ -103,6 +104,7 @@ pub fn serve_local_asset(
         .header(header::CONTENT_LENGTH, (end - start + 1).to_string())
         .header(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*")
         .header(header::CACHE_CONTROL, "public, max-age=3600")
+        .header("x-content-type-options", "nosniff")
         .body(Cow::Owned(bytes))
         .unwrap_or_else(|_| text_response(StatusCode::INTERNAL_SERVER_ERROR, "Response error"))
 }
