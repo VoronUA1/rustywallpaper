@@ -436,6 +436,10 @@ impl TextQuadRenderer {
                     bind_group_layouts: &[Some(&bgl)],
                     immediate_size: 0,
                 });
+        // Color text can ask for additive or another hardware blend mode like any other layer.
+        let text_blend = crate::scene_renderer::blend_state_from_we(
+            crate::scene_renderer::effective_we_blending(obj.color_blend_mode, None),
+        );
         let pipeline = gpu
             .device()
             .create_render_pipeline(&wgpu::RenderPipelineDescriptor {
@@ -468,7 +472,7 @@ impl TextQuadRenderer {
                     compilation_options: wgpu::PipelineCompilationOptions::default(),
                     targets: &[Some(wgpu::ColorTargetState {
                         format: target_format,
-                        blend: Some(wgpu::BlendState::ALPHA_BLENDING),
+                        blend: Some(text_blend),
                         write_mask: wgpu::ColorWrites::ALL,
                     })],
                 }),

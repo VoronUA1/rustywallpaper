@@ -12604,7 +12604,7 @@ fn build_ndc_quad() -> [SceneVertex; 6] {
 
 /// Maps Wallpaper Engine's scene object `colorBlendMode` integer (matching `common_blending.h`)
 /// to a hardware blend mode override when non-Normal.
-fn effective_we_blending(
+pub(crate) fn effective_we_blending(
     color_blend_mode: Option<i32>,
     mat_blending: Option<&str>,
 ) -> Option<&str> {
@@ -12635,7 +12635,7 @@ fn alpha_output_mode_for_blending(blending: Option<&str>) -> i64 {
     }
 }
 
-fn blend_state_from_we(blending: Option<&str>) -> wgpu::BlendState {
+pub(crate) fn blend_state_from_we(blending: Option<&str>) -> wgpu::BlendState {
     match blending
         .unwrap_or("translucent")
         .to_ascii_lowercase()
