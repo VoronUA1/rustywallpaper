@@ -992,10 +992,11 @@ impl MusicRenderer {
 
             // Crisp cover card texture capped at 512x512 (<=1 MiB VRAM).
             let card_rgba = if src_w.max(src_h) > MAX_ART_TEXTURE_SIZE {
+                // A wide Lanczos kernel keeps thin cover art detail when the card shrinks it.
                 img.resize(
                     MAX_ART_TEXTURE_SIZE,
                     MAX_ART_TEXTURE_SIZE,
-                    FilterType::Triangle,
+                    FilterType::Lanczos3,
                 )
                 .to_rgba8()
             } else {
