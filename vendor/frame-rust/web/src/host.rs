@@ -671,6 +671,24 @@ impl WebWallpaperView {
             .evaluate_script(&js)
             .map_err(|e| WebError::WebView(e.to_string()))
     }
+
+    /// Forwards a mouse wheel turn (`delta` in notches, positive = away from the user)
+    /// to the page at monitor-local `(local_x, local_y)`.
+    pub fn forward_mouse_wheel(&self, local_x: i32, local_y: i32, delta: i32) -> Result<()> {
+        const WM_MOUSEWHEEL: u32 = 0x020A;
+        if self.has_cross_origin_iframe {
+            let wparam = ((delta as isize) << 16) as usize;
+            if self.post_native_mouse_message(WM_MOUSEWHEEL, wparam, local_x, local_y) {
+                return Ok(());
+            }
+        }
+        let js = format!(
+            "window.__frameBridge && window.__frameBridge.dispatchMouseWheel({local_x}, {local_y}, {delta});"
+        );
+        self.webview
+            .evaluate_script(&js)
+            .map_err(|e| WebError::WebView(e.to_string()))
+    }
 }
 
 /// Packs client-local `(x, y)` coordinates into Win32 `WM_MOUSE*` `LPARAM` layout (`MAKELPARAM`).

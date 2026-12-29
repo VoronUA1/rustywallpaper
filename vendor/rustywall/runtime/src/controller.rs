@@ -1895,10 +1895,16 @@ impl Controller {
             return;
         }
         self.web_mouse_at = Some(Instant::now());
+        let wheel = take_wheel_notches();
         let Some((x, y, down)) = rustywall_win::widget_providers::cursor_and_primary_button() else {
             return;
         };
         if self.web_mouse_last == Some((x, y, down)) {
+            if wheel != 0 {
+                if let Some(web) = &self.web {
+                    web.forward_mouse_wheel(x, y, wheel);
+                }
+            }
             return;
         }
         let prev_down = self.web_mouse_last.map(|m| m.2).unwrap_or(false);
@@ -1910,6 +1916,9 @@ impl Controller {
             web.forward_mouse_button(x, y, down);
         }
         web.forward_mouse_move(x, y, u8::from(down));
+        if wheel != 0 {
+            web.forward_mouse_wheel(x, y, wheel);
+        }
     }
 
     /// Re-lists bound web folders every couple of seconds so pages hear
@@ -5400,9 +5409,80 @@ impl Drop for Controller {
     }
 }
 
+static WHEEL_ACC: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(0);
+
+/// Turns accumulated raw wheel units into whole notches, keeping the remainder.
+fn take_wheel_notches() -> i32 {
+    use std::sync::atomic::Ordering;
+    let mut cur = WHEEL_ACC.load(Ordering::Acquire);
+    loop {
+        let ticks = cur / 120;
+        let rest = cur - ticks * 120;
+        match WHEEL_ACC.compare_exchange_weak(cur, rest, Ordering::AcqRel, Ordering::Acquire) {
+            Ok(_) => return ticks,
+            Err(seen) => cur = seen,
+        }
+    }
+}
+
+/// Registers the controller's hidden window for background mouse wheel input.
+fn register_wheel_input(hwnd: HWND) {
+    let dev = windows::Win32::UI::Input::RAWINPUTDEVICE {
+        usUsagePage: 0x01,
+        usUsage: 0x02,
+        dwFlags: windows::Win32::UI::Input::RIDEV_INPUTSINK,
+        hwndTarget: hwnd,
+    };
+    unsafe {
+        let _ = windows::Win32::UI::Input::RegisterRawInputDevices(
+            &[dev],
+            std::mem::size_of::<windows::Win32::UI::Input::RAWINPUTDEVICE>() as u32,
+        );
+    }
+}
+
+/// Reads the wheel delta (120 = one notch) out of a `WM_INPUT` mouse packet.
+///
+/// The packet starts with `RAWINPUTHEADER` (type, size, device handle, wparam), then for a mouse
+/// the button flags sit at byte 28 and the wheel delta at byte 30; reading those offsets keeps
+/// this independent of the windows crate's union layout.
+fn read_raw_wheel(l: LPARAM) -> Option<i32> {
+    let mut buf = [0u8; 64];
+    let mut size = buf.len() as u32;
+    let got = unsafe {
+        windows::Win32::UI::Input::GetRawInputData(
+            windows::Win32::UI::Input::HRAWINPUT(l.0 as *mut core::ffi::c_void),
+            windows::Win32::UI::Input::RID_INPUT,
+            Some(buf.as_mut_ptr().cast()),
+            &mut size,
+            std::mem::size_of::<windows::Win32::UI::Input::RAWINPUTHEADER>() as u32,
+        )
+    };
+    if got == u32::MAX || got < 32 {
+        return None;
+    }
+    // 0 = RIM_TYPEMOUSE; only mice carry a wheel.
+    if u32::from_ne_bytes([buf[0], buf[1], buf[2], buf[3]]) != 0 {
+        return None;
+    }
+    let flags = u16::from_ne_bytes([buf[28], buf[29]]);
+    if flags & 0x0400 == 0 {
+        return None;
+    }
+    Some(i32::from(i16::from_ne_bytes([buf[30], buf[31]])))
+}
+
 unsafe extern "system" fn window_proc(hwnd: HWND, message: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     if message == WM_NCCREATE {
+        register_wheel_input(hwnd);
         return LRESULT(1);
+    }
+    if message == 0x00FF {
+        // WM_INPUT: a background mouse wheel turn, forwarded to web wallpapers.
+        if let Some(delta) = read_raw_wheel(l) {
+            WHEEL_ACC.fetch_add(delta, std::sync::atomic::Ordering::AcqRel);
+        }
+        return LRESULT(0);
     }
     if message == WM_NCDESTROY {
         return LRESULT(0);
