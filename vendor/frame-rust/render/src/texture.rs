@@ -275,6 +275,14 @@ impl GpuTexture {
         let bc_ok = gpu.supports_bc_compression();
         let mip_w = mip.width.max(1);
         let mip_h = mip.height.max(1);
+        // A file asking for a texture bigger than the device allows would fail inside the
+        // driver; refuse it as a normal load error so the layer can be skipped instead.
+        let limit = gpu.device().limits().max_texture_dimension_2d;
+        if mip_w > limit || mip_h > limit {
+            return Err(RenderError::TextureUpload(format!(
+                "`{label}` is {mip_w}x{mip_h}, over the GPU texture limit of {limit}"
+            )));
+        }
         let img_w = tex.header.image_width.clamp(1, mip_w);
         let img_h = tex.header.image_height.clamp(1, mip_h);
 
