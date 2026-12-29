@@ -6,7 +6,7 @@ use std::fs;
 use std::io::{Read, Seek, SeekFrom};
 use std::path::{Component, Path, PathBuf};
 
-use wry::http::{Request, Response, StatusCode, header};
+use wry::http::{Method, Request, Response, StatusCode, header};
 
 /// Custom URI scheme registered with WebView2 (`https://frame.localhost/...`).
 pub const WALLPAPER_PROTOCOL_SCHEME: &str = "frame";
@@ -53,6 +53,22 @@ pub fn serve_local_asset(
     }
     let total = meta.len();
     let mime = guess_mime_type(&safe_path);
+
+    // Range and media probes send HEAD first; answer the headers without reading the body.
+    if request.method() == Method::HEAD {
+        return Response::builder()
+            .status(StatusCode::OK)
+            .header(header::CONTENT_TYPE, mime)
+            .header(header::CONTENT_LENGTH, total.to_string())
+            .header(header::ACCEPT_RANGES, "bytes")
+            .header(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*")
+            .header(header::CACHE_CONTROL, "public, max-age=3600")
+            .header("x-content-type-options", "nosniff")
+            .body(Cow::Owned(Vec::new()))
+            .unwrap_or_else(|_| {
+                text_response(StatusCode::INTERNAL_SERVER_ERROR, "Response error")
+            });
+    }
 
     let range_header = request
         .headers()
@@ -342,6 +358,24 @@ mod tests {
         assert!(outside.is_none());
         let sneaky = canonical_asset_path(&root, &root.join("..").join("secret.txt"));
         assert!(sneaky.is_none());
+        let _ = fs::remove_dir_all(&base);
+    }
+
+    #[test]
+    fn head_requests_return_headers_without_a_body() {
+        let base = std::env::temp_dir().join("frame-web-head-test");
+        let _ = fs::remove_dir_all(&base);
+        fs::create_dir_all(&base).unwrap();
+        fs::write(base.join("page.html"), b"hello head").unwrap();
+        let req = Request::builder()
+            .method("HEAD")
+            .uri("/page.html")
+            .body(Vec::new())
+            .unwrap();
+        let res = serve_local_asset(&base, &req);
+        assert_eq!(res.status(), StatusCode::OK);
+        assert_eq!(res.headers().get(header::CONTENT_LENGTH).unwrap(), "10");
+        assert!(res.body().is_empty());
         let _ = fs::remove_dir_all(&base);
     }
 }
