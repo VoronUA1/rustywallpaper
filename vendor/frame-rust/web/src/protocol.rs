@@ -42,6 +42,9 @@ pub fn serve_local_asset(
     let Some(safe_path) = resolve_safe_path(root_dir, rel) else {
         return text_response(StatusCode::FORBIDDEN, "Forbidden path");
     };
+    let Some(safe_path) = canonical_asset_path(root_dir, &safe_path) else {
+        return text_response(StatusCode::FORBIDDEN, "Forbidden path");
+    };
     let Ok(meta) = fs::metadata(&safe_path) else {
         return text_response(StatusCode::NOT_FOUND, "Not found");
     };
@@ -151,6 +154,15 @@ fn text_response(status: StatusCode, body: &'static str) -> Response<Cow<'static
 
 /// Resolves `relative` under `root_dir`, rejecting any `..`, drive prefix, or root component.
 #[must_use]
+/// Resolves `candidate` to its real location and returns it only when it still lives under
+/// `root_dir` after following links. Keeps a symlink or junction inside a wallpaper folder from
+/// serving files elsewhere on the machine.
+pub fn canonical_asset_path(root_dir: &Path, candidate: &Path) -> Option<PathBuf> {
+    let root = fs::canonicalize(root_dir).ok()?;
+    let real = fs::canonicalize(candidate).ok()?;
+    real.starts_with(&root).then_some(real)
+}
+
 pub fn resolve_safe_path(root_dir: &Path, relative: &str) -> Option<PathBuf> {
     let mut clean = PathBuf::new();
     for comp in Path::new(relative).components() {
@@ -311,5 +323,23 @@ mod tests {
         assert_eq!(resp.status(), StatusCode::RANGE_NOT_SATISFIABLE);
         assert_eq!(resp.headers()[header::CONTENT_RANGE], "bytes */10");
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn canonical_asset_path_rejects_files_outside_the_root() {
+        let base = std::env::temp_dir().join("frame-web-bound-test");
+        let _ = fs::remove_dir_all(&base);
+        let root = base.join("wall");
+        fs::create_dir_all(&root).unwrap();
+        fs::write(root.join("page.html"), b"ok").unwrap();
+        fs::write(base.join("secret.txt"), b"no").unwrap();
+
+        let inside = canonical_asset_path(&root, &root.join("page.html"));
+        assert!(inside.is_some());
+        let outside = canonical_asset_path(&root, &base.join("secret.txt"));
+        assert!(outside.is_none());
+        let sneaky = canonical_asset_path(&root, &root.join("..").join("secret.txt"));
+        assert!(sneaky.is_none());
+        let _ = fs::remove_dir_all(&base);
     }
 }
