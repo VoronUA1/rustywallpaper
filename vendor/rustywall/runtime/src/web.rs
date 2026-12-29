@@ -309,6 +309,17 @@ impl WebSession {
         }
         false
     }
+
+    /// Sends a mouse wheel turn at desktop point `(x, y)` to the view under it.
+    pub(crate) fn forward_mouse_wheel(&self, x: i32, y: i32, delta: i32) -> bool {
+        for (view, r) in self.views.iter().zip(&self.rects) {
+            if x >= r.0 && x < r.2 && y >= r.1 && y < r.3 {
+                let _ = view.forward_mouse_wheel(x - r.0, y - r.1, delta);
+                return true;
+            }
+        }
+        false
+    }
 }
 
 /// Full paths of a folder's files (sorted, capped for IPC cost).

@@ -206,6 +206,7 @@ pub fn build_preload_shim_js_with_options(
     initialDelivered: false,
     hasMouseMoveListener: false,
     hasMouseButtonListener: false,
+    hasWheelListener: false,
     lastMouseTarget: null,
     lastButtonTarget: null,
     paused: false,
@@ -367,6 +368,8 @@ pub fn build_preload_shim_js_with_options(
         if (this && this !== window && this !== document && this.nodeType === 1) {{
           state.lastButtonTarget = this;
         }}
+      }} else if (type === "wheel") {{
+        state.hasWheelListener = true;
       }}
       return origAdd.call(this, type, listener, options);
     }};
@@ -734,6 +737,27 @@ pub fn build_preload_shim_js_with_options(
           clientY: clientY,
         }}));
       }}
+    }},
+    dispatchMouseWheel: function(physX, physY, delta) {{
+      const hasInline = typeof window.onwheel === "function"
+        || typeof document.onwheel === "function"
+        || (document.body && typeof document.body.onwheel === "function");
+      if (!state.hasWheelListener && !hasInline) {{
+        return;
+      }}
+      const clientX = physX / __nativeDpr;
+      const clientY = physY / __nativeDpr;
+      const target = (state.lastMouseTarget && state.lastMouseTarget.isConnected)
+        ? state.lastMouseTarget
+        : (document.querySelector("canvas") || document.body || document);
+      target.dispatchEvent(new WheelEvent("wheel", {{
+        bubbles: true,
+        cancelable: true,
+        deltaY: -(Number(delta) || 0) * 100,
+        deltaMode: 0,
+        clientX: clientX,
+        clientY: clientY,
+      }}));
     }},
   }};
 
