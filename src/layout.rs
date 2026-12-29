@@ -1,5 +1,5 @@
 //! The layout geometry the RustyWallpaper studio draws with, kept unmodified from the
-//! vendored engine source (`crates/litewall-ui/src/layout.rs`).
+//! vendored engine source (`crates/rustywall-ui/src/layout.rs`).
 //! Pure DIP geometry: no HWND, settings, IPC or library operations.
 
 use crate::social_links::{SocialLinks, WallpaperSources};

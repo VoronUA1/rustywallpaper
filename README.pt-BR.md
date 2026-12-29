@@ -277,7 +277,7 @@ Cena Wallpaper Engine real: "Stray Feline" (Workshop 3085606089: 13 camadas, 2 e
 | Caminho | O que isso contém |
 |---|---|
 | `src/` | O estúdio: a janela GPUI (`studio.rs`), páginas e controles (`ui/`), as 12 traduções de UI (`i18n.rs`, `i18n/`), o leitor `look.json` e o cliente do mecanismo |
-| `vendor/litewall/` | O mecanismo: controlador `runtime/`, regras compartilhadas `core/` (ajustar, pausar, listas de reprodução, widgets), host e sondas de desktop `win/`, decodificador `media/` Media Foundation e apresentador D3D11 |
+| `vendor/rustywall/` | O mecanismo: controlador `runtime/`, regras compartilhadas `core/` (ajustar, pausar, listas de reprodução, widgets), host e sondas de desktop `win/`, decodificador `media/` Media Foundation e apresentador D3D11 |
 | `vendor/frame-rust/` | Caixas vendidas para cenas e papéis de parede da web: `scene`, `render`, `script`, `audio`, `pkg`, `web` |
 | `tools/`, `installer/` | `package_addon.py` cria o zip de lançamento; `make_installer.py` e `rustywallpaper.iss` criam o exe de configuração |
 | `release/identity.json` | URLs de repositório e verificação de atualização compilados no mecanismo |

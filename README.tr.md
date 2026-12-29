@@ -277,7 +277,7 @@ Gerçek Wallpaper Engine sahnesi: "Başıboş Kedi" (Atölye 3085606089: 13 katm
 | Yol | Ne tutar |
 |---|---|
 | `src/` | Stüdyo: GPUI penceresi (`studio.rs`), sayfalar ve kontroller (`ui/`), 12 kullanıcı arayüzü çevirisi (`i18n.rs`, `i18n/`), `look.json` okuyucu ve motor istemcisi |
-| `vendor/litewall/` | Motor: `runtime/` denetleyici, `core/` paylaşılan kurallar (sığdır, duraklat, çalma listeleri, widget'lar), `win/` masaüstü ana bilgisayarı ve probları, `media/` Media Foundation kod çözücüsü ve D3D11 sunucusu |
+| `vendor/rustywall/` | Motor: `runtime/` denetleyici, `core/` paylaşılan kurallar (sığdır, duraklat, çalma listeleri, widget'lar), `win/` masaüstü ana bilgisayarı ve probları, `media/` Media Foundation kod çözücüsü ve D3D11 sunucusu |
 | `vendor/frame-rust/` | Sahneler ve web duvar kağıtları için satılan kasalar: `scene`, `render`, `script`, `audio`, `pkg`, `web` |
 | `tools/`, `installer/` | `package_addon.py` yayın zip'ini oluşturur; `make_installer.py` ve `rustywallpaper.iss` kurulum exe'sini oluşturur |
 | `release/identity.json` | Motorda derlenen depo ve güncelleme kontrolü URL'leri |

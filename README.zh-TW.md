@@ -277,7 +277,7 @@
 | 小路 | 它包含什麼 |
 |---|---|
 | `src/` | 工作室：GPUI 視窗 (`studio.rs`)、頁面和控制 (`ui/`)、12 個 UI 翻譯（`i18n.rs`、`i18n/`）、`look.json` 讀取器和引擎用戶端 |
-| `vendor/litewall/` | 引擎：`runtime/` 控制器、`core/` 共用規則（適用、暫停、播放清單、小工具）、`win/` 桌上型主機和探針、`media/` Media Foundation 解碼器和 D3D11 示範器 |
+| `vendor/rustywall/` | 引擎：`runtime/` 控制器、`core/` 共用規則（適用、暫停、播放清單、小工具）、`win/` 桌上型主機和探針、`media/` Media Foundation 解碼器和 D3D11 示範器 |
 | `vendor/frame-rust/` | 場景與網頁桌布的供應箱：`scene`、`render`、`script`、`audio`、`pkg`、`web` |
 | `tools/`、`installer/` | `package_addon.py` 建置發布 zip; `make_installer.py` 和 `rustywallpaper.iss` 建置安裝 exe |
 | `release/identity.json` | 儲存庫和更新檢查 URL 編譯到引擎中 |

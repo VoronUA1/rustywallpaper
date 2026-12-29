@@ -2,7 +2,7 @@
 //! a helper that runs after this process exits.
 //!
 //! - Version comparison + manifest fetching + throttling already live in
-//!   `litewall_win::updates` / `litewall_core::updates` (vendored engine).
+//!   `rustywall_win::updates` / `rustywall_core::updates` (vendored engine).
 //!   This module is the studio-facing wrapper: it runs the check off the
 //!   UI thread and reports a plain result, and it reads the x64 zip asset
 //!   (download URL, GitHub-recorded sha256, size) out of the same release
@@ -68,13 +68,13 @@ const WHEEL_CLEARED_IN: &str = "0.6.1";
 /// never shows the prompt, and neither does a relaunch of the same build.
 #[must_use]
 pub fn wheel_notice_for(last: &str, current: &str) -> bool {
-    let Some(previous) = litewall_core::updates::parse_semver(last) else {
+    let Some(previous) = rustywall_core::updates::parse_semver(last) else {
         return false;
     };
-    let Some(now) = litewall_core::updates::parse_semver(current) else {
+    let Some(now) = rustywall_core::updates::parse_semver(current) else {
         return false;
     };
-    let Some(cleared) = litewall_core::updates::parse_semver(WHEEL_CLEARED_IN) else {
+    let Some(cleared) = rustywall_core::updates::parse_semver(WHEEL_CLEARED_IN) else {
         return false;
     };
     previous != now && previous < cleared
@@ -85,7 +85,7 @@ pub fn wheel_notice_for(last: &str, current: &str) -> bool {
 #[must_use]
 pub fn check_now() -> UpdateCheck {
     let current = CURRENT_VERSION.to_string();
-    let (url, allow_http) = litewall_win::updates::resolve_endpoint();
+    let (url, allow_http) = rustywall_win::updates::resolve_endpoint();
     if url.is_empty() {
         return UpdateCheck::NotConfigured;
     }
@@ -95,9 +95,9 @@ pub fn check_now() -> UpdateCheck {
 /// Pure core of the check (given an endpoint), split out for tests.
 #[must_use]
 pub fn update_check_with(url: &str, allow_http: bool, current: String) -> UpdateCheck {
-    match litewall_win::updates::fetch_manifest(url, allow_http, 5_000) {
-        Ok(body) => match litewall_core::updates::parse_release_manifest(&body) {
-            Some(info) if litewall_core::updates::is_newer(&current, &info.version) => {
+    match rustywall_win::updates::fetch_manifest(url, allow_http, 5_000) {
+        Ok(body) => match rustywall_core::updates::parse_release_manifest(&body) {
+            Some(info) if rustywall_core::updates::is_newer(&current, &info.version) => {
                 let asset = zip_asset_from(&body, &info.version, allow_http);
                 UpdateCheck::Available {
                     current,
@@ -159,7 +159,7 @@ pub fn is_rustyfiles_copy() -> bool {
 /// its download URL, GitHub-recorded sha256 digest and size.
 #[must_use]
 pub fn zip_asset_from(body: &str, version: &str, allow_http: bool) -> Option<UpdateAsset> {
-    let doc = litewall_core::json::Json::parse(body).ok()?;
+    let doc = rustywall_core::json::Json::parse(body).ok()?;
     let want = format!("rustywallpaper-{version}-x64.zip");
     for asset in doc.array_field("assets")? {
         let Some(name) = asset.str_field("name") else {
@@ -255,7 +255,7 @@ fn log_line_to(path: &Path, line: &str) {
         let _ = writeln!(
             file,
             "{} {}",
-            litewall_win::updates::current_unix_secs(),
+            rustywall_win::updates::current_unix_secs(),
             line.replace(['\r', '\n'], " ")
         );
     }
@@ -430,7 +430,7 @@ pub fn stage_update(
     work_root: &Path,
     log: &Path,
 ) -> Result<PathBuf, String> {
-    let (_, allow_http) = litewall_win::updates::resolve_endpoint();
+    let (_, allow_http) = rustywall_win::updates::resolve_endpoint();
     let work = work_root.join(version);
     std::fs::create_dir_all(&work).map_err(|e| format!("cannot create the update folder ({e})"))?;
     let zip = work.join(&asset.name);
@@ -676,7 +676,7 @@ mod tests {
         // The update URL override is what lets a local http:// download pass.
         unsafe {
             std::env::set_var(
-                "LITEWALLPAPER_UPDATE_URL",
+                "RUSTYWALLPAPER_UPDATE_URL",
                 format!("http://127.0.0.1:{port}/latest.json"),
             );
         }
@@ -694,7 +694,7 @@ mod tests {
         assert!(err.contains("checksum"), "wrong digest message: {err}");
         assert!(!work.join("bad").join("9.9.9").join("apply-update.ps1").exists());
         unsafe {
-            std::env::remove_var("LITEWALLPAPER_UPDATE_URL");
+            std::env::remove_var("RUSTYWALLPAPER_UPDATE_URL");
         }
         let _ = server.join();
 

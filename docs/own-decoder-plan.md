@@ -34,7 +34,7 @@ decoder memory floor is MF tax, not codec buffers:
 
 Not writing a codec from scratch — embedding FFmpeg's demuxer+decoder
 (`libavformat`/`libavcodec`) with D3D11VA hardware frames, behind the
-existing producer/presenter seam (`vendor/litewall/media`).
+existing producer/presenter seam (`vendor/rustywall/media`).
 
 - Crate: `ffmpeg-next` (ffmpeg-sys-next). Build risk is real: static
   linking on Windows/MSVC is the known pain point (rust-lang/cargo#13389,

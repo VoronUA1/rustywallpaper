@@ -1,6 +1,6 @@
 //! The engine link. `rustywallpaper-engine.exe` is the engine runtime
-//! (`vendor/litewall/runtime`). The studio talks to the resident runtime over its command
-//! pipe directly (`litewall_win::ipc::send_command`) — no process spawn per action; only
+//! (`vendor/rustywall/runtime`). The studio talks to the resident runtime over its command
+//! pipe directly (`rustywall_win::ipc::send_command`) — no process spawn per action; only
 //! when nothing is running does it start the exe (the CLI becomes the resident runtime).
 //!
 //! Verbs used here: `--set-video <path> --poster <png> --fit <fit> --settings-file <json>`,
@@ -29,7 +29,7 @@ pub fn engine_path() -> Option<PathBuf> {
 /// Has the engine draw one frame of a shader file into `png`. False when it could not.
 pub fn shader_preview(shader: &Path, png: &Path) -> bool {
     engine_path().is_some_and(|exe| {
-        litewall_win::process::run_limited(
+        rustywall_win::process::run_limited(
             Command::new(exe).arg("--shader-preview").args([shader, png]),
             Duration::from_secs(15),
             2 << 30,
@@ -40,18 +40,18 @@ pub fn shader_preview(shader: &Path, png: &Path) -> bool {
 
 /// The studio's IPC identity for the resident runtime (same `local_identity()` the runtime
 /// CLI uses: Local\RustyWallpaper-<sid>-<session>).
-fn identity() -> Option<&'static litewall_win::ipc::Identity> {
-    static ID: std::sync::OnceLock<Option<litewall_win::ipc::Identity>> =
+fn identity() -> Option<&'static rustywall_win::ipc::Identity> {
+    static ID: std::sync::OnceLock<Option<rustywall_win::ipc::Identity>> =
         std::sync::OnceLock::new();
-    ID.get_or_init(|| litewall_win::ipc::local_identity().ok())
+    ID.get_or_init(|| rustywall_win::ipc::local_identity().ok())
         .as_ref()
 }
 
 /// Translates the studio's CLI-shaped arguments into the runtime's command document, for the
 /// in-process pipe fast path (no process spawn per action — the spawn alone was ~18 ms).
-fn command_for(args: &[&str]) -> Option<litewall_core::config::Command> {
-    use litewall_core::config::Command;
-    use litewall_core::settings::PlaybackSettings;
+fn command_for(args: &[&str]) -> Option<rustywall_core::config::Command> {
+    use rustywall_core::config::Command;
+    use rustywall_core::settings::PlaybackSettings;
     let mut cmd = Command::default();
     match args.first().copied()? {
         "--status" => cmd.verb = "status".into(),
@@ -84,13 +84,13 @@ fn command_for(args: &[&str]) -> Option<litewall_core::config::Command> {
             cmd.verb = args[0].trim_start_matches('-').to_string();
             if let Some(pos) = args.iter().position(|a| *a == "--payload-file") {
                 let text = std::fs::read_to_string(args.get(pos + 1)?).ok()?;
-                cmd.payload = litewall_core::Json::parse(&text).ok()?;
+                cmd.payload = rustywall_core::Json::parse(&text).ok()?;
             }
         }
         "--assign-file" => {
             cmd.verb = "assign".into();
             let text = std::fs::read_to_string(args.get(1)?).ok()?;
-            let json = litewall_core::Json::parse(&text).ok()?;
+            let json = rustywall_core::Json::parse(&text).ok()?;
             cmd.monitor_mode = args
                 .iter()
                 .position(|a| *a == "--monitor-mode")
@@ -98,7 +98,7 @@ fn command_for(args: &[&str]) -> Option<litewall_core::config::Command> {
                 .unwrap_or_default();
             for item in json.as_array()? {
                 cmd.assignments
-                    .push(litewall_core::config::OutputAssignment::parse(item).ok()?);
+                    .push(rustywall_core::config::OutputAssignment::parse(item).ok()?);
             }
             if cmd.assignments.is_empty() {
                 return None;
@@ -124,7 +124,7 @@ fn command_for(args: &[&str]) -> Option<litewall_core::config::Command> {
                     }
                     "--settings-file" => {
                         let text = std::fs::read_to_string(args.get(i + 1)?).ok()?;
-                        let json = litewall_core::Json::parse(&text).ok()?;
+                        let json = rustywall_core::Json::parse(&text).ok()?;
                         cmd.settings = PlaybackSettings::parse(&json).ok()?;
                         i += 2;
                     }
@@ -185,8 +185,8 @@ fn needs_boot(verb: &str) -> bool {
 }
 
 /// Direct pipe call into the resident runtime.
-fn send_direct(id: &litewall_win::ipc::Identity, cmd: &litewall_core::config::Command) -> Result<Value, String> {
-    let response = litewall_win::ipc::send_command(id, cmd).map_err(|e| e.to_string())?;
+fn send_direct(id: &rustywall_win::ipc::Identity, cmd: &rustywall_core::config::Command) -> Result<Value, String> {
+    let response = rustywall_win::ipc::send_command(id, cmd).map_err(|e| e.to_string())?;
     let value: Value = serde_json::from_str(&response.dump()).map_err(|e| e.to_string())?;
     if value.get("ok").and_then(Value::as_bool) == Some(false) {
         let err = value
@@ -209,7 +209,7 @@ pub fn call(args: &[&str]) -> Result<Value, String> {
     let Some(id) = identity() else {
         return Err("engine identity unavailable".to_string());
     };
-    if litewall_win::ipc::pipe_present(id) {
+    if rustywall_win::ipc::pipe_present(id) {
         return send_direct(id, &cmd);
     }
     let exe = engine_path()
@@ -253,11 +253,11 @@ pub fn call(args: &[&str]) -> Result<Value, String> {
         if matches!(spawned.try_wait(), Ok(Some(_))) {
             return Err("engine did not come up".to_string());
         }
-        if litewall_win::ipc::pipe_present(id) {
+        if rustywall_win::ipc::pipe_present(id) {
             if needs_boot {
                 return send_direct(id, &cmd);
             }
-            let mut status = litewall_core::config::Command::default();
+            let mut status = rustywall_core::config::Command::default();
             status.verb = "status".into();
             return send_direct(id, &status);
         }
@@ -446,7 +446,7 @@ pub fn status() -> Option<Now> {
 /// caller (the tray menu) that just wants to know whether something plays right now.
 pub fn status_live() -> Option<Now> {
     let id = identity()?;
-    if !litewall_win::ipc::pipe_present(id) {
+    if !rustywall_win::ipc::pipe_present(id) {
         return None;
     }
     status()

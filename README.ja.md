@@ -277,7 +277,7 @@
 | パス | 保持しているもの |
 |---|---|
 | `src/` | スタジオ: GPUI ウィンドウ (`studio.rs`)、ページとコントロール (`ui/`)、12 の UI 変換 (`i18n.rs`、`i18n/`)、`look.json` リーダー、エンジン クライアント |
-| `vendor/litewall/` | エンジン: `runtime/` コントローラー、`core/` 共有ルール (フィット、一時停止、プレイリスト、ウィジェット)、`win/` デスクトップ ホストおよびプローブ、`media/` Media Foundation デコーダーおよび D3D11 プレゼンター |
+| `vendor/rustywall/` | エンジン: `runtime/` コントローラー、`core/` 共有ルール (フィット、一時停止、プレイリスト、ウィジェット)、`win/` デスクトップ ホストおよびプローブ、`media/` Media Foundation デコーダーおよび D3D11 プレゼンター |
 | `vendor/frame-rust/` | シーンとウェブ壁紙用のベンダー提供クレート: `scene`、`render`、`script`、`audio`、`pkg`、`web` |
 | `tools/`、`installer/` | `package_addon.py` はリリース zip をビルドします。 `make_installer.py` および `rustywallpaper.iss` はセットアップ exe をビルドします |
 | `release/identity.json` | エンジンにコンパイルされたリポジトリと更新チェック URL |

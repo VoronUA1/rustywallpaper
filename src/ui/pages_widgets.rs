@@ -40,19 +40,19 @@ fn image_dims(path: &std::path::Path) -> Option<(u32, u32)> {
 /// using the engine's own preview renderer — the same code the desktop
 /// renders with, so the studio thumbnail matches what you'll get.
 /// Returns the PNG path (cached next to the other state files).
-fn widget_preview_png(key: &str, entry: &litewall_core::widgets::WidgetCatalogEntry, inst: Option<&litewall_core::widgets::WidgetInstance>) -> Option<std::path::PathBuf> {
-    let still = litewall_win::widgets::render_widget_preview_still(entry, inst)?;
+fn widget_preview_png(key: &str, entry: &rustywall_core::widgets::WidgetCatalogEntry, inst: Option<&rustywall_core::widgets::WidgetInstance>) -> Option<std::path::PathBuf> {
+    let still = rustywall_win::widgets::render_widget_preview_still(entry, inst)?;
     let dir = state::dir().join("widget-previews");
     std::fs::create_dir_all(&dir).ok()?;
     let path = dir.join(format!("{key}.png"));
-    litewall_win::imaging::save_png_from_bgra(&still.pixels, still.width, still.height, &path, 480, 480).ok()?;
+    rustywall_win::imaging::save_png_from_bgra(&still.pixels, still.width, still.height, &path, 480, 480).ok()?;
     Some(path)
 }
 
 /// Where each catalogue preview is kept, with its size when it is there already.
 fn catalog_preview_files() -> std::collections::HashMap<&'static str, (std::path::PathBuf, Option<(u32, u32)>)> {
     let dir = state::dir().join("widget-previews");
-    litewall_core::widgets::WIDGET_CATALOG
+    rustywall_core::widgets::WIDGET_CATALOG
         .iter()
         .map(|entry| {
             let path = dir.join(format!("{}.png", entry.slug));
@@ -74,7 +74,7 @@ fn draw_catalog_previews() {
     let stamp = state::dir().join("widget-previews").join("made-by.txt");
     let kept = std::fs::read_to_string(&stamp).is_ok_and(|text| text == made_by);
     let mut complete = true;
-    for entry in litewall_core::widgets::WIDGET_CATALOG {
+    for entry in rustywall_core::widgets::WIDGET_CATALOG {
         let path = stamp.with_file_name(format!("{}.png", entry.slug));
         if !(kept && path.is_file()) {
             complete &= widget_preview_png(entry.slug, entry, None).is_some();
@@ -83,14 +83,14 @@ fn draw_catalog_previews() {
     if complete && !kept {
         let _ = std::fs::write(&stamp, made_by);
     }
-    litewall_win::widgets::release_widget_preview_canvas();
+    rustywall_win::widgets::release_widget_preview_canvas();
 }
 
 /// The widget's native render size in px at its chosen scale — the big
 /// preview must show the widget at print size, not thumbnailed down.
 pub(crate) fn widget_native_px(
-    entry: &litewall_core::widgets::WidgetCatalogEntry,
-    inst: &litewall_core::widgets::WidgetInstance,
+    entry: &rustywall_core::widgets::WidgetCatalogEntry,
+    inst: &rustywall_core::widgets::WidgetInstance,
 ) -> (u32, u32) {
     let (w, h) = inst.scaled_size();
     let _ = entry;
@@ -102,14 +102,14 @@ pub(crate) fn widget_native_px(
 /// Falls back to a capped-downscale save when the native canvas fails.
 pub(crate) fn widget_preview_png_hires(
     key: &str,
-    entry: &litewall_core::widgets::WidgetCatalogEntry,
-    inst: Option<&litewall_core::widgets::WidgetInstance>,
+    entry: &rustywall_core::widgets::WidgetCatalogEntry,
+    inst: Option<&rustywall_core::widgets::WidgetInstance>,
 ) -> Option<std::path::PathBuf> {
     let dir = state::dir().join("widget-previews");
     std::fs::create_dir_all(&dir).ok()?;
     let path = dir.join(format!("{key}-hires.png"));
-    if let Some(still) = litewall_win::widgets::render_widget_preview_still(entry, inst) {
-        if litewall_win::imaging::save_png_from_bgra(
+    if let Some(still) = rustywall_win::widgets::render_widget_preview_still(entry, inst) {
+        if rustywall_win::imaging::save_png_from_bgra(
             &still.pixels,
             still.width,
             still.height,
@@ -130,7 +130,7 @@ pub(crate) fn widget_preview_png_hires(
 /// renderer is pure D2D over BGRA pixels, tens of ms).
 pub(crate) fn widget_catalog_preview(
     previews: &mut std::collections::HashMap<String, std::path::PathBuf>,
-    entry: &litewall_core::widgets::WidgetCatalogEntry,
+    entry: &rustywall_core::widgets::WidgetCatalogEntry,
 ) -> Option<std::path::PathBuf> {
     if let Some(p) = previews.get(entry.slug) {
         if p.is_file() {
@@ -144,7 +144,7 @@ pub(crate) fn widget_catalog_preview(
 
 /// Every field the preview renderer reads, as one string: any edit
 /// changes it and so changes the preview's content-hashed file name.
-fn widget_look_stamp(w: &litewall_core::widgets::WidgetInstance) -> String {
+fn widget_look_stamp(w: &rustywall_core::widgets::WidgetInstance) -> String {
     format!(
         "{}|{}|{}|{}|{}|{}|{}|{}",
         w.uid, w.kind, w.surface, w.accent_rgb, w.text_mode, w.scale_pct, w.opacity_pct, w.param
@@ -172,11 +172,11 @@ impl Studio {
     /// Render is spawned once per look; the map entry lands next notify.
     pub(crate) fn widget_instance_preview(
         &mut self,
-        w: &litewall_core::widgets::WidgetInstance,
+        w: &rustywall_core::widgets::WidgetInstance,
         cx: &mut Context<Self>,
     ) -> Option<std::path::PathBuf> {
         let map_key = format!("sel-{}-hires", w.uid);
-        let Some(entry) = litewall_core::widgets::find_catalog(&w.kind) else {
+        let Some(entry) = rustywall_core::widgets::find_catalog(&w.kind) else {
             return None;
         };
         let stamp = widget_look_stamp(w);
@@ -191,7 +191,7 @@ impl Studio {
                     .background_executor()
                     .spawn(async move {
                         let path = widget_preview_png_hires(&key, entry, Some(&w2));
-                        litewall_win::widgets::release_widget_preview_canvas();
+                        rustywall_win::widgets::release_widget_preview_canvas();
                         path
                     })
                     .await;
@@ -443,7 +443,7 @@ impl Studio {
                 .filter(|s| !s.is_empty())
                 .cloned()
                 .unwrap_or_else(|| {
-                    litewall_core::widgets::find_catalog(&kind)
+                    rustywall_core::widgets::find_catalog(&kind)
                         .map(|e| crate::i18n::t(e.name).to_string())
                         .unwrap_or_else(|| kind.clone())
                 });
@@ -733,7 +733,7 @@ impl Studio {
 
         left_kids.push(
             Self::card_button(&p, "wgt-starter", "Add starter pack".into(), cx, |this, cx| {
-                let pack = litewall_core::widgets::WidgetsSettings::starter_pack(1920, 1080);
+                let pack = rustywall_core::widgets::WidgetsSettings::starter_pack(1920, 1080);
                 let mut born: Vec<String> = Vec::new();
                 if let Some(c) = this.widgets_cfg.as_mut() {
                     c.enabled = true;
@@ -764,7 +764,7 @@ impl Studio {
             })
             .detach();
         }
-        for entry in litewall_core::widgets::WIDGET_CATALOG {
+        for entry in rustywall_core::widgets::WIDGET_CATALOG {
             let slug = entry.slug.to_string();
             let name = entry.name.to_string();
             let summary = entry.summary.to_string();
@@ -840,7 +840,7 @@ impl Studio {
                     )
                     .child(div().text_color(muted).child(glyph('\u{E710}', 12., muted)))
                     .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
-                        let Some(entry) = litewall_core::widgets::find_catalog(&slug) else { return };
+                        let Some(entry) = rustywall_core::widgets::find_catalog(&slug) else { return };
                         let mut new_uid: Option<String> = None;
                         if let Some(c) = this.widgets_cfg.as_mut() {
                             let uid = c.next_uid(entry.slug);
@@ -850,7 +850,7 @@ impl Studio {
                                 1920,
                                 1080,
                             );
-                            c.widgets.push(litewall_core::widgets::WidgetInstance::from_catalog(
+                            c.widgets.push(rustywall_core::widgets::WidgetInstance::from_catalog(
                                 entry,
                                 uid.clone(),
                                 x,
@@ -945,7 +945,7 @@ impl Studio {
                                     .justify_center()
                                     .text_sm()
                                     .text_color(muted)
-                                    .child(litewall_core::widgets::find_catalog(&w.kind).map(|e| crate::i18n::t(e.name).to_string()).unwrap_or_else(|| w.kind.clone()))
+                                    .child(rustywall_core::widgets::find_catalog(&w.kind).map(|e| crate::i18n::t(e.name).to_string()).unwrap_or_else(|| w.kind.clone()))
                                     .into_any_element(),
                             ),
                         }
@@ -976,7 +976,7 @@ impl Studio {
                     }
                 }
                 Some(w) => {
-                    let entry = litewall_core::widgets::find_catalog(&w.kind);
+                    let entry = rustywall_core::widgets::find_catalog(&w.kind);
                     let hires_path = self.widget_instance_preview(w, cx);
                     let (nw, nh) = entry
                         .map(|e| widget_native_px(e, w))
@@ -988,7 +988,7 @@ impl Studio {
                         .filter(|s| !s.is_empty())
                         .cloned()
                         .unwrap_or_else(|| {
-                            litewall_core::widgets::find_catalog(&w.kind)
+                            rustywall_core::widgets::find_catalog(&w.kind)
                                 .map(|e| crate::i18n::t(e.name).to_string())
                                 .unwrap_or_else(|| w.kind.clone())
                         });
@@ -1069,7 +1069,7 @@ impl Studio {
                     }
                     // A delete here too, same one-click as the row X.
                     let uid_del = w.uid.clone();
-                    let del_name = litewall_core::widgets::find_catalog(&w.kind)
+                    let del_name = rustywall_core::widgets::find_catalog(&w.kind)
                         .map(|e| crate::i18n::t(e.name).to_string())
                         .unwrap_or_else(|| w.kind.clone());
                         pk.push(
@@ -1203,7 +1203,7 @@ impl Studio {
                         .filter(|s| !s.is_empty())
                         .cloned()
                         .unwrap_or_else(|| {
-                            litewall_core::widgets::find_catalog(&w.kind)
+                            rustywall_core::widgets::find_catalog(&w.kind)
                                 .map(|e| crate::i18n::t(e.name).to_string())
                                 .unwrap_or_else(|| w.kind.clone())
                         });
@@ -1230,7 +1230,7 @@ impl Studio {
                                                         " · {name}",
                                                         &[(
                                                             "name",
-                                                            litewall_core::widgets::find_catalog(&w.kind)
+                                                            rustywall_core::widgets::find_catalog(&w.kind)
                                                                 .map(|e| crate::i18n::t(e.name).to_string())
                                                                 .unwrap_or_else(|| w.kind.clone()),
                                                         )],
@@ -1368,7 +1368,7 @@ impl Studio {
                     h_flex().flex_wrap().gap_1().children(mon_btns).into_any_element(),
                 ));
                 let mut surf_row: Vec<AnyElement> = Vec::new();
-                for (id, label) in litewall_core::widgets::WIDGET_SURFACES {
+                for (id, label) in rustywall_core::widgets::WIDGET_SURFACES {
                     let id_s = id.to_string();
                     let on = w.surface == id_s;
                     let uid = w.uid.clone();
@@ -1411,7 +1411,7 @@ impl Studio {
                 ));
 
                 let mut acc_row: Vec<AnyElement> = Vec::new();
-                for (label, rgb) in litewall_core::widgets::WIDGET_ACCENT_PRESETS {
+                for (label, rgb) in rustywall_core::widgets::WIDGET_ACCENT_PRESETS {
                     let rgb = *rgb;
                     let on = w.accent_rgb == rgb;
                     let uid = w.uid.clone();
@@ -1519,7 +1519,7 @@ impl Studio {
                 ));
 
                 let mut snap_row: Vec<AnyElement> = Vec::new();
-                for (id, label) in litewall_core::widgets::WIDGET_SNAP_PRESETS {
+                for (id, label) in rustywall_core::widgets::WIDGET_SNAP_PRESETS {
                     let id_s = id.to_string();
                     let on = false;
                     let uid = w.uid.clone();
@@ -1543,7 +1543,7 @@ impl Studio {
                             .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                                 if let Some(c) = this.widgets_cfg.as_mut() {
                                     if let Some(inst) = c.widgets.iter_mut().find(|x| x.uid == uid).cloned() {
-                                        let entry = litewall_core::widgets::find_catalog(&inst.kind);
+                                        let entry = rustywall_core::widgets::find_catalog(&inst.kind);
                                         let (ew, eh) = entry
                                             .map(|e| (i32::from(e.default_w), i32::from(e.default_h)))
                                             .unwrap_or((240, 120));
@@ -1560,7 +1560,7 @@ impl Studio {
                                             })
                                             .map(|m| (m.4, m.5, m.1 as i32, m.2 as i32))
                                             .unwrap_or((0, 0, 1920, 1080));
-                                        let (nx, ny) = litewall_core::widgets::snap_position(
+                                        let (nx, ny) = rustywall_core::widgets::snap_position(
                                             &id_s, ew, eh, ox, oy, vw, vh,
                                         );
                                         if let Some(m) = c.widgets.iter_mut().find(|x| x.uid == uid) {
@@ -1583,7 +1583,7 @@ impl Studio {
                     h_flex().flex_wrap().gap_1().children(snap_row).into_any_element(),
                 ));
 
-                let param_entry = litewall_core::widgets::find_catalog(&w.kind);
+                let param_entry = rustywall_core::widgets::find_catalog(&w.kind);
                 let param_label = param_entry.map(|e| e.param_label).unwrap_or("Option");
                 // Real controls per param kind — the old design was ONE
                 // free-text box whose meaning silently changed per widget
@@ -1709,7 +1709,7 @@ impl Studio {
                     // known-city list and the list sits in a short scrolled
                     // box — the old inline dump of every city flooded the page.
                     "world_clock" => {
-                        let cities = litewall_core::widgets::parse_world_cities(&w.param);
+                        let cities = rustywall_core::widgets::parse_world_cities(&w.param);
                         let query = self.widget_city_query.read(cx).value().trim().to_lowercase();
                         let mut rows: Vec<AnyElement> = Vec::new();
                         for slot in 0..3usize {
@@ -1760,7 +1760,7 @@ impl Studio {
                                             .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
                                                 if let (Some(uid), Some(cfg)) = (this.widget_sel.clone(), this.widget_cfg_mut()) {
                                                     if let Some(inst) = cfg.widgets.iter_mut().find(|x| x.uid == uid) {
-                                                        let mut parts: Vec<String> = litewall_core::widgets::parse_world_cities(&inst.param).iter().map(|(l, _)| l.clone()).collect();
+                                                        let mut parts: Vec<String> = rustywall_core::widgets::parse_world_cities(&inst.param).iter().map(|(l, _)| l.clone()).collect();
                                                         while parts.len() <= slot { parts.push(String::new()); }
                                                         parts[slot] = name.clone();
                                                         let kept: Vec<String> = parts.into_iter().filter(|s| !s.is_empty()).collect();
@@ -1779,7 +1779,7 @@ impl Studio {
                                     add_city(String::new(), crate::i18n::t("Clear").to_string());
                                 }
                                 let mut shown = 0usize;
-                                for k in litewall_core::widgets::WORLD_CITY_NAMES.iter() {
+                                for k in rustywall_core::widgets::WORLD_CITY_NAMES.iter() {
                                     if !query.is_empty() && !k.to_lowercase().contains(&query) {
                                         continue;
                                     }
@@ -1882,7 +1882,7 @@ impl Studio {
                                     .into_any_element(),
                             );
                             let mut shown = 0usize;
-                            for k in litewall_core::widgets::WORLD_CITY_NAMES.iter() {
+                            for k in rustywall_core::widgets::WORLD_CITY_NAMES.iter() {
                                 if !query.is_empty() && !k.to_lowercase().contains(&query) {
                                     continue;
                                 }
@@ -2063,10 +2063,10 @@ impl Studio {
                             .hover(|s| s.bg(p.pressed))
                             .child(crate::i18n::t("Duplicate"))
                             .on_click(cx.listener(move |this, _: &ClickEvent, window, cx| {
-                                if let Some(entry) = litewall_core::widgets::find_catalog(&wdup.kind) {
+                                if let Some(entry) = rustywall_core::widgets::find_catalog(&wdup.kind) {
                                     let mut new_uid: Option<String> = None;
                                     if let Some(c) = this.widgets_cfg.as_mut() {
-                                        if c.widgets.len() < litewall_core::widgets::MAX_WIDGETS {
+                                        if c.widgets.len() < rustywall_core::widgets::MAX_WIDGETS {
                                             let uid = c.next_uid(entry.slug);
                                             let mut copy = wdup.clone();
                                             copy.uid = uid.clone();
@@ -2117,7 +2117,7 @@ impl Studio {
                                         .widgets_cfg
                                         .as_ref()
                                         .and_then(|c| c.widgets.iter().find(|w| w.uid == uidr).map(|w| w.kind.clone()));
-                                    if let (Some(kind), Some(entry)) = (kind.clone(), kind.as_deref().and_then(litewall_core::widgets::find_catalog)) {
+                                    if let (Some(kind), Some(entry)) = (kind.clone(), kind.as_deref().and_then(rustywall_core::widgets::find_catalog)) {
                                         if let Some(c) = this.widgets_cfg.as_mut() {
                                             if let Some(inst) = c.widgets.iter_mut().find(|w| w.uid == uidr) {
                                                 inst.surface = entry.default_surface.to_string();

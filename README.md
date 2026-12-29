@@ -276,7 +276,7 @@ Real Wallpaper Engine scene: "Stray Feline" (Workshop 3085606089: 13 layers, 2 e
 | Path | What it holds |
 |---|---|
 | `src/` | The studio: the GPUI window (`studio.rs`), pages and controls (`ui/`), the 13 UI translations (`i18n.rs`, `i18n/`), the `look.json` reader and the engine client |
-| `vendor/litewall/` | The engine: `runtime/` controller, `core/` shared rules (fit, pause, playlists, widgets), `win/` desktop host and probes, `media/` Media Foundation decoder and D3D11 presenter |
+| `vendor/rustywall/` | The engine: `runtime/` controller, `core/` shared rules (fit, pause, playlists, widgets), `win/` desktop host and probes, `media/` Media Foundation decoder and D3D11 presenter |
 | `vendor/frame-rust/` | Vendored crates for scenes and web wallpapers: `scene`, `render`, `script`, `audio`, `pkg`, `web` |
 | `tools/`, `installer/` | `package_addon.py` builds the release zip; `make_installer.py` and `rustywallpaper.iss` build the setup exe |
 | `release/identity.json` | Repository and update-check URLs compiled into the engine |

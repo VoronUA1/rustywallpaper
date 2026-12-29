@@ -91,7 +91,7 @@ impl Studio {
         }
         kids.push(Self::desk_caption(&p, "STYLE"));
         let mut style_row: Vec<AnyElement> = Vec::new();
-        for (id, label) in litewall_core::taskbar::UI_TASKBAR_STYLES {
+        for (id, label) in rustywall_core::taskbar::UI_TASKBAR_STYLES {
             let id = id.to_string();
             let label = label.to_string();
             let on = cfg.style == id;
@@ -272,11 +272,11 @@ impl Studio {
             ("desk-hud-ssd-unit", crate::i18n::t("Drive unit"), cfg.ssd_unit.clone(), 4usize),
         ] {
             let units: &[(&str, &str)] = match which {
-                0 => litewall_core::taskbar_hud::CPU_UNITS,
-                1 => litewall_core::taskbar_hud::RAM_UNITS,
-                2 => litewall_core::taskbar_hud::GPU_UNITS,
-                3 => litewall_core::taskbar_hud::NET_UNITS,
-                _ => litewall_core::taskbar_hud::SSD_UNITS,
+                0 => rustywall_core::taskbar_hud::CPU_UNITS,
+                1 => rustywall_core::taskbar_hud::RAM_UNITS,
+                2 => rustywall_core::taskbar_hud::GPU_UNITS,
+                3 => rustywall_core::taskbar_hud::NET_UNITS,
+                _ => rustywall_core::taskbar_hud::SSD_UNITS,
             };
             let label_txt = units
                 .iter()
@@ -325,7 +325,7 @@ impl Studio {
         }
         kids.push(Self::desk_caption(&p, crate::i18n::t("REFRESH & LAYOUT")));
         let mut rate_row: Vec<AnyElement> = Vec::new();
-        for (ms, label) in litewall_core::taskbar_hud::REFRESH_RATES {
+        for (ms, label) in rustywall_core::taskbar_hud::REFRESH_RATES {
             let ms_s = ms.to_string();
             let on = cfg.refresh_ms == *ms;
             rate_row.push(
@@ -417,7 +417,7 @@ impl Studio {
         }
         kids.push(Self::desk_caption(&p, "STYLE"));
         let mut style_row: Vec<AnyElement> = Vec::new();
-        for (id, label) in litewall_core::start_menu::START_MENU_THEMES {
+        for (id, label) in rustywall_core::start_menu::START_MENU_THEMES {
             let id_s = id.to_string();
             let on = cfg.style == id_s;
             style_row.push(
@@ -461,7 +461,7 @@ impl Studio {
         ));
         kids.push(Self::desk_caption(&p, crate::i18n::t("LAYOUT & SECTIONS")));
         let mut size_row: Vec<AnyElement> = Vec::new();
-        for (id, label) in litewall_core::start_menu::START_MENU_SIZES {
+        for (id, label) in rustywall_core::start_menu::START_MENU_SIZES {
             let id_s = id.to_string();
             let on = cfg.size == id_s;
             size_row.push(

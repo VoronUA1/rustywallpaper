@@ -381,10 +381,10 @@ pub(crate) struct Studio {
     /// Desktop page (Taskbar/Start Menu): the engine's own settings
     /// structs, loaded from the engine's JSON files on first open; every
     /// control edits these in memory and sends the whole document.
-    pub(crate) taskbar_cfg: Option<litewall_core::taskbar::TaskbarSettings>,
-    pub(crate) start_menu_cfg: Option<litewall_core::start_menu::StartMenuSettings>,
+    pub(crate) taskbar_cfg: Option<rustywall_core::taskbar::TaskbarSettings>,
+    pub(crate) start_menu_cfg: Option<rustywall_core::start_menu::StartMenuSettings>,
     /// Live Stats (HUD) tab config, same load/send shape as the others.
-    pub(crate) hud_cfg: Option<litewall_core::taskbar_hud::TaskbarHudSettings>,
+    pub(crate) hud_cfg: Option<rustywall_core::taskbar_hud::TaskbarHudSettings>,
     /// Desktop page sliders: taskbar opacity (0..100) + corner radius (0..24),
     /// start-menu opacity (0..100) + corner radius (0..28). Rebuilt value-wise on load.
     pub(crate) tb_opacity_slider: Entity<SliderState>,
@@ -393,7 +393,7 @@ pub(crate) struct Studio {
     pub(crate) sm_radius_slider: Entity<SliderState>,
     /// Widgets page: the engine's WidgetsSettings for the layout being
     /// edited (edited in memory, sent whole when that layout is live).
-    pub(crate) widgets_cfg: Option<litewall_core::widgets::WidgetsSettings>,
+    pub(crate) widgets_cfg: Option<rustywall_core::widgets::WidgetsSettings>,
     /// Studio-owned widget layouts: one General document plus optional
     /// per-wallpaper documents (`widget-profiles.json`). The engine's
     /// `widgets.json` stays its live document; these are the switch source.
@@ -403,7 +403,7 @@ pub(crate) struct Studio {
     /// Last widgets document known to match the engine's `widgets.json`
     /// (what we sent, or adopted). A differing file means an engine-side
     /// change (desktop drag) to adopt into the active layout.
-    pub(crate) last_engine_doc: Option<litewall_core::widgets::WidgetsSettings>,
+    pub(crate) last_engine_doc: Option<rustywall_core::widgets::WidgetsSettings>,
     /// Next adoption poll only re-baselines (set right after a wallpaper
     /// switch / apply, while the engine may still hold the old document).
     pub(crate) widget_baseline_pending: bool,
@@ -625,13 +625,13 @@ pub(crate) struct Studio {
 /// unparsable → the engine's own default.
 pub(crate) fn load_tool_json<T: Default>(
     file: &str,
-    parse: impl Fn(&litewall_core::Json) -> Result<T, litewall_core::Error>,
+    parse: impl Fn(&rustywall_core::Json) -> Result<T, rustywall_core::Error>,
 ) -> T {
     let path = state::dir().join(file);
     let Ok(text) = std::fs::read_to_string(&path) else {
         return T::default();
     };
-    let Ok(json) = litewall_core::Json::parse(&text) else {
+    let Ok(json) = rustywall_core::Json::parse(&text) else {
         return T::default();
     };
     parse(&json).unwrap_or_default()
@@ -649,8 +649,8 @@ pub(crate) enum WidgetLayoutKey {
 /// canonical wallpaper path (`canon_wallpaper_key`).
 #[derive(Clone, Default)]
 pub(crate) struct WidgetProfiles {
-    pub general: litewall_core::widgets::WidgetsSettings,
-    pub wallpapers: std::collections::BTreeMap<String, litewall_core::widgets::WidgetsSettings>,
+    pub general: rustywall_core::widgets::WidgetsSettings,
+    pub wallpapers: std::collections::BTreeMap<String, rustywall_core::widgets::WidgetsSettings>,
     /// Studio-only display names for widget instances, keyed by uid. The
     /// engine's WidgetInstance has a fixed key set (strict parse), so the
     /// name lives here and never enters widgets.json.
@@ -670,16 +670,16 @@ pub(crate) fn canon_wallpaper_key(path: &str) -> String {
 }
 
 /// Parses a `widget-profiles.json` document (`general` + `wallpapers` map).
-pub(crate) fn parse_widget_profiles(doc: &litewall_core::Json) -> WidgetProfiles {
+pub(crate) fn parse_widget_profiles(doc: &rustywall_core::Json) -> WidgetProfiles {
     let mut out = WidgetProfiles::default();
     if let Some(g) = doc.get("general") {
-        if let Ok(s) = litewall_core::widgets::WidgetsSettings::parse(g) {
+        if let Ok(s) = rustywall_core::widgets::WidgetsSettings::parse(g) {
             out.general = s;
         }
     }
     if let Some(wm) = doc.get("wallpapers").and_then(|w| w.as_object()) {
         for (k, v) in wm {
-            if let Ok(s) = litewall_core::widgets::WidgetsSettings::parse(v) {
+            if let Ok(s) = rustywall_core::widgets::WidgetsSettings::parse(v) {
                 out.wallpapers.insert(k.clone(), s);
             }
         }
@@ -702,7 +702,7 @@ pub(crate) fn load_widget_profiles() -> WidgetProfiles {
     let migrate = || {
         load_tool_json(
             "widgets.json",
-            litewall_core::widgets::WidgetsSettings::parse,
+            rustywall_core::widgets::WidgetsSettings::parse,
         )
     };
     let path = state::dir().join("widget-profiles.json");
@@ -713,7 +713,7 @@ pub(crate) fn load_widget_profiles() -> WidgetProfiles {
             labels: Default::default(),
         };
     };
-    let Ok(doc) = litewall_core::Json::parse(&text) else {
+    let Ok(doc) = rustywall_core::Json::parse(&text) else {
         return WidgetProfiles {
             general: migrate(),
             wallpapers: Default::default(),
@@ -729,17 +729,17 @@ pub(crate) fn load_widget_profiles() -> WidgetProfiles {
 
 /// Persists all layouts (the studio's source for switching).
 pub(crate) fn save_widget_profiles(p: &WidgetProfiles) {
-    let mut doc = litewall_core::Json::object();
+    let mut doc = rustywall_core::Json::object();
     doc.set("schema", 1);
     doc.set("general", p.general.json());
-    let mut wm = litewall_core::Json::object();
+    let mut wm = rustywall_core::Json::object();
     for (k, v) in &p.wallpapers {
         wm.set(k.clone(), v.json());
     }
     doc.set("wallpapers", wm);
-    let mut lm = litewall_core::Json::object();
+    let mut lm = rustywall_core::Json::object();
     for (k, v) in &p.labels {
-        lm.set(k.clone(), litewall_core::Json::String(v.clone()));
+        lm.set(k.clone(), rustywall_core::Json::String(v.clone()));
     }
     doc.set("labels", lm);
     let dir = state::dir();
@@ -954,14 +954,14 @@ impl Studio {
         }
         // Desktop tools: load the engine's own JSON docs (same files the
         // runtime reads at startup) so the page opens on what's live.
-        let taskbar_cfg: litewall_core::taskbar::TaskbarSettings =
-            load_tool_json("taskbar.json", litewall_core::taskbar::TaskbarSettings::parse);
-        let start_menu_cfg: litewall_core::start_menu::StartMenuSettings =
-            load_tool_json("start-menu.json", litewall_core::start_menu::StartMenuSettings::parse);
+        let taskbar_cfg: rustywall_core::taskbar::TaskbarSettings =
+            load_tool_json("taskbar.json", rustywall_core::taskbar::TaskbarSettings::parse);
+        let start_menu_cfg: rustywall_core::start_menu::StartMenuSettings =
+            load_tool_json("start-menu.json", rustywall_core::start_menu::StartMenuSettings::parse);
         let widget_profiles = load_widget_profiles();
         let widgets_cfg = widget_profiles.general.clone();
-        let hud_cfg: litewall_core::taskbar_hud::TaskbarHudSettings =
-            load_tool_json("taskbar-hud.json", litewall_core::taskbar_hud::TaskbarHudSettings::parse);
+        let hud_cfg: rustywall_core::taskbar_hud::TaskbarHudSettings =
+            load_tool_json("taskbar-hud.json", rustywall_core::taskbar_hud::TaskbarHudSettings::parse);
         let tb_opacity_slider = cx.new(|_| {
             SliderState::new()
                 .min(0.0)
@@ -1770,7 +1770,7 @@ impl Studio {
     /// `send_widgets_config` / layout switches sync it into its profile).
     pub(crate) fn widget_cfg_mut(
         &mut self,
-    ) -> Option<&mut litewall_core::widgets::WidgetsSettings> {
+    ) -> Option<&mut rustywall_core::widgets::WidgetsSettings> {
         self.widgets_cfg.as_mut()
     }
 
@@ -1779,7 +1779,7 @@ impl Studio {
     fn widget_doc_for(
         &self,
         key: &WidgetLayoutKey,
-    ) -> litewall_core::widgets::WidgetsSettings {
+    ) -> rustywall_core::widgets::WidgetsSettings {
         match key {
             WidgetLayoutKey::General => self.widget_profiles.general.clone(),
             WidgetLayoutKey::Wallpaper(k) => self
@@ -2391,10 +2391,10 @@ impl Studio {
         let Ok(text) = std::fs::read_to_string(state::dir().join("widgets.json")) else {
             return;
         };
-        let Ok(json) = litewall_core::Json::parse(&text) else {
+        let Ok(json) = rustywall_core::Json::parse(&text) else {
             return;
         };
-        let Ok(doc) = litewall_core::widgets::WidgetsSettings::parse(&json) else {
+        let Ok(doc) = rustywall_core::widgets::WidgetsSettings::parse(&json) else {
             return;
         };
         if self.last_engine_doc.as_ref() == Some(&doc) {
@@ -2563,13 +2563,13 @@ impl Studio {
         // reconcile against the live visibility and toggle Explorer's
         // own 0x7402 command only on mismatch (the DESK widget shares
         // the same switch, so never assume).
-        if litewall_win::widget_providers::are_desktop_icons_visible() != s.show_desktop_icons {
-            if litewall_win::widget_providers::rustyfiles_owns_desktop() {
+        if rustywall_win::widget_providers::are_desktop_icons_visible() != s.show_desktop_icons {
+            if rustywall_win::widget_providers::rustyfiles_owns_desktop() {
                 // RustyFiles ignores Explorer's command; set its switches
                 // to the switch's own value (never toggle blind).
-                litewall_win::widget_providers::set_rustyfiles_desktop_icons(s.show_desktop_icons);
+                rustywall_win::widget_providers::set_rustyfiles_desktop_icons(s.show_desktop_icons);
             } else {
-                litewall_win::widget_providers::toggle_desktop_icons();
+                rustywall_win::widget_providers::toggle_desktop_icons();
             }
         }
     }
@@ -2713,7 +2713,7 @@ impl Studio {
     /// A rewritten (or removed) `look.json`: follow it now. The file wins over the studio's own
     /// accent/font/text settings while it is there; without it the studio returns to them.
     fn apply_look_text(&mut self, text: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
-        let build = litewall_win::session::windows_build();
+        let build = rustywall_win::session::windows_build();
         let resolved = text
             .as_deref()
             .and_then(|t| serde_json::from_str::<crate::look_file::LookFile>(t).ok())
@@ -2915,7 +2915,7 @@ impl Studio {
     /// select, duplicate). Needs the window for `InputState::set_value`.
     pub(crate) fn widget_sync_fields(
         &mut self,
-        inst: &litewall_core::widgets::WidgetInstance,
+        inst: &rustywall_core::widgets::WidgetInstance,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
@@ -8032,7 +8032,7 @@ fn main() {
             // theme, accent, font, text size, material and HyperGlass come from it), else the
             // --theme argument (`system` = Windows' own light/dark) with the studio's own
             // accent/font/text settings.
-            let build = litewall_win::session::windows_build();
+            let build = rustywall_win::session::windows_build();
             let look_path = crate::look_file::resolve_path(
                 std::env::var_os("RUSTYFILES_LOOK").as_deref(),
                 std::env::current_exe()

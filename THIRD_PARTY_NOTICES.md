@@ -9,13 +9,13 @@ Copyright (c) 2026 frame-rust Contributors: <https://github.com/aliumutidiz/fram
 
 Ported files (verbatim or adapted, each carrying an attribution header):
 
-- `vendor/litewall/media/src/fft.rs`: from `crates/audio/src/fft.rs` (2048-point radix-2
+- `vendor/rustywall/media/src/fft.rs`: from `crates/audio/src/fft.rs` (2048-point radix-2
   FFT + 64-band logarithmic stereo spectrum).
-- `vendor/litewall/win/src/pause_signals.rs`: probes adapted from
+- `vendor/rustywall/win/src/pause_signals.rs`: probes adapted from
   `crates/desktop-host/src/pause.rs` (exclusive-fullscreen signal, DWM frame-bounds
   coverage, cloaked/overlay filtering). Policy evaluation stays in the engine's own
   policy code.
-- `vendor/litewall/win/src/app_embed.rs`: adapted from `crates/desktop-host/src/app_embed.rs`
+- `vendor/rustywall/win/src/app_embed.rs`: adapted from `crates/desktop-host/src/app_embed.rs`
   (kill-on-close Job Object + window reparenting).
 - `src/instance.rs`: adapted from `crates/ui/src/instance.rs` (named-mutex single-instance
   guard + activation event).
