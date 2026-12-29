@@ -43,6 +43,7 @@
   <img src="https://img.shields.io/badge/Rust-native-171717?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge" alt="MIT License"></a>
   <a href="https://discord.gg/tz42eZyNtD"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join the Discord"></a>
+  <a href="https://rustyard.store/apps/rustywallpaper/"><img src="https://rustyard.store/badge.svg" alt="Listed on Rustyard" height="28"></a>
 </p>
 
 <p align="center">
