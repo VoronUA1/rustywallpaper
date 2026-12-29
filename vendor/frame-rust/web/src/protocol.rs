@@ -3,6 +3,7 @@
 
 use std::borrow::Cow;
 use std::fs;
+use std::io::{Read, Seek, SeekFrom};
 use std::path::{Component, Path, PathBuf};
 
 use wry::http::{Request, Response, StatusCode, header};
@@ -22,6 +23,8 @@ pub fn build_entry_url(relative_entry: &str) -> String {
 }
 
 /// Resolves an incoming HTTP request path safely under `root_dir` and returns an HTTP response.
+/// `Range` requests are served as `206 Partial Content` so media elements inside a wallpaper can
+/// seek their own files instead of buffering the whole file first.
 #[must_use]
 pub fn serve_local_asset(
     root_dir: &Path,
@@ -39,22 +42,103 @@ pub fn serve_local_asset(
     let Some(safe_path) = resolve_safe_path(root_dir, rel) else {
         return text_response(StatusCode::FORBIDDEN, "Forbidden path");
     };
+    let Ok(meta) = fs::metadata(&safe_path) else {
+        return text_response(StatusCode::NOT_FOUND, "Not found");
+    };
+    if !meta.is_file() {
+        return text_response(StatusCode::NOT_FOUND, "Not found");
+    }
+    let total = meta.len();
+    let mime = guess_mime_type(&safe_path);
 
-    match fs::read(&safe_path) {
-        Ok(bytes) => {
-            let mime = guess_mime_type(&safe_path);
-            Response::builder()
+    let range_header = request
+        .headers()
+        .get(header::RANGE)
+        .and_then(|v| v.to_str().ok());
+    let Some(range_header) = range_header else {
+        return match fs::read(&safe_path) {
+            Ok(bytes) => Response::builder()
                 .status(StatusCode::OK)
                 .header(header::CONTENT_TYPE, mime)
+                .header(header::ACCEPT_RANGES, "bytes")
                 .header(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*")
                 .header(header::CACHE_CONTROL, "public, max-age=3600")
                 .body(Cow::Owned(bytes))
                 .unwrap_or_else(|_| {
                     text_response(StatusCode::INTERNAL_SERVER_ERROR, "Response error")
-                })
-        }
-        Err(_) => text_response(StatusCode::NOT_FOUND, "Not found"),
+                }),
+            Err(_) => text_response(StatusCode::NOT_FOUND, "Not found"),
+        };
+    };
+
+    let Some((start, end)) = parse_byte_range(range_header, total) else {
+        return Response::builder()
+            .status(StatusCode::RANGE_NOT_SATISFIABLE)
+            .header(header::CONTENT_RANGE, format!("bytes */{total}"))
+            .header(header::ACCEPT_RANGES, "bytes")
+            .body(Cow::Owned(Vec::new()))
+            .unwrap_or_else(|_| {
+                text_response(StatusCode::INTERNAL_SERVER_ERROR, "Response error")
+            });
+    };
+    let mut file = match fs::File::open(&safe_path) {
+        Ok(f) => f,
+        Err(_) => return text_response(StatusCode::NOT_FOUND, "Not found"),
+    };
+    if file.seek(SeekFrom::Start(start)).is_err() {
+        return text_response(StatusCode::INTERNAL_SERVER_ERROR, "Seek error");
     }
+    let mut bytes = vec![0u8; (end - start + 1) as usize];
+    if file.read_exact(&mut bytes).is_err() {
+        return text_response(StatusCode::INTERNAL_SERVER_ERROR, "Read error");
+    }
+    Response::builder()
+        .status(StatusCode::PARTIAL_CONTENT)
+        .header(header::CONTENT_TYPE, mime)
+        .header(header::ACCEPT_RANGES, "bytes")
+        .header(header::CONTENT_RANGE, format!("bytes {start}-{end}/{total}"))
+        .header(header::CONTENT_LENGTH, (end - start + 1).to_string())
+        .header(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*")
+        .header(header::CACHE_CONTROL, "public, max-age=3600")
+        .body(Cow::Owned(bytes))
+        .unwrap_or_else(|_| text_response(StatusCode::INTERNAL_SERVER_ERROR, "Response error"))
+}
+
+/// Parses a single `bytes=` range against a file of `total` bytes into an inclusive
+/// `(start, end)` pair. Returns `None` when the range is malformed or unsatisfiable.
+#[must_use]
+pub fn parse_byte_range(value: &str, total: u64) -> Option<(u64, u64)> {
+    let spec = value.trim().strip_prefix("bytes=")?;
+    // Only the first range of a multi-range request is served.
+    let spec = spec.split(',').next()?.trim();
+    if spec.is_empty() || total == 0 {
+        return None;
+    }
+    let (from, to) = spec.split_once('-')?;
+    let (start, end) = if from.is_empty() {
+        // Suffix range: last N bytes.
+        let n: u64 = to.parse().ok()?;
+        if n == 0 {
+            return None;
+        }
+        (total.saturating_sub(n), total - 1)
+    } else {
+        let start: u64 = from.parse().ok()?;
+        if start >= total {
+            return None;
+        }
+        let end = if to.is_empty() {
+            total - 1
+        } else {
+            let e: u64 = to.parse().ok()?;
+            if e < start {
+                return None;
+            }
+            e.min(total - 1)
+        };
+        (start, end)
+    };
+    Some((start, end))
 }
 
 fn text_response(status: StatusCode, body: &'static str) -> Response<Cow<'static, [u8]>> {
@@ -178,5 +262,54 @@ mod tests {
             guess_mime_type(Path::new("shader.wasm")),
             "application/wasm"
         );
+    }
+
+    #[test]
+    fn parses_byte_ranges_against_file_size() {
+        assert_eq!(parse_byte_range("bytes=0-99", 1000), Some((0, 99)));
+        assert_eq!(parse_byte_range("bytes=900-", 1000), Some((900, 999)));
+        assert_eq!(parse_byte_range("bytes=-100", 1000), Some((900, 999)));
+        assert_eq!(parse_byte_range("bytes=0-99999", 1000), Some((0, 999)));
+        assert_eq!(parse_byte_range("bytes=10-20, 30-40", 1000), Some((10, 20)));
+        assert_eq!(parse_byte_range("bytes=1000-", 1000), None);
+        assert_eq!(parse_byte_range("bytes=50-10", 1000), None);
+        assert_eq!(parse_byte_range("bytes=0-10", 0), None);
+        assert_eq!(parse_byte_range("items=0-10", 1000), None);
+    }
+
+    #[test]
+    fn serves_partial_content_for_range_requests() {
+        let dir = std::env::temp_dir().join("frame-web-range-test");
+        let _ = fs::create_dir_all(&dir);
+        let file = dir.join("clip.bin");
+        fs::write(&file, b"0123456789").unwrap();
+        let req = Request::builder()
+            .uri("https://frame.localhost/clip.bin")
+            .header(header::RANGE, "bytes=2-5")
+            .body(Vec::new())
+            .unwrap();
+        let resp = serve_local_asset(&dir, &req);
+        assert_eq!(resp.status(), StatusCode::PARTIAL_CONTENT);
+        assert_eq!(resp.headers()[header::CONTENT_RANGE], "bytes 2-5/10");
+        assert_eq!(&resp.body()[..], b"2345");
+
+        let full = Request::builder()
+            .uri("https://frame.localhost/clip.bin")
+            .body(Vec::new())
+            .unwrap();
+        let resp = serve_local_asset(&dir, &full);
+        assert_eq!(resp.status(), StatusCode::OK);
+        assert_eq!(resp.headers()[header::ACCEPT_RANGES], "bytes");
+        assert_eq!(&resp.body()[..], b"0123456789");
+
+        let bad = Request::builder()
+            .uri("https://frame.localhost/clip.bin")
+            .header(header::RANGE, "bytes=99-")
+            .body(Vec::new())
+            .unwrap();
+        let resp = serve_local_asset(&dir, &bad);
+        assert_eq!(resp.status(), StatusCode::RANGE_NOT_SATISFIABLE);
+        assert_eq!(resp.headers()[header::CONTENT_RANGE], "bytes */10");
+        let _ = fs::remove_dir_all(&dir);
     }
 }
