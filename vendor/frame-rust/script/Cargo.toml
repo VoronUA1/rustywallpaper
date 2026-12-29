@@ -1,10 +1,10 @@
 [package]
 name = "frame-script"
-version = "2.3.3"
+version = "2.5.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
-description = "QuickJS scene scripting for Wallpaper Engine scenes, taken from frame-rust 2.3.3"
+description = "QuickJS scene scripting for Wallpaper Engine scenes"
 
 [dependencies]
 frame-audio = { path = "../audio" }

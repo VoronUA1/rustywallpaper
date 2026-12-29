@@ -6,8 +6,13 @@ pub mod assets;
 pub mod bone_physics;
 pub mod compare;
 pub mod context;
+#[cfg(windows)]
+mod d3d11_blt;
 pub mod error;
+mod hlsl_implicit;
 pub mod live2d;
+pub mod music;
+pub mod music_palette;
 pub mod particles;
 pub mod puppet;
 pub mod scene_renderer;
@@ -17,6 +22,8 @@ pub mod text;
 pub mod texture;
 pub mod timeline;
 mod uniform_arena;
+#[cfg(windows)]
+mod video_share;
 #[cfg_attr(not(windows), path = "video_tex_unsupported.rs")]
 pub mod video_tex;
 pub mod we_shader;
@@ -30,9 +37,13 @@ pub use context::{
 };
 pub use error::{RenderError, Result, SurfaceAcquireFailure};
 pub use live2d::{Live2DLoadReport, Live2DRenderer, parse_live2d_bg_color};
+pub use music::{
+    MusicBackdropStyle, MusicControlButton, MusicRenderConfig, MusicRenderer, MusicVisualizerStyle,
+};
 pub use particles::ParticleLayer;
 pub use scene_renderer::{
-    SceneAlignment, SceneLoadReport, SceneMonitorSurface, SceneQualityConfig, SceneRenderer,
+    SceneAlignment, SceneLoadReport, SceneMonitorSurface, SceneQualityConfig,
+    SceneRenderer,
 };
 pub use shader_wallpaper::ShaderWallpaper;
 pub use text::TextQuadRenderer;

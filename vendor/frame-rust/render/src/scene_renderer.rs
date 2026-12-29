@@ -3505,12 +3505,15 @@ impl SceneRenderer {
                         .unwrap_or(1.0);
                     let mode = SoundPlaybackMode::parse_str(obj.playbackmode.as_deref());
                     let start_silent = obj.startsilent.unwrap_or(false);
+                    let min_delay = obj.mintime.unwrap_or(1.0).max(0.0);
+                    let max_delay = obj.maxtime.unwrap_or(5.0).max(min_delay);
                     sound_specs.push(SoundLayerSpec {
                         name: obj.name.clone(),
                         tracks,
                         volume,
                         mode,
                         start_silent,
+                        delay_range: (min_delay, max_delay),
                     });
                     stats.sounds_loaded += 1;
                 }
@@ -6316,7 +6319,7 @@ impl SceneRenderer {
                         view_right,
                         view_up,
                         view_forward,
-                        cursor_world,
+                        cursor_world: Some(cursor_world),
                     };
                     let inst_count = pl.update_and_upload(gpu, &p_ctx, time_sec);
                     (inst_count > 0).then_some(SceneOutputDraw::Particle {
@@ -6500,7 +6503,7 @@ impl SceneRenderer {
                         view_right,
                         view_up,
                         view_forward,
-                        cursor_world,
+                        cursor_world: Some(cursor_world),
                     };
                     let inst_count = pl.update_and_upload(gpu, &p_ctx, time_sec);
                     if inst_count > 0 {
@@ -9924,6 +9927,7 @@ fn create_shadow_map_pass(
         sampler,
         texture_size: (atlas_dim, atlas_dim),
         image_size: (atlas_dim, atlas_dim),
+        natural_size: (atlas_dim, atlas_dim),
         uv_scale: [1.0, 1.0],
         is_bc_compressed: false,
         format: wgpu::TextureFormat::Rgba16Float,
@@ -10094,6 +10098,7 @@ fn create_ssao_pass(
             sampler,
             texture_size: (w, h),
             image_size: (w, h),
+            natural_size: (w, h),
             uv_scale: [1.0, 1.0],
             is_bc_compressed: false,
             format: wgpu::TextureFormat::Rgba16Float,
@@ -10931,6 +10936,7 @@ fn try_load_or_cache_texture(
             mp4_bytes,
             tf.header.flags_raw,
             &resolved_path,
+            None,
         ) {
             Ok((player, gpu_tex)) => {
                 stats.uncompressed_textures += 1;

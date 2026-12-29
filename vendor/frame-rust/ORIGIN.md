@@ -2,14 +2,31 @@
 
 `vendor/frame-rust/{web,scene,audio,pkg,script,render}` (`frame-web`,
 `frame-scene`, `frame-audio`, `frame-pkg`, `frame-script`, `frame-render`)
-come from frame-rust 2.3.3, commit c373be0,
+come from frame-rust 2.5.0, commit 2db4929,
 <https://github.com/aliumutidiz/frame-rust>, licensed MIT OR Apache-2.0
-(`LICENSE-MIT`, `LICENSE-APACHE` beside this file).
+(`LICENSE-MIT`, `LICENSE-APACHE` beside this file). v2.5.0 is the last
+release under that license: upstream relicensed to GPL-3.0-only on
+2026-12-22 (commit ce5811a), so nothing newer is taken from it.
 
 What was taken, with local changes: every crate's manifest was rewritten
 from the workspace-inheriting form to explicit `version`/`edition = "2024"`/
 `license`/`publish = false` fields (this workspace is edition 2021), and the
-`[lints] workspace = true` sections were dropped. Source files are unchanged.
+`[lints] workspace = true` sections were dropped. Source files are at 2.5.0
+except where this repo had its own edits:
+- `render/src/scene_renderer.rs` is still the 2.3.3 file plus our local work
+  (multi-output frames, typed uniform plan, camera shake, fog/bloom overrides,
+  bone physics step, shader wallpaper overlay), so the 2.5.0 renderer changes
+  — colour adjustments, composite layers, effects on transparent layers,
+  MDAT puppet attachments, texture resolution uniforms, parallax cursor — are
+  not in yet. The rest of the 2.5.0 renderer files are present and compile
+  against it, with the few compatibility edits that took.
+- `render/src/particles.rs` carries the 2.5.0 behaviour (rope renderer,
+  control-point emitters, vortex v2, turbulent spawn parameters, cursor-less
+  hints) on top of our typed operator / spawn-initializer plan.
+- `render/src/puppet.rs` keeps our bone-physics step inside the 2.5.0
+  world-pose stage.
+- `audio/src/sound.rs` loops by re-decoding instead of `repeat_infinite`,
+  on top of the 2.5.0 track cycle.
 
 - `web/` (`web/src/host.rs`): `WebWallpaperView::build_for_window`: one
   WebView2 child window per monitor through `wry` (`build_as_child`), the

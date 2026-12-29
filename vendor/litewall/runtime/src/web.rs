@@ -85,6 +85,7 @@ impl WebSession {
                 render_scale_percent: 100,
                 high_perf_gpu: false,
                 dpi_scale: 1.0,
+                css_filter: None,
             };
             let view = frame_web::WebWallpaperView::build_for_window(&HostWindow(hwnd), settings)
                 .map_err(|e| Error::new(format!("web wallpaper: {e}")))?;
